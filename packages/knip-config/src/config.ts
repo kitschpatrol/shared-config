@@ -53,6 +53,7 @@ export const sharedKnipConfig: KnipConfig = {
 		'@prettier/plugin-php',
 		'@prettier/plugin-ruby',
 		'@prettier/plugin-xml',
+		'modern-web-guidance', // Installed for its agent skills
 		'node-addon-api', // Sharp wants it sometimes
 		'node-gyp', // Sharp wants it sometimes
 		'prettier-plugin-packagejson',
