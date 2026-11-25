@@ -181,7 +181,7 @@ pnpm --package=@kitschpatrol/repo-config dlx ksc-repo init && pnpm i && pnpm add
 
 5. Set up GitHub action credentials (if desired)
 
-   The GitHub actions included in @kitschpatrol/repo-config require permissions to create releases, update your repository metadata, and open dependency update pull requests. You can add these through the GitHub website under the _Settings → Secrets and variables → Actions_ page under the key `PERSONAL_ACCESS_TOKEN`, or with the [GitHub CLI](https://cli.github.com) and a credential manager like [1Password CLI](https://www.1password.dev/cli/get-started):
+   The release workflow can use GitHub's automatic token. The repository metadata and dependency update workflows use a `PERSONAL_ACCESS_TOKEN` secret. Add it under _Settings → Secrets and variables → Actions_, or use the [GitHub CLI](https://cli.github.com) and a credential manager like [1Password CLI](https://www.1password.dev/cli/get-started):
 
    ```sh
    gh secret set PERSONAL_ACCESS_TOKEN --app actions --body $(op read 'op://Personal/GitHub Mika/PERSONAL_ACCESS_TOKEN')
@@ -455,7 +455,7 @@ The repo uses placeholders for the bin script for each tool to avoid circular de
 
 To tell git to ignore changes to the placeholders, run `pnpm run bin-ignore`.
 
-For local development via `pnpm`, use `file:` dependency protocol instead of `link:`
+Packages in this monorepo reference one another with `workspace:*`. To try a local build in a separate project, use a `file:` dependency.
 
 Something to investigate: An [approach](https://github.com/antfu/eslint-config#ide-support-auto-fix-on-save) to ignoring style rules in VS Code, and possibly migrate all style handling to ESLint instead of Prettier.
 

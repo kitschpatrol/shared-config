@@ -35,11 +35,11 @@ It's a shared [TypeScript](https://www.typescriptlang.org/) `tsconfig.json` conf
 
 > [!NOTE]
 >
-> The package treats `typescript` as a peer dependency — it expects you to have `typescript` installed in your project.
+> This package requires TypeScript 6 as a peer dependency. The starter `tsconfig.json` also includes Node.js types from `@types/node`.
 
 To use just this TypeScript config in isolation:
 
-1. Install the basic repository configuration files in your project root. This is required for correct PNPM behavior:
+1. From a project with a `package.json`, install the repository starter so pnpm can resolve the tools and plugins from the project root. In an existing project, review changes to `pnpm-workspace.yaml` before installing dependencies.
 
    ```sh
    pnpm --package=@kitschpatrol/repo-config dlx ksc-repo init
@@ -99,9 +99,7 @@ Integrate with your `package.json` scripts as you see fit, for example:
 
 ### Ignoring files
 
-See the `tsconfig.json` [`exclude`](https://www.typescriptlang.org/tsconfig/#exclude) key.
-
-`.gitignore` files are not ignored.
+TypeScript uses `include` and `exclude` in `tsconfig.json` for file discovery, independently of `.gitignore`. An import can still bring an excluded file into the program. [TypeScript `exclude` documentation](https://www.typescriptlang.org/tsconfig/#exclude).
 
 ### Ignoring code
 
@@ -109,15 +107,15 @@ See [the TypeScript directive comments documentation](https://www.typescriptlang
 
 Entire files (at top):
 
-`/* @ts-nocheck */`
+`// @ts-nocheck`
 
 Next line:
 
-`/* @ts-ignore */`
+`// @ts-ignore`
 
 or
 
-`/* @ts-expect-error - reason */`
+`// @ts-expect-error - reason`
 
 ### CLI
 
@@ -210,7 +208,7 @@ If you're using the complete [@kitschpatrol/shared-config](https://github.com/ki
 
 Run them via the _Tasks: Run Task_ command (or the _Terminal → Run Task…_ menu item).
 
-Each task's problem matcher parses the machine-format output and populates VS Code's [Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings) with every reported issue, pointing to the offending file, line, and column.
+The task problem matcher sends diagnostics with file locations to the [VS Code Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings). Project-level messages and unparsed tool output appear in the task terminal.
 
 The tasks share a problem matcher owner with the other `@kitschpatrol/shared-config` tasks, so the panel reflects the most recent run rather than stacking duplicates.
 
@@ -226,7 +224,7 @@ The `tsc` command ignores `.svelte` and `.astro` files, and [errors](https://git
 - `@astrojs/check` → `astro check` (covers `.astro` and plain `.ts` / `.js` files)
 - Both → `astro check` plus `svelte-check` scoped to `.svelte` files only
 
-If neither checker is declared, `tsc --noEmit` runs as usual, even in projects with a `svelte.config.js` or `astro.config.mjs` file.
+If neither checker is declared, `tsc --noEmit` runs as usual, even in projects with a `svelte.config.js` or `astro.config.mjs` file. In a monorepo, packages with their own `tsconfig.json` or a declared framework checker get their own checks. Packages that inherit the root config are checked through that config's file set.
 
 ### General
 

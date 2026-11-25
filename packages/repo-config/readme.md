@@ -23,23 +23,24 @@ It's a `pnpm`-flavored shared config with some essential files for a fresh repo,
 
 The `lint` and `fix` commands check and correct:
 
-- **License year**: Ensures the copyright year in `license.txt` matches the current year.
-- **Node.js version**: Ensures `engines.node` and `devEngines.runtime` in `package.json` reflect the minimum Node.js versions actually required by your dependency tree (derived from the pnpm lockfile). If dev dependencies require a higher Node.js version than production dependencies, a separate `devEngines.runtime` entry is managed automatically.
+- **License year.** Checks `LICENSE` and `license.txt` files case-insensitively. In files with multiple dated copyright notices, the fixer updates the last notice to cover the current year.
+- **Node.js version.** Uses the pnpm lockfile to add or raise the minimum in `engines.node` when production dependencies require it. A stricter project minimum is preserved. The fixer manages a separate `devEngines.runtime` entry for Node.js when development requires a higher minimum.
 
 This includes the following:
 
 - [`pnpm-workspace.yaml`](https://pnpm.io/settings) with hoisting patterns for `ksc` tool access and trusted dependency installation scripts.
 - `.gitignore` with typical patterns
+- `.gitattributes` with LF line endings for text files
 - `.vscode` extension recommendations (additional settings and recommendations come from other `@kitschpatrol/shared-config` packages)
 - `.vscode/tasks.json` with `ksc-repo lint` and `ksc-repo fix` [tasks](https://code.visualstudio.com/docs/debugtest/tasks) that run the checks above in `--format machine` mode and feed reported issues into VS Code's Problems panel via a problem matcher. (The other `@kitschpatrol/shared-config` packages contribute tasks for their own tools the same way.) If a `tasks.json` already exists, `init` merges by task label, leaving your own tasks untouched.
 - `.github` folder with workflows:
-  - `github-release.yml` Automates turning vX.X.X tags on main into GitHub releases with changelogs
+  - `github-release.yml` Creates GitHub releases with changelogs for version tags such as `1.2.3` or `v1.2.3` whose commits are on the default branch
   - `set-github-metadata.yml` Populates GitHub repo metadata from package.json
-  - `ci.yml` Basic cross-platform CI action
-  - `check-links.yml` Checks links in Markdown files and on the project's homepage weekly
-  - `update-dependencies.yml` Runs the `ksc-update` skill with Claude Code monthly or on demand, then opens a pull request with the changes and the skill's report (see [Dependency updates](#dependency-updates))
+  - `ci.yml` Runs the project's `build`, `lint`, and `test` scripts on Linux, macOS, and Windows
+  - `check-links.yml` Checks Markdown links and the project's external website on pushes to `main`, on pull requests, weekly, and on demand
+  - `update-dependencies.yml` Runs the `ksc-update` skill with Claude Code monthly or on demand. When files change, it opens or updates a pull request with the changes and report (see [Dependency updates](#dependency-updates))
 
-In order to work around some hoisting issues related to plugin resolution in the other `@kitschpatrol/shared-config` packages, it's critical that it is applied _before_ any other `@kitschpatrol/shared-config` packages are installed.
+Run `ksc-repo init` from a project with a `package.json` before installing the other shared-config packages so pnpm uses the starter's hoisting settings. In an existing project, review your changes first. The initializer overwrites files such as `pnpm-workspace.yaml` and `.gitignore`.
 
 <!-- recommendation -->
 
@@ -83,11 +84,11 @@ There are two options for authenticating the release workflow action:
 
 #### GitHub Token
 
-1. Ensure that read / write permissions are set for actions on the repository under Settings → Actions → General → Workflow permissions.
+The release workflow requests `contents: write` and uses the automatic `GITHUB_TOKEN` when the repository has no `PERSONAL_ACCESS_TOKEN` secret.
 
 #### Personal Access token
 
-If you want releases to come from your account instead of `github_actions`, then:
+Use a personal access token to release under your own account. The metadata and dependency update workflows also use this secret.
 
 1. Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens) in your GitHub account with the following permissions:
 
@@ -99,7 +100,7 @@ If you want releases to come from your account instead of `github_actions`, then
    | Pull requests  | Read and write |
    | Workflows      | Read and write |
 
-   _Pull requests_ and _Workflows_ access are only needed by the dependency update workflow described below.
+   _Administration_ access is for repository metadata. _Pull requests_ and _Workflows_ access are for the dependency update workflow described below.
 
 2. Add the token as a secret to your new GitHub repository.
 
@@ -113,7 +114,7 @@ If you want releases to come from your account instead of `github_actions`, then
 
 #### Dependency updates
 
-The `update-dependencies.yml` workflow runs the [`ksc-update`](https://github.com/kitschpatrol/shared-config/blob/main/packages/shared-config/skills/ksc-update/SKILL.md) skill through [Claude Code](https://code.claude.com/docs/en/github-actions) on the first of each month, or on demand from the repository's _Actions_ tab, then opens a pull request with the changes and the skill's report. The skill ships with `@kitschpatrol/shared-config`, and pnpm links it into `.agents/skills` and `.claude/skills` during install because the starter `pnpm-workspace.yaml` approves the package's [agent skills](https://pnpm.io/agent-skills). The workflow fails if no `ksc-update` skill is found.
+The `update-dependencies.yml` workflow runs the [`ksc-update`](https://github.com/kitschpatrol/shared-config/blob/main/packages/shared-config/skills/ksc-update/SKILL.md) skill through [Claude Code](https://code.claude.com/docs/en/github-actions) on the first of each month, or on demand from the repository's _Actions_ tab. When files change, the workflow creates or updates a pull request with the changes and the skill's report. The skill ships with `@kitschpatrol/shared-config`, and pnpm links it into `.agents/skills` and `.claude/skills` during install because the starter `pnpm-workspace.yaml` approves the package's [agent skills](https://pnpm.io/agent-skills). The workflow fails if no `ksc-update` skill is found.
 
 The pull request is titled `Update dependencies.`, so GitHub's _Default to pull request title_ squash merge setting produces commits like `Update dependencies. (#12)` without the report in the body. Enable it once per repository:
 
@@ -143,15 +144,15 @@ Claude runs with the read-only `GITHUB_TOKEN` and can't push, so the workflow ne
 
 2. `PERSONAL_ACCESS_TOKEN` as described above, including _Pull requests_ and _Workflows_ access. It's used only to push the branch and open the pull request, which also lets the pull request trigger your CI workflows. _Workflows_ access is required because the skill updates the action pins in `.github/workflows`, and GitHub rejects pushes that change workflow files from a token without it.
 
-GitHub disables scheduled workflows after 60 days without repository activity, and only runs them from the default branch.
+Scheduled workflows run from the default branch. In public repositories, GitHub disables them after 60 days without repository activity. [GitHub Actions documentation](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows).
 
 ### GitHub Actions
 
-Note: Action dependencies have been forked.
+The release and repository metadata workflows use these forks.
 
 | Original                                                                                      | Fork                                                                                                            | Modifications |
 | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------- |
-| [bullrich/generate-release-changelog](https://github.com/bullrich/generate-release-changelog) | [kitschpatrol/github-action-release-changelog](https://github.com/kitschpatrol/github-action-release-changelog) | ❌            |
+| [bullrich/generate-release-changelog](https://github.com/bullrich/generate-release-changelog) | [kitschpatrol/github-action-release-changelog](https://github.com/kitschpatrol/github-action-release-changelog) | ✅            |
 | [softprops/action-gh-release](https://github.com/softprops/action-gh-release)                 | [kitschpatrol/github-action-release](https://github.com/kitschpatrol/github-action-release)                     | ❌            |
 | [kbrashears5/github-action-repo-sync](https://github.com/kbrashears5/github-action-repo-sync) | [kitschpatrol/github-action-repo-sync](https://github.com/kitschpatrol/github-action-repo-sync)                 | ✅            |
 
@@ -267,7 +268,7 @@ If you're using the complete [@kitschpatrol/shared-config](https://github.com/ki
 
 Run them via the _Tasks: Run Task_ command (or the _Terminal → Run Task…_ menu item).
 
-Each task's problem matcher parses the machine-format output and populates VS Code's [Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings) with every reported issue, pointing to the offending file, line, and column.
+The task problem matcher sends diagnostics with file locations to the [VS Code Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings). Project-level messages and unparsed tool output appear in the task terminal.
 
 The tasks share a problem matcher owner with the other `@kitschpatrol/shared-config` tasks, so the panel reflects the most recent run rather than stacking duplicates.
 

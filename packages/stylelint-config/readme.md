@@ -35,7 +35,7 @@ It's a shared [Stylelint](https://stylelint.io) config, plus a command-line tool
 
 To use just this Stylelint config in isolation:
 
-1. Install the basic repository configuration files in your project root. This is required for correct PNPM behavior:
+1. From a project with a `package.json`, install the repository starter so pnpm can resolve the tools and plugins from the project root. In an existing project, review changes to `pnpm-workspace.yaml` before installing dependencies.
 
    ```sh
    pnpm --package=@kitschpatrol/repo-config dlx ksc-repo init
@@ -60,13 +60,11 @@ To use just this Stylelint config in isolation:
 - [stylelint-config-clean-order](https://github.com/kutsan/stylelint-config-clean-order)
 - [stylelint-config-html](https://www.npmjs.com/package/stylelint-config-html) _(Parses HTML, XML, Vue, Svelte, Astro, and PHP files)_
 - [stylelint-plugin-defensive-css](https://github.com/yuschick/stylelint-plugin-defensive-css) _(Recommended preset for defensive and accessible CSS)_
-- [Additional customizations](./src/index.ts)
+- [Additional customizations](./src/config.ts)
 
 ## Usage
 
-The Stylelint binary should be picked up automatically by VS Code plugins.
-
-You can call it directly, or use the script bundled with the config.
+`ksc-stylelint init` recommends the Stylelint extension for VS Code and enables validation for CSS, HTML, Svelte, and Astro. From the terminal, you can use Stylelint directly or the `ksc-stylelint` wrapper.
 
 Integrate with your `package.json` scripts as you see fit, for example:
 
@@ -119,7 +117,7 @@ Inline:
 
 Next line:
 
-`/* stylelint-disable-next-line`
+`/* stylelint-disable-next-line */`
 
 ### CLI
 
@@ -244,7 +242,7 @@ If you're using the complete [@kitschpatrol/shared-config](https://github.com/ki
 
 Run them via the _Tasks: Run Task_ command (or the _Terminal → Run Task…_ menu item).
 
-Each task's problem matcher parses the machine-format output and populates VS Code's [Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings) with every reported issue, pointing to the offending file, line, and column.
+The task problem matcher sends diagnostics with file locations to the [VS Code Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings). Project-level messages and unparsed tool output appear in the task terminal.
 
 The tasks share a problem matcher owner with the other `@kitschpatrol/shared-config` tasks, so the panel reflects the most recent run rather than stacking duplicates.
 
@@ -261,13 +259,13 @@ import { clearCache, fix, fixFile } from '@kitschpatrol/stylelint-config'
 const fixed = await fix('a { color: rgb(0, 0, 0); }\n')
 
 // Fix with a bare file extension for syntax inference
-const scss = await fix(source, 'scss')
+const svelte = await fix(source, 'svelte')
 
 // Fix with config overrides
 const withOverrides = await fix(source, { rules: { 'color-hex-length': 'long' } })
 
 // Both file type and config overrides
-const both = await fix(source, 'scss', { rules: { 'color-hex-length': 'long' } })
+const both = await fix(source, 'svelte', { rules: { 'color-hex-length': 'long' } })
 
 // Fix a file in place
 await fixFile('./src/styles.css')

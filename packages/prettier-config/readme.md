@@ -35,7 +35,7 @@ It's a shared [Prettier](https://prettier.io) config, plus a command-line tool `
 
 To use just this Prettier config in isolation:
 
-1. Install the basic repository configuration files in your project root. This is required for correct PNPM behavior:
+1. From a project with a `package.json`, install the repository starter so pnpm can resolve the tools and plugins from the project root. In an existing project, review changes to `pnpm-workspace.yaml` before installing dependencies.
 
    ```sh
    pnpm --package=@kitschpatrol/repo-config dlx ksc-repo init
@@ -47,7 +47,7 @@ To use just this Prettier config in isolation:
    pnpm add -D @kitschpatrol/prettier-config
    ```
 
-3. Add the starter `.prettierrc.js` and `.prettierignore` files to your project root, and add any customizations you'd like:
+3. Add the starter `prettier.config.ts` and `.prettierignore` files to your project root, and add any customizations you'd like:
 
    ```sh
    pnpm exec ksc-prettier init
@@ -211,7 +211,7 @@ If you're using the complete [@kitschpatrol/shared-config](https://github.com/ki
 
 Run them via the _Tasks: Run Task_ command (or the _Terminal → Run Task…_ menu item).
 
-Each task's problem matcher parses the machine-format output and populates VS Code's [Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings) with every reported issue, pointing to the offending file, line, and column.
+The task problem matcher sends diagnostics with file locations to the [VS Code Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings). Project-level messages and unparsed tool output appear in the task terminal.
 
 The tasks share a problem matcher owner with the other `@kitschpatrol/shared-config` tasks, so the panel reflects the most recent run rather than stacking duplicates.
 
@@ -240,20 +240,17 @@ await fixFile('./src/index.ts', { printWidth: 80 })
 clearCache()
 ```
 
-Config is resolved in priority order: shared defaults < local project config (via `prettier.resolveConfig`) < per-call overrides.
+The API uses the Prettier config resolved for the target file, including EditorConfig settings, and falls back to the shared config when Prettier finds none. It merges per-call overrides into that base and then applies matching file overrides.
 
 The Prettier module and resolved plugin paths are cached internally for performance across multiple calls. Use `clearCache()` to force re-initialization.
 
 ## Astro support
 
-Tailwind class sorting does not currently work in `.astro` files. [prettier-plugin-astro](https://github.com/withastro/prettier-plugin-astro) 1.0 was rebuilt on Astro's Rust compiler and now produces a JSX-style AST, but the Astro transform in [prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) still expects the 0.x node shapes and silently sorts nothing. Track progress here:
-
-- [prettier-plugin-tailwindcss PR #473](https://github.com/tailwindlabs/prettier-plugin-tailwindcss/pull/473) (pending fix)
-- [prettier-plugin-astro issue #483](https://github.com/withastro/prettier-plugin-astro/issues/483)
+With the shared config and the locked versions of `prettier-plugin-astro` (1.1.2) and `prettier-plugin-tailwindcss` (0.8.1), formatting a static `class` attribute in an Astro template preserves the input class order. Upstream merged support for the Astro 1.x syntax tree in [prettier-plugin-tailwindcss PR #473](https://github.com/tailwindlabs/prettier-plugin-tailwindcss/pull/473).
 
 ## Ruby support
 
-Ruby formatting Expects a global Ruby install >=2.7 with the following gems:
+Ruby formatting requires Ruby 2.7 or later with the following gems:
 
 - `bundler`
 - `prettier_print`
@@ -261,9 +258,7 @@ Ruby formatting Expects a global Ruby install >=2.7 with the following gems:
 - `syntax_tree-haml`
 - `syntax_tree-rbs`
 
-Locally, I provide this via `rbenv` at `~/.rbenv/shims/ruby`, but other install techniques should work.
-
-Note: Do _not_ add `plugins: ['prettier-plugin-ruby']` to the per-file scope, it must be global.
+For `.rb` files the shared config sets `rubyExecutablePath` to `~/.rbenv/shims/ruby`. If you install Ruby elsewhere, set this option in your project's `*.rb` override. The shared config already loads `@prettier/plugin-ruby`.
 
 ## SQL support
 

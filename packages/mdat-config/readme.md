@@ -35,7 +35,7 @@ It's a shared [MDAT (Markdown Autophagic Template)](https://github.com/kitschpat
 
 To use just `mdat-config` in isolation:
 
-1. Install the basic repository configuration files in your project root. This is required for correct PNPM behavior:
+1. From a project with a `package.json`, install the repository starter so pnpm can resolve the tools and plugins from the project root. In an existing project, review changes to `pnpm-workspace.yaml` before installing dependencies.
 
    ```sh
    pnpm --package=@kitschpatrol/repo-config dlx ksc-repo init
@@ -47,7 +47,7 @@ To use just `mdat-config` in isolation:
    pnpm add -D @kitschpatrol/mdat-config
    ```
 
-3. Add the starter `.mdatrc.ts` file to your project root, and add any customizations you'd like:
+3. Add the starter `mdat.config.ts` file to your project root, and add any customizations you'd like:
 
    ```sh
    pnpm exec ksc-mdat init
@@ -55,9 +55,7 @@ To use just `mdat-config` in isolation:
 
 ## Usage
 
-The `mdat` binary is specified as a peer dependency, and should be installed up automatically by PNPM.
-
-You can call it directly, or use the script bundled with the config.
+`mdat` is a dependency of this package. You can call it directly or use `ksc-mdat`.
 
 Integrate with your `package.json` scripts as you see fit, for example:
 
@@ -72,7 +70,7 @@ Integrate with your `package.json` scripts as you see fit, for example:
 
 "Fix" in this case is a slight misnomer for consistency with the other shared-config tools.
 
-It runs `mdat expand` to expand placeholder comments in your readme.md using the bundled [`mdat`](https://github.com/kitschpatrol/mdat/blob/main/readme.md) expansion rules, plus custom rules provided by `mdat-config`'s `mdat.config.ts` file, plus any additional rules specified in the repository-specific `mdat.config.ts` file.
+`ksc-mdat fix` runs `mdat expand --format` for the current package's README and each workspace package below it. The starter `mdat.config.ts` uses `mdatConfig()` to add the `shared-config` rule and any project-specific rules to the [built-in mdat rules](https://github.com/kitschpatrol/mdat/blob/main/readme.md).
 
 ### Configuration
 
@@ -205,7 +203,7 @@ If you're using the complete [@kitschpatrol/shared-config](https://github.com/ki
 
 Run them via the _Tasks: Run Task_ command (or the _Terminal → Run Task…_ menu item).
 
-Each task's problem matcher parses the machine-format output and populates VS Code's [Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings) with every reported issue, pointing to the offending file, line, and column.
+The mdat tasks report their output in the task terminal. In the aggregate tasks, diagnostics from other tools that include file locations also appear in the [VS Code Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings).
 
 The tasks share a problem matcher owner with the other `@kitschpatrol/shared-config` tasks, so the panel reflects the most recent run rather than stacking duplicates.
 
@@ -241,14 +239,7 @@ The Mdat module is cached internally for performance across multiple calls. Use 
 
 ### `No readme found` errors
 
-Running `ksc-mdat fix` can sometimes throw this error in complex repos that have additional `package.json` files that are not actually defining additional packages in the monorepo, e.g. a `package.json` that's part of a test fixture or demo project.
-
-In these cases, make sure your workspace is explicitly defined in your `pnpm-workspace.yaml`, even if there's just one package in the repo:
-
-```yml
-packages:
-  - '.'
-```
+Check that the current package has a README. In a monorepo, also check the packages matched by `packages` in `pnpm-workspace.yaml`. If a workspace glob includes a fixture or demo unintentionally, narrow the glob to the package directories you maintain.
 
 <!-- license -->
 

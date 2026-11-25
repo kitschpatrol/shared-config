@@ -23,9 +23,9 @@ It's a shared [CSpell](https://cspell.org) config, plus a command-line tool `ksc
 
 In addition to core CSpell functionality, `ksc-cspell` bundles a few extensions:
 
-- **Unused word detection:** `ksc-cspell lint` identifies "unused" words in your local CSpell configuration's `words` array that don't actually appear anywhere in your project.
+- **Unused word detection:** A full `ksc-cspell lint` run checks which entries in the local `words` array CSpell needs. An entry can be redundant even if the word appears in a file, for example when a dictionary already accepts it.
 - **Case consistency:** `ksc-cspell lint` incorporates [Case Police](https://github.com/antfu/case-police) to catch incorrectly-cased proper nouns, brands, and acronyms.
-- **Configuration cleanup:** `ksc-cspell fix` removes unused words from your local CSpell configuration's `words` array and sorts it alphabetically.
+- **Configuration cleanup:** A full `ksc-cspell fix` run removes unused and duplicate entries from the local `words` array and sorts it alphabetically. Runs scoped to individual files skip this cleanup and the unused-word check.
 
 `ksc-cspell fix` applies Case Police corrections, cleans up the CSpell configuration, and reports remaining spelling issues.
 
@@ -117,11 +117,11 @@ Additional words may be added to your project's CSpell config via the `words` ke
 
 Specific words may be ignored on a per-file basis by including a comment:
 
-`/* spell-checker: ignore $WORD, $ANOTHER_WORD, $YET_ANOTHER_WORD*/`
+`/* spell-checker: ignore mountweazel steinlaus */`
 
 For a Case Police exception in a single file, use a comment:
 
-`// @case-police-ignore $WORD, $ANOTHER_WORD, $YET_ANOTHER_WORD`
+`// @case-police-ignore uri, github`
 
 For a package-wide exception, set `casePolice.ignoreWords` in `cspell.config.ts`. This is a **`ksc-cspell` extension to the CSpell configuration**. The `cspellConfig()` helper provides its TypeScript types. Standalone CSpell ignores this field, and its standard JSON schema does not define it.
 
@@ -147,7 +147,7 @@ Blocks:
 
 #### Disabling bundled dictionaries
 
-In additional to CSpell's default dictionary configuration, this shared configuration enables a number of dictionaries that ship with CSpell for all file types:
+In addition to CSpell's default dictionary configuration, this shared configuration enables a number of dictionaries that ship with CSpell for all file types:
 
 - [`lorem-ipsum`](https://github.com/streetsidesoftware/cspell-dicts/blob/main/dictionaries/lorem-ipsum/dict/lorem.txt)
 - [`git`](https://github.com/streetsidesoftware/cspell-dicts/blob/main/dictionaries/git/cspell-ext.json)
@@ -166,38 +166,28 @@ It also includes a number of _custom_ dictionaries distributed with this package
 - `kp-names` Human names and usernames
 - `kp-tech` Tech-specific terminology, some ambiguity vs. "brands"
 
-In your project's root `.cspell.json`, you can disable any combination of these dictionaries by adding them to the `dictionaries` array with a `!` prefix.
+In the starter `cspell.config.ts`, prefix dictionary names with `!` to disable them:
 
-For example, do disable the `kp-acronyms` and `kp-brands` dictionaries:
+```ts
+import { cspellConfig } from '@kitschpatrol/cspell-config'
 
-```jsonc
-{
-  "import": "@kitschpatrol/cspell-config",
-  "dictionaries": [
-    "!kp-acronyms",
-    "!kp-brands",
-    // ...Addtional !-prefixed dicitonary names
-  ],
-}
+export default cspellConfig({
+  dictionaries: ['!kp-acronyms', '!kp-brands'],
+})
 ```
 
 If you need a massive and permissive dictionary for large writing project, take a look at [@kitschpatrol/dict-en-wiktionary](https://github.com/kitschpatrol/dict-en-wiktionary).
 
 #### Adding project-scoped words
 
-In your project's root `.cspell.json`:
+Add project words to the same config:
 
-```jsonc
-{
-  "import": "@kitschpatrol/cspell-config",
-  "words": [
-    "mountweazel",
-    "steinlaus",
-    "jungftak",
-    "esquivalience",
-    // ...Additional words
-  ],
-}
+```ts
+import { cspellConfig } from '@kitschpatrol/cspell-config'
+
+export default cspellConfig({
+  words: ['esquivalience', 'jungftak', 'mountweazel', 'steinlaus'],
+})
 ```
 
 ### CLI
@@ -319,7 +309,7 @@ If you're using the complete [@kitschpatrol/shared-config](https://github.com/ki
 
 Run them via the _Tasks: Run Task_ command (or the _Terminal → Run Task…_ menu item).
 
-Each task's problem matcher parses the machine-format output and populates VS Code's [Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings) with every reported issue, pointing to the offending file, line, and column.
+The task problem matcher sends diagnostics with file locations to the [VS Code Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings). Project-level messages and unparsed tool output appear in the task terminal.
 
 The tasks share a problem matcher owner with the other `@kitschpatrol/shared-config` tasks, so the panel reflects the most recent run rather than stacking duplicates.
 
@@ -329,7 +319,7 @@ If your project already has a `.vscode/tasks.json`, `init` merges by task label:
 
 This config includes a bunch of words I've happened to have needed to use. Your preferences will vary.
 
-As part of the `lint` command process, `@kitschpatrol/cspell-config` also runs a check to identify any words in your config file's `"words"` array that are _do not_ actually appear anywhere else in your project. This was inspired by [Zamiell's](https://github.com/Zamiell) [cspell-check-unused-words](https://github.com/complete-ts/cspell-check-unused-words) project.
+The unused-word check was inspired by [Zamiell's cspell-check-unused-words](https://github.com/complete-ts/cspell-check-unused-words).
 
 <!-- license -->
 

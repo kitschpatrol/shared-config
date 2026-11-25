@@ -35,7 +35,7 @@ It's a shared [Remark](https://github.com/remarkjs/remark/blob/main/packages/rem
 
 To use just this Remark config in isolation:
 
-1. Install the basic repository configuration files in your project root. This is required for correct PNPM behavior:
+1. From a project with a `package.json`, install the repository starter so pnpm can resolve the tools and plugins from the project root. In an existing project, review changes to `pnpm-workspace.yaml` before installing dependencies.
 
    ```sh
    pnpm --package=@kitschpatrol/repo-config dlx ksc-repo init
@@ -47,7 +47,7 @@ To use just this Remark config in isolation:
    pnpm add -D @kitschpatrol/remark-config
    ```
 
-3. Add the starter `.remarkrc.js` and files to your project root, and add any customizations you'd like:
+3. Add the starter `.remarkrc.js` file to your project root, and add any customizations you'd like:
 
    ```sh
    pnpm exec ksc-remark init

@@ -35,17 +35,18 @@ It's a shared [ESLint](https://eslint.org) config, plus a command-line tool `ksc
 
 To use just this ESLint config in isolation:
 
-1. Install the basic repository configuration files in your project root. This is required for correct PNPM behavior:
+1. From a project with a `package.json`, install the repository starter so pnpm can resolve the tools and plugins from the project root. In an existing project, review changes to `pnpm-workspace.yaml` before installing dependencies.
 
    ```sh
    pnpm --package=@kitschpatrol/repo-config dlx ksc-repo init
    ```
 
-2. Install and initialize the required TypeScript `tsconfig.json` configuration in your project root:
+2. For type-aware TypeScript linting, use your existing `tsconfig.json` or install the shared starter:
 
    ```sh
    pnpm add -D @kitschpatrol/typescript-config
    pnpm --package=@kitschpatrol/typescript-config dlx ksc-typescript init
+   pnpm exec ksc-typescript init
    ```
 
 3. Add the package:
@@ -54,25 +55,23 @@ To use just this ESLint config in isolation:
    pnpm add -D @kitschpatrol/eslint-config
    ```
 
-4. Add the starter `eslint.config.ts` config files to your project root, and add any overrides you'd like:
+4. Add the starter `eslint.config.ts` to your project root, then customize it as needed:
 
    ```sh
-   pnpm exec eslint-ksc init
+   pnpm exec ksc-eslint init
    ```
 
 ## Usage
 
-The ESLint binary should be picked up automatically by VS Code plugins.
-
-You can call it directly, or use the script bundled with the config.
+`ksc-eslint init` recommends the ESLint extension for VS Code. From the terminal, you can use ESLint directly or the `ksc-eslint` wrapper.
 
 Integrate with your `package.json` scripts as you see fit, for example:
 
 ```json
 {
   "scripts": {
-    "lint": "eslint-config lint",
-    "fix": "eslint-config fix"
+    "lint": "ksc-eslint lint",
+    "fix": "ksc-eslint fix"
   }
 }
 ```
@@ -199,7 +198,7 @@ If you're using the complete [@kitschpatrol/shared-config](https://github.com/ki
 
 Run them via the _Tasks: Run Task_ command (or the _Terminal → Run Task…_ menu item).
 
-Each task's problem matcher parses the machine-format output and populates VS Code's [Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings) with every reported issue, pointing to the offending file, line, and column.
+The task problem matcher sends diagnostics with file locations to the [VS Code Problems panel](https://code.visualstudio.com/docs/editing/editingevolved#_errors-warnings). Project-level messages and unparsed tool output appear in the task terminal.
 
 The tasks share a problem matcher owner with the other `@kitschpatrol/shared-config` tasks, so the panel reflects the most recent run rather than stacking duplicates.
 
@@ -225,7 +224,7 @@ const withOptions = await fix(code, { react: true })
 const withBoth = await fix(code, 'tsx', { react: true })
 
 // Fix a file in place with options
-await fixFile('./src/index.ts', { type: 'lib' })
+await fixFile('./src/index.ts', { ts: { overrides: { 'ts/no-explicit-any': 'off' } } })
 
 // Clear cached ESLint module and instances
 clearCache()
@@ -241,13 +240,13 @@ The ESLint module and instances are cached internally for performance across mul
 
 `ksc-eslint lint` and `ksc-eslint fix` never pass `--cache` to ESLint, and the shared `--cache` option has no effect on them.
 
-ESLint's cache is per-file: a result is reused whenever the file's own content and the resolved config are unchanged. Type-aware rules (enabled by default whenever a `tsconfig.json` is found) and cross-file rules like `import/no-cycle` also depend on the types and exports of other files, on `tsconfig.json`, on declaration files, and on generated types like Astro's `.astro/` output, none of which are part of the cache key. Changing a function's return type in `a.ts` can make a cached result for `b.ts` wrong in either direction: a stale error that `--no-cache` clears, or a stale pass that hides a real one. The `metadata` and `content` cache strategies differ only in how they detect changes to the file itself, so neither helps. typescript-eslint's [FAQ](https://typescript-eslint.io/troubleshooting/faqs/eslint#can-i-use-eslints---cache-with-typescript-eslint) recommends against `--cache` for the same reason.
+ESLint's cache is per-file: a result is reused whenever the file's own content and the resolved config are unchanged. Type-aware rules (enabled by default whenever a `tsconfig.json` is found) and cross-file rules like `import/no-unresolved` also depend on the types and exports of other files, on `tsconfig.json`, on declaration files, and on generated types like Astro's `.astro/` output, none of which are part of the cache key. Changing a function's return type in `a.ts` can make a cached result for `b.ts` wrong in either direction: a stale error that `--no-cache` clears, or a stale pass that hides a real one. The `metadata` and `content` cache strategies differ only in how they detect changes to the file itself, so neither helps. typescript-eslint's [FAQ](https://typescript-eslint.io/troubleshooting/faqs/eslint#can-i-use-eslints---cache-with-typescript-eslint) recommends against `--cache` for the same reason.
 
 The other tools that cache (CSpell, Prettier, and Stylelint) evaluate each file in isolation, so their per-file caches remain enabled.
 
 ### Config location
 
-Regrettably the `eslint-config init --location package` option is not supported due to ESLint's removal of support for putting configuration in `package.json`. See ESLint discussion thread [18131](https://github.com/eslint/eslint/discussions/18131).
+`ksc-eslint init` writes `eslint.config.ts`. ESLint's flat config requires a separate configuration file. [ESLint discussion #18131](https://github.com/eslint/eslint/discussions/18131).
 
 ### Preset generation
 
