@@ -1,8 +1,10 @@
 /* CSpell:disable */
+// @case-police-ignore Github, Uri, Typescript
 import { execaNode } from 'execa'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { cspellConfig } from '../src/config.js'
 
 const packageRoot = path.resolve(import.meta.dirname, '..')
 const cliBin = path.join(packageRoot, 'bin/cli.js')
@@ -38,6 +40,46 @@ async function writeWorkFile(name: string, content: string) {
 	await fs.writeFile(filePath, content, 'utf8')
 	return filePath
 }
+
+describe('package-wide Case Police exceptions', () => {
+	it(
+		'combines imported and local exceptions for lint and fix while checking spelling',
+		async () => {
+			await writeWorkFile('base.json', JSON.stringify({ casePolice: { ignoreWords: ['uri'] } }))
+			const config = cspellConfig({
+				casePolice: { ignoreWords: [' github '] },
+				flagWords: ['Github'],
+				import: './base.json',
+			})
+			await writeWorkFile('cspell.json', JSON.stringify(config))
+			const file = await writeWorkFile('document.md', 'Uri Github Typescript\n')
+
+			const lint = await runCli('lint', 'document.md', '--format', 'machine')
+			expect(lint.exitCode).toBe(1)
+			expect(lint.stdout).toContain('Forbidden word (Github)')
+			expect(lint.stdout).not.toContain('Case error: "Github"')
+			expect(lint.stdout).not.toContain('Case error: "Uri"')
+			expect(lint.stdout).toContain('Case error: "Typescript"')
+
+			const fix = await runCli('fix', 'document.md', '--format', 'machine')
+			expect(fix.exitCode).toBe(1)
+			expect(fix.stdout).toContain('Forbidden word (Github)')
+			expect(await fs.readFile(file, 'utf8')).toBe('Uri Github TypeScript\n')
+		},
+		testTimeout,
+	)
+
+	it(
+		'reports a malformed word list from an untyped configuration',
+		async () => {
+			await writeWorkFile('cspell.json', JSON.stringify({ casePolice: { ignoreWords: [42] } }))
+			const { exitCode, stderr } = await runCli('lint')
+			expect(exitCode).toBe(1)
+			expect(stderr).toContain('Each entry in casePolice.ignoreWords must be one nonempty name')
+		},
+		testTimeout,
+	)
+})
 
 describe('fix words in typescript config', () => {
 	it(

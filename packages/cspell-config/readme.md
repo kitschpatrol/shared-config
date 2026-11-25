@@ -27,7 +27,7 @@ In addition to core CSpell functionality, `ksc-cspell` bundles a few extensions:
 - **Case consistency:** `ksc-cspell lint` incorporates [Case Police](https://github.com/antfu/case-police) to catch incorrectly-cased proper nouns, brands, and acronyms.
 - **Configuration cleanup:** `ksc-cspell fix` removes unused words from your local CSpell configuration's `words` array and sorts it alphabetically.
 
-Note that the `fix` command only maintains your CSpell configuration — it never touches the spelling issues themselves.
+`ksc-cspell fix` applies Case Police corrections, cleans up the CSpell configuration, and reports remaining spelling issues.
 
 <!-- recommendation -->
 
@@ -55,7 +55,7 @@ To use just this CSpell config in isolation:
    pnpm add -D @kitschpatrol/cspell-config
    ```
 
-3. Add the starter `.cspell.json` file to your project root, and add any customizations you'd like:
+3. Add the starter `cspell.config.ts` file to your project root, and add any customizations you'd like:
 
    ```sh
    pnpm exec ksc-cspell init
@@ -82,7 +82,7 @@ Integrate with your `package.json` scripts as you see fit, for example:
 To create a `cspell.config.ts` in your project root:
 
 ```sh
-pnpm exec ksc-knip init
+pnpm exec ksc-cspell init
 ```
 
 (Note that this will delete the `cspell` property in your `package.json`!)
@@ -119,9 +119,23 @@ Specific words may be ignored on a per-file basis by including a comment:
 
 `/* spell-checker: ignore $WORD, $ANOTHER_WORD, $YET_ANOTHER_WORD*/`
 
-Likewise to ignore certain Case Police words:
+For a Case Police exception in a single file, use a comment:
 
 `// @case-police-ignore $WORD, $ANOTHER_WORD, $YET_ANOTHER_WORD`
+
+For a package-wide exception, set `casePolice.ignoreWords` in `cspell.config.ts`. This is a **`ksc-cspell` extension to the CSpell configuration**. The `cspellConfig()` helper provides its TypeScript types. Standalone CSpell ignores this field, and its standard JSON schema does not define it.
+
+```ts
+import { cspellConfig } from '@kitschpatrol/cspell-config'
+
+export default cspellConfig({
+  casePolice: {
+    ignoreWords: ['uri', 'github'],
+  },
+})
+```
+
+`ksc-cspell lint` and `ksc-cspell fix` pass these names to Case Police via `--disable`. Each entry exempts every casing of that name throughout the package. Entries from imported configurations and the local configuration are combined. CSpell still checks spelling in those files, including the listed words.
 
 #### Ignoring code
 

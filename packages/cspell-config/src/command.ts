@@ -1,4 +1,4 @@
-import { getDefaultConfigLoader, resolveConfigFileImports } from 'cspell-lib'
+import { getDefaultConfigLoader, getSources, resolveConfigFileImports } from 'cspell-lib'
 import { constants } from 'node:fs'
 import { access } from 'node:fs/promises'
 import path from 'node:path'
@@ -37,26 +37,55 @@ async function getCspellConfigFilePath(): Promise<string | undefined> {
 	return config === undefined ? undefined : fileURLToPath(config.url)
 }
 
-async function getCspellIgnorePaths(): Promise<string> {
-	// Resolve cspell ignore paths for Case Police
+function readCasePoliceIgnoreWords(options: unknown): string[] {
+	if (options === undefined) {
+		return []
+	}
 
+	if (typeof options !== 'object' || options === null || Array.isArray(options)) {
+		throw new TypeError('casePolice must be a configuration object.')
+	}
+
+	if (!('ignoreWords' in options) || options.ignoreWords === undefined) {
+		return []
+	}
+
+	const words = options.ignoreWords
+	if (!Array.isArray(words)) {
+		throw new TypeError('casePolice.ignoreWords must be an array of strings.')
+	}
+
+	return words.map((word: unknown) => {
+		if (typeof word !== 'string' || word.trim() === '' || word.includes(',')) {
+			throw new TypeError(
+				'Each entry in casePolice.ignoreWords must be one nonempty name without commas.',
+			)
+		}
+
+		return word.trim().toLowerCase()
+	})
+}
+
+async function loadCspellConfig() {
 	const config = await getDefaultConfigLoader().searchForConfigFile(undefined)
 	if (config === undefined) {
 		throw new Error('No CSpell configuration found.')
 	}
 
 	const resolvedConfig = await resolveConfigFileImports(config)
-
-	if (resolvedConfig.ignorePaths === undefined) {
-		return ''
-	}
-
-	// Comma-delimited list of paths
-	const globStrings: string[] = Array.from(resolvedConfig.ignorePaths, (ignorePathEntry) =>
-		typeof ignorePathEntry === 'string' ? ignorePathEntry : ignorePathEntry.glob,
+	// CSpell merges its own word lists, but replaces unknown fields when resolving imports.
+	const ignoreWords = new Set(
+		getSources(resolvedConfig).flatMap((source) =>
+			'casePolice' in source ? readCasePoliceIgnoreWords(source.casePolice) : [],
+		),
 	)
-
-	return globStrings.join(',')
+	return {
+		settings: {
+			...resolvedConfig,
+			...('casePolice' in resolvedConfig && { casePolice: { ignoreWords: [...ignoreWords] } }),
+		},
+		url: config.url,
+	}
 }
 
 // "src/foo.ts:12:5 - Unknown word (example) fix: (examples)"
@@ -235,6 +264,21 @@ async function getCasePoliceDictionaryPath(): Promise<string> {
 	return source
 }
 
+async function getCasePoliceFlags(): Promise<string[]> {
+	const { settings } = await loadCspellConfig()
+	const paths = Array.from(settings.ignorePaths ?? [], (entry) =>
+		typeof entry === 'string' ? entry : entry.glob,
+	)
+	const words = settings.casePolice?.ignoreWords ?? []
+	return [
+		'--dict',
+		await getCasePoliceDictionaryPath(),
+		'--ignore',
+		paths.join(','),
+		...(words.length > 0 ? [`--disable=${words.join(',')}`] : []),
+	]
+}
+
 // @case-police-ignore Github
 // "Github → GitHub \t ./src/command.ts:63:27" (words are single tokens)
 const CASE_POLICE_ISSUE_REGEX =
@@ -276,16 +320,9 @@ export function parseCasePoliceOutput(context: CollectContext): CollectResult {
 }
 
 async function printCspellConfigCommand(logStream: NodeJS.WritableStream): Promise<number> {
-	const config = await getDefaultConfigLoader().searchForConfigFile(undefined)
-	if (config === undefined) {
-		throw new Error('No CSpell configuration found.')
-	}
-
-	const configName = 'cspell'
-	logStream.write(`Found ${configName} readme configuration at "${fileURLToPath(config.url)}"\n`)
-
-	const resolvedConfig = await resolveConfigFileImports(config)
-	const prettyAndColorfulJsonLines = stringify(resolvedConfig).split('\n')
+	const { settings, url } = await loadCspellConfig()
+	logStream.write(`Found CSpell configuration at "${fileURLToPath(url)}"\n`)
+	const prettyAndColorfulJsonLines = stringify(settings).split('\n')
 	for (const line of prettyAndColorfulJsonLines) {
 		logStream.write(`${line}\n`)
 	}
@@ -308,13 +345,7 @@ export const commandDefinition: CommandDefinition = {
 						logColor: 'cyanBright',
 						logPrefix: '[Case Police]',
 						name: 'case-police',
-						optionFlags: [
-							'--fix',
-							'--dict',
-							await getCasePoliceDictionaryPath(),
-							'--ignore',
-							await getCspellIgnorePaths(),
-						],
+						optionFlags: ['--fix', ...(await getCasePoliceFlags())],
 						// Only show word recommendations, drop banner and summary noise
 						outputFilter: (line) => !line.includes('→'),
 						receivePositionalArguments: true,
@@ -375,12 +406,7 @@ export const commandDefinition: CommandDefinition = {
 						logColor: 'cyanBright',
 						logPrefix: '[Case Police]',
 						name: 'case-police',
-						optionFlags: [
-							'--dict',
-							await getCasePoliceDictionaryPath(),
-							'--ignore',
-							await getCspellIgnorePaths(),
-						],
+						optionFlags: await getCasePoliceFlags(),
 						// Only show word recommendations, drop banner and summary noise
 						outputFilter: (line) => !line.includes('→'),
 						receivePositionalArguments: true,

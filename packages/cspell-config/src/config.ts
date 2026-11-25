@@ -1,6 +1,16 @@
-import type { CSpellUserSettings as CspellConfig } from '@cspell/cspell-types'
+import type { CSpellUserSettings } from '@cspell/cspell-types'
 
-export type { CSpellUserSettings as CspellConfig } from '@cspell/cspell-types'
+/** CSpell settings with the `ksc-cspell` extension for Case Police. */
+export type CspellConfig = CSpellUserSettings & {
+	/** Package-wide Case Police options for `ksc-cspell lint` and `fix`. */
+	casePolice?: {
+		/**
+		 * Case-insensitive names to skip during case checks. Entries from imported
+		 * configurations and the local configuration are combined.
+		 */
+		ignoreWords?: readonly string[]
+	}
+}
 
 export const sharedCspellConfig: CspellConfig = {
 	allowCompoundWords: false,
