@@ -1,4 +1,3 @@
-import type { Linter } from 'eslint'
 import { ESLint } from 'eslint'
 import fs from 'node:fs/promises'
 import os from 'node:os'
@@ -57,12 +56,10 @@ async function getExtraFileExtensions(eslint: ESLint, fileName: string): Promise
 		extraFileExtensions?: unknown
 	}
 
-	// ESLint currently types this API's result as `any`.
-	// eslint-disable-next-line ts/no-unsafe-assignment
-	const config: Linter.Config | undefined = await eslint.calculateConfigForFile(
+	const config: ESLint.CalculatedConfig | undefined = await eslint.calculateConfigForFile(
 		path.join(tempDirectory, fileName),
 	)
-	const parserOptions = config?.languageOptions?.parserOptions as ParserOptions | undefined
+	const parserOptions = config?.languageOptions.parserOptions as ParserOptions | undefined
 
 	return parserOptions?.extraFileExtensions
 }

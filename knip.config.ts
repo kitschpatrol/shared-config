@@ -5,12 +5,7 @@ import { knipConfig, sharedKnipConfig } from '@kitschpatrol/knip-config'
 const sharedEntry = typeof sharedKnipConfig === 'function' ? [] : (sharedKnipConfig.entry ?? [])
 
 export default knipConfig({
-	ignore: [
-		'**/init/**',
-		'test/fixtures/**',
-		'**/test/fixtures/**',
-		'packages/eslint-config/src/presets/**',
-	],
+	ignore: ['**/init/**', '**/test/fixtures/**', 'packages/eslint-config/src/presets/**'],
 	ignoreBinaries: ['ksdiff', 'pbcopy'],
 	ignoreDependencies: [
 		// Consumed only via marker-driven dynamic imports in the preset generation script

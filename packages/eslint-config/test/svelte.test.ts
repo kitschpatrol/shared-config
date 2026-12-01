@@ -1,4 +1,3 @@
-import type { Linter } from 'eslint'
 import { ESLint } from 'eslint'
 import path from 'node:path'
 import { beforeAll, describe, expect, it } from 'vitest'
@@ -95,9 +94,7 @@ describe('Svelte parsing', () => {
 	})
 
 	it('applies the SvelteKit route exception to the effective TypeScript config', async () => {
-		// ESLint currently types this API's result as `any`.
-		// eslint-disable-next-line ts/no-unsafe-assignment
-		const config: Linter.Config | undefined = await eslint.calculateConfigForFile(
+		const config: ESLint.CalculatedConfig | undefined = await eslint.calculateConfigForFile(
 			'src/routes/example/+page.ts',
 		)
 
