@@ -1715,7 +1715,7 @@ export interface RuleOptions {
 	 *
 	 * @see https://github.com/gajus/eslint-plugin-jsdoc/blob/main/docs/rules/imports-as-dependencies.md#repos-sticky-header
 	 */
-	'jsdoc/imports-as-dependencies'?: Linter.RuleEntry<[]>
+	'jsdoc/imports-as-dependencies'?: Linter.RuleEntry<JsdocImportsAsDependencies>
 	/**
 	 * This rule reports doc comments that only restate their attached name.
 	 *
@@ -5034,6 +5034,12 @@ export interface RuleOptions {
 	 * @see https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/process-exit-as-throw.md
 	 */
 	'node/process-exit-as-throw'?: Linter.RuleEntry<[]>
+	/**
+	 * Require a timeout or signal for child processes
+	 *
+	 * @see https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/require-child-process-timeout.md
+	 */
+	'node/require-child-process-timeout'?: Linter.RuleEntry<[]>
 	/**
 	 * Require correct usage of hashbang
 	 *
@@ -8715,7 +8721,7 @@ export interface RuleOptions {
 	 *
 	 * @see https://typescript-eslint.io/rules/adjacent-overload-signatures
 	 */
-	'ts/adjacent-overload-signatures'?: Linter.RuleEntry<[]>
+	'ts/adjacent-overload-signatures'?: Linter.RuleEntry<TsAdjacentOverloadSignatures>
 	/**
 	 * Require consistently using either `T[]` or `Array<T>` for arrays
 	 *
@@ -14265,6 +14271,20 @@ type JsdocImplementsOnClasses =
 							context?: string
 					  }
 				)[]
+
+				fix?: 'remove' | 'type'
+			},
+	  ]
+// ----- jsdoc/imports-as-dependencies -----
+type JsdocImportsAsDependencies =
+	| []
+	| [
+			{
+				dependencies?: boolean
+
+				devDependencies?: boolean
+
+				peerDependencies?: boolean
 			},
 	  ]
 // ----- jsdoc/informative-docs -----
@@ -14566,6 +14586,15 @@ type JsdocRequireDescription =
 				descriptionStyle?: 'body' | 'tag' | 'any'
 
 				exemptedBy?: string[]
+
+				publicOnly?:
+					| boolean
+					| {
+							ancestorsOnly?: boolean
+							cjs?: boolean
+							esm?: boolean
+							window?: boolean
+					  }
 			},
 	  ]
 // ----- jsdoc/require-description-complete-sentence -----
@@ -14738,6 +14767,8 @@ type JsdocRequireParam =
 				unnamedRootBase?: string[]
 
 				useDefaultObjectProperties?: boolean
+
+				useObjectTypeForDestructuredRoots?: boolean
 			},
 	  ]
 // ----- jsdoc/require-param-description -----
@@ -14754,6 +14785,15 @@ type JsdocRequireParamDescription =
 				)[]
 
 				defaultDestructuredRootDescription?: string
+
+				publicOnly?:
+					| boolean
+					| {
+							ancestorsOnly?: boolean
+							cjs?: boolean
+							esm?: boolean
+							window?: boolean
+					  }
 
 				setDefaultDestructuredRootDescription?: boolean
 			},
@@ -14868,6 +14908,15 @@ type JsdocRequireReturnsDescription =
 							context?: string
 					  }
 				)[]
+
+				publicOnly?:
+					| boolean
+					| {
+							ancestorsOnly?: boolean
+							cjs?: boolean
+							esm?: boolean
+							window?: boolean
+					  }
 			},
 	  ]
 // ----- jsdoc/require-returns-type -----
@@ -19759,6 +19808,7 @@ type NodeNoUnsupportedFeaturesNodeBuiltins =
 			{
 				version?: string
 				allowExperimental?: boolean
+				allowUnflagged?: boolean
 				ignores?: (
 					| '__filename'
 					| '__dirname'
@@ -32410,6 +32460,14 @@ type TomlSpacedComment =
 	  ]
 // ----- toml/table-bracket-spacing -----
 type TomlTableBracketSpacing = [] | ['always' | 'never']
+// ----- ts/adjacent-overload-signatures -----
+type TsAdjacentOverloadSignatures =
+	| []
+	| [
+			{
+				ignoreAccessors?: boolean
+			},
+	  ]
 // ----- ts/array-type -----
 type TsArrayType =
 	| []

@@ -430,7 +430,6 @@ export const sharedScriptConfig: TypedFlatConfigItem = {
 				varsIgnorePattern: '^_',
 			},
 		],
-		'ts/sort-type-constituents': 'off', // Conflicts with perfectionist/sort-intersection-types
 		'unicorn/consistent-boolean-name': 'off', // Superseded by ts/naming-convention boolean prefix enforcement
 		'unicorn/consistent-class-member-order': 'off', // Conflicts with perfectionist/sort-classes
 		'unicorn/filename-case': ['error', { checkDirectories: false }], // Directory checking is too aggressive for consumers
