@@ -2,7 +2,13 @@ allowBuilds:
   esbuild: true
 ignoreWorkspaceRootCheck: true
 overrides:
-  normalize-package-data: ^9.0.0
+  # These callers use glob's promise API. Remove each override when the caller upgrades from glob 10.
+  '@npmcli/map-workspaces@3>glob@10': ^15.0.0
+  '@npmcli/package-json@5>glob@10': ^15.0.0
+  # These declarations use types also exported by ESLint 10. Remove when they accept ESLint 10.
+  '@types/eslint-plugin-jsx-a11y@6.10.1>eslint': ^10.16.0
+  # unified-engine 11 uses hasMagic() and the promise returned by glob(). Remove when v11 leaves the tree.
+  'unified-engine@11>glob@10': ^15.0.0
 packages:
   - packages/*
 peerDependencyRules:

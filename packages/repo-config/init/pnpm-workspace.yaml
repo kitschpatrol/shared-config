@@ -2,6 +2,11 @@ allowBuilds:
   esbuild: true
   oxc-resolver: true
   unrs-resolver: true
+overrides:
+  # These callers use glob's promise API. Remove each override when the caller upgrades from glob 10.
+  '@npmcli/map-workspaces@3>glob@10': ^15.0.0
+  '@npmcli/package-json@5>glob@10': ^15.0.0
+  'unified-engine@11>glob@10': ^15.0.0
 peerDependencyRules:
   allowedVersions:
     # Remove once the installed version declares ESLint 10 support.
