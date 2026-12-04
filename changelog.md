@@ -13,29 +13,29 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 
 ### Added
 
-- [@kitschpatrol/eslint-config Unreleased](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/eslint-config/changelog.md#unreleased): Enable new rules from eslint-plugin-unicorn 80, typescript-eslint 8.73, and eslint-config-xo 8, including `ts/method-signature-style` and `unicorn/prefer-options-parameter`.
-- [@kitschpatrol/stylelint-config Unreleased](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/stylelint-config/changelog.md#unreleased): Enable five rules added in `stylelint-config-recommended` 19, including `selector-no-invalid` and `value-no-invalid`.
+- [@kitschpatrol/eslint-config 8.15.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/eslint-config/changelog.md#8150---2026-11-19): Enable new rules from eslint-plugin-unicorn 80, typescript-eslint 8.73, and eslint-config-xo 8, including `ts/method-signature-style` and `unicorn/prefer-options-parameter`.
+- [@kitschpatrol/stylelint-config 8.15.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/stylelint-config/changelog.md#8150---2026-11-19): Enable five rules added in `stylelint-config-recommended` 19, including `selector-no-invalid` and `value-no-invalid`.
 
 ### Changed
 
 - Generate changelogs with chagent during `pnpm release`.
 - Exclude `changelog.md` files from CSpell and ESLint checks.
-- [@kitschpatrol/cspell-config Unreleased](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/cspell-config/changelog.md#unreleased): Exclude `**/changelog.md` and `**/CHANGELOG*.md` from default spell checks.
-- [@kitschpatrol/eslint-config Unreleased](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/eslint-config/changelog.md#unreleased): Require camelCase private class members without a leading underscore in JSX and TSX files, swap several `ts/` rules for their core or unicorn equivalents, and disable `unicorn/no-invalid-argument-count` and `unicorn/no-useless-undefined` in TypeScript files, including Astro and Svelte.
-- [@kitschpatrol/eslint-config Unreleased](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/eslint-config/changelog.md#unreleased): Exclude lowercase `changelog.md` files from default ESLint linting.
-- [@kitschpatrol/knip-config Unreleased](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/knip-config/changelog.md#unreleased): Ignore `@kitschpatrol/chagent` as an unused dependency.
-- [@kitschpatrol/repo-config Unreleased](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/repo-config/changelog.md#unreleased): Generate GitHub release notes from `changelog.md` when available.
-- [@kitschpatrol/stylelint-config Unreleased](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/stylelint-config/changelog.md#unreleased): Update Stylelint to 18 and `stylelint-config-standard` to 41.
+- [@kitschpatrol/cspell-config 8.15.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/cspell-config/changelog.md#8150---2026-11-19): Exclude `**/changelog.md` and `**/CHANGELOG*.md` from default spell checks.
+- [@kitschpatrol/eslint-config 8.15.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/eslint-config/changelog.md#8150---2026-11-19): Require camelCase private class members without a leading underscore in JSX and TSX files, swap several `ts/` rules for their core or unicorn equivalents, and disable `unicorn/no-invalid-argument-count` and `unicorn/no-useless-undefined` in TypeScript files, including Astro and Svelte.
+- [@kitschpatrol/eslint-config 8.15.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/eslint-config/changelog.md#8150---2026-11-19): Exclude lowercase `changelog.md` files from default ESLint linting.
+- [@kitschpatrol/knip-config 8.15.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/knip-config/changelog.md#8150---2026-11-19): Ignore `@kitschpatrol/chagent` as an unused dependency.
+- [@kitschpatrol/repo-config 8.15.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/repo-config/changelog.md#8150---2026-11-19): Generate GitHub release notes from `changelog.md` when available.
+- [@kitschpatrol/stylelint-config 8.15.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/stylelint-config/changelog.md#8150---2026-11-19): Update Stylelint to 18 and `stylelint-config-standard` to 41.
 - **Breaking:** Require custom Stylelint configs, plugins, and direct CLI calls to follow Stylelint 18 in `@kitschpatrol/stylelint-config` and `@kitschpatrol/shared-config`. Custom configs for `@kitschpatrol/eslint-config` must also replace removed Stylistic rule names.
 
 ### Documentation
 
-- [@kitschpatrol/repo-config Unreleased](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/repo-config/changelog.md#unreleased): Correct the dependency-update workflow's schedule in the readme.
+- [@kitschpatrol/repo-config 8.15.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/repo-config/changelog.md#8150---2026-11-19): Correct the dependency-update workflow's schedule in the readme.
 
 ### Maintenance
 
-- [@kitschpatrol/eslint-config Unreleased](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/eslint-config/changelog.md#unreleased): Update `@stylistic/eslint-plugin` to 6, `eslint-plugin-unicorn` to 80, `eslint-config-xo` to 8, and `local-pkg` to 2.
-- [@kitschpatrol/repo-config Unreleased](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/repo-config/changelog.md#unreleased): Update workflow actions in the init templates.
+- [@kitschpatrol/eslint-config 8.15.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/eslint-config/changelog.md#8150---2026-11-19): Update `@stylistic/eslint-plugin` to 6, `eslint-plugin-unicorn` to 80, `eslint-config-xo` to 8, and `local-pkg` to 2.
+- [@kitschpatrol/repo-config 8.15.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/repo-config/changelog.md#8150---2026-11-19): Update workflow actions in the init templates.
 - Stage generated changelogs through the bumpp hook during `pnpm release` to keep unrelated working-tree files out of release commits.
 - Update CSpell in `@kitschpatrol/cspell-config` and Knip in `@kitschpatrol/knip-config`, refresh Prettier across the workspace, and update the monorepo's pnpm, build, and test tooling.
 
