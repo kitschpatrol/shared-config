@@ -138,7 +138,8 @@ export const commandDefinition: CommandDefinition = {
 			locationOptionFlag: true, // Knip doesn't support references to config files in package.json?
 		},
 		lint: {
-			commands: [
+			// Resolved lazily so project detection happens at execution time
+			commands: () => [
 				{
 					collect: {
 						optionFlags: [

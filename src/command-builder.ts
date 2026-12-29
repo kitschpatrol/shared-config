@@ -139,7 +139,7 @@ export type CommandCli = CommandCommon & {
 
 /** A nested command group executed in-process under the same worker budget. */
 export type CommandGroup = CommandCommon & {
-	commands: (() => Promise<Command[]>) | Command[]
+	commands: (() => Command[] | Promise<Command[]>) | Command[]
 	kind: 'group'
 	/** Whether commands in the same stage are parallel-safe. */
 	parallel?: boolean
@@ -176,7 +176,7 @@ type LintCommand = {
 	 * Commands to run, or a function that resolves them at execution time (e.g.
 	 * for project-dependent command selection).
 	 */
-	commands: (() => Promise<Command[]>) | Command[]
+	commands: (() => Command[] | Promise<Command[]>) | Command[]
 	description: string
 	/**
 	 * Run commands in each stage concurrently, subject to the global worker
@@ -198,7 +198,7 @@ type LintCommand = {
 
 /** Resolve a static or lazily-generated command list. */
 async function resolveCommands(
-	commands: (() => Promise<Command[]>) | Command[],
+	commands: (() => Command[] | Promise<Command[]>) | Command[],
 ): Promise<Command[]> {
 	return typeof commands === 'function' ? commands() : commands
 }

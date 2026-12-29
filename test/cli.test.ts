@@ -1,5 +1,6 @@
 import { execa } from 'execa'
 import fse from 'fs-extra'
+import os from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -35,6 +36,33 @@ describe('CLI basics', () => {
 
 		expect(exitCode).toMatchInlineSnapshot(`0`)
 		expect(stdout).toBe(version)
+	})
+
+	it.each([
+		'cspell-config',
+		'eslint-config',
+		'knip-config',
+		'mdat-config',
+		'prettier-config',
+		'remark-config',
+		'repo-config',
+		'shared-config',
+		'stylelint-config',
+		'typescript-config',
+	])('should print the %s version outside of a package', async (packageName) => {
+		const directory = await fse.mkdtemp(path.join(os.tmpdir(), 'ksc-outside-package-'))
+
+		try {
+			const { exitCode, stderr, stdout } = await execa(
+				process.execPath,
+				[path.resolve('packages', packageName, 'bin', 'cli.js'), '--version'],
+				{ cwd: directory, reject: false },
+			)
+
+			expect({ exitCode, stderr, stdout }).toEqual({ exitCode: 0, stderr: '', stdout: version })
+		} finally {
+			await fse.rm(directory, { force: true, recursive: true })
+		}
 	})
 
 	it('should print version with short flag', async () => {

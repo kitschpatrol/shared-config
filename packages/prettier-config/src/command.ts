@@ -60,8 +60,6 @@ export function parsePrettierOutput(context: CollectContext): CollectResult {
 //   - When invoked on a path outside any project (orphan files, ad-hoc CI runs)
 //     prettier finds no config and loads no plugins. CLI flags ensure non-builtin
 //     parsers (svelte, astro, sh, …) still work.
-// Ignore paths must be resolved at the project root for prettier to honor them
-// when invoked from a subdirectory.
 const sharedOptions = [
 	'--log-level=warn',
 	// Explicit file arguments prettier has no parser for are skipped instead of
@@ -80,14 +78,23 @@ const sharedOptions = [
 	// '--plugin=prettier-plugin-sql',
 	// Must load last to compose with other plugins, including prettier-plugin-jsdoc
 	'--plugin=prettier-plugin-tailwindcss',
-	`--ignore-path=${getFilePathAtProjectRoot('.gitignore') ?? '.gitignore'}`,
-	`--ignore-path=${getFilePathAtProjectRoot('.prettierignore') ?? '.prettierignore'}`,
 ]
+
+/**
+ * Ignore paths must be resolved at the project root for prettier to honor them
+ * when invoked from a subdirectory.
+ */
+function getIgnorePathOptions(): string[] {
+	return ['.gitignore', '.prettierignore'].map(
+		(fileName) => `--ignore-path=${getFilePathAtProjectRoot(fileName) ?? fileName}`,
+	)
+}
 
 export const commandDefinition: CommandDefinition = {
 	commands: {
 		fix: {
-			commands: [
+			// Resolved lazily so project detection happens at execution time
+			commands: () => [
 				{
 					cache: { flags: ['--cache', '--cache-strategy', 'content'], name: 'prettier' },
 					// At --log-level=warn a successful --write run is silent, so the
@@ -96,7 +103,7 @@ export const commandDefinition: CommandDefinition = {
 						parse: parsePrettierOutput,
 					},
 					name: 'prettier',
-					optionFlags: [...sharedOptions, '--write'],
+					optionFlags: [...sharedOptions, ...getIgnorePathOptions(), '--write'],
 					receivePositionalArguments: true,
 				},
 			],
@@ -112,14 +119,15 @@ export const commandDefinition: CommandDefinition = {
 			locationOptionFlag: true,
 		},
 		lint: {
-			commands: [
+			// Resolved lazily so project detection happens at execution time
+			commands: () => [
 				{
 					cache: { flags: ['--cache', '--cache-strategy', 'content'], name: 'prettier' },
 					collect: {
 						parse: parsePrettierOutput,
 					},
 					name: 'prettier',
-					optionFlags: [...sharedOptions, '--check'],
+					optionFlags: [...sharedOptions, ...getIgnorePathOptions(), '--check'],
 					receivePositionalArguments: true,
 				},
 			],

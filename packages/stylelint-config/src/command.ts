@@ -11,11 +11,14 @@ import { normalizeDiagnosticPath, toOutputLines } from '../../../src/diagnostics
 import { stringify } from '../../../src/json-utilities.js'
 import { getCwdOverride, getFilePathAtProjectRoot } from '../../../src/path-utilities.js'
 
-const sharedOptionFlags = [
-	'--ignore-path',
-	getFilePathAtProjectRoot('.gitignore') ?? '.gitignore',
-	'--allow-empty-input',
-]
+function getSharedOptionFlags(): string[] {
+	return [
+		'--ignore-path',
+		getFilePathAtProjectRoot('.gitignore') ?? '.gitignore',
+		'--allow-empty-input',
+	]
+}
+
 const positionalArgumentExtensions = [
 	'css',
 	'scss',
@@ -146,16 +149,17 @@ async function printStylelintConfigCommand(
 export const commandDefinition: CommandDefinition = {
 	commands: {
 		fix: {
-			commands: [
+			// Resolved lazily so project detection happens at execution time
+			commands: () => [
 				{
 					cache: { flags: ['--cache', '--cache-strategy', 'content'], name: 'stylelint' },
 					collect: {
 						// The --fix flag must be retained so fixes are still applied
-						optionFlags: [...sharedOptionFlags, '--fix', '--formatter', 'json'],
+						optionFlags: [...getSharedOptionFlags(), '--fix', '--formatter', 'json'],
 						parse: parseStylelintJsonOutput,
 					},
 					name: 'stylelint',
-					optionFlags: [...sharedOptionFlags, '--fix'],
+					optionFlags: [...getSharedOptionFlags(), '--fix'],
 					receivePositionalArguments: true,
 				},
 			],
@@ -174,15 +178,16 @@ export const commandDefinition: CommandDefinition = {
 			locationOptionFlag: true,
 		},
 		lint: {
-			commands: [
+			// Resolved lazily so project detection happens at execution time
+			commands: () => [
 				{
 					cache: { flags: ['--cache', '--cache-strategy', 'content'], name: 'stylelint' },
 					collect: {
-						optionFlags: [...sharedOptionFlags, '--formatter', 'json'],
+						optionFlags: [...getSharedOptionFlags(), '--formatter', 'json'],
 						parse: parseStylelintJsonOutput,
 					},
 					name: 'stylelint',
-					optionFlags: sharedOptionFlags,
+					optionFlags: getSharedOptionFlags(),
 					receivePositionalArguments: true,
 				},
 			],

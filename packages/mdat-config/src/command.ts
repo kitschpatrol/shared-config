@@ -50,7 +50,8 @@ async function generateMdatReadmeCommands(action: 'check' | 'expand'): Promise<C
 export const commandDefinition: CommandDefinition = {
 	commands: {
 		fix: {
-			commands: await generateMdatReadmeCommands('expand'),
+			// Resolved lazily so project detection happens at execution time
+			commands: async () => generateMdatReadmeCommands('expand'),
 			description: `Expand all Mdat content placeholders in your readme.md file(s). ${DESCRIPTION.packageRun} ${DESCRIPTION.monorepoRun}`,
 			parallel: true,
 			positionalArgumentMode: 'none',
@@ -68,7 +69,7 @@ export const commandDefinition: CommandDefinition = {
 			locationOptionFlag: true,
 		},
 		lint: {
-			commands: await generateMdatReadmeCommands('check'),
+			commands: async () => generateMdatReadmeCommands('check'),
 			description: `Validate that all Mdat content placeholders in your readme.md file(s) have been expanded and are up to date. ${DESCRIPTION.packageRun} ${DESCRIPTION.monorepoRun}`,
 			parallel: true,
 			positionalArgumentMode: 'none',
