@@ -9,6 +9,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [8.16.0] - 2026-12-29
+
+### Added
+
+- Support package-wide Case Police exceptions through `casePolice.ignoreWords` in `CspellConfig` and `cspellConfig()`. `lint` and `fix` combine case-insensitive exceptions from imported and local configs while leaving CSpell's spelling checks enabled.
+- Validate Case Police exception lists and show the combined list in `ksc-cspell print-config`.
+
+### Fixed
+
+- Preserve Case Police diagnostics for paths containing spaces in machine and JSON output.
+- Merge existing VS Code files on Windows and preserve comments and trailing commas during `ksc-cspell init`. Leave malformed files untouched and report the error location.
+- Format starter files after copying them with `ksc-cspell init`, keeping the shared style when the project has no Prettier config.
+- Report missing CSpell and Case Police executables and signals that terminate them in native, machine, and JSON output.
+
+### Documentation
+
+- Correct the `ksc-cspell init` command and show how to configure project words, dictionaries, and Case Police exceptions in `cspell.config.ts`.
+- Clarify how `fix` corrects casing and how full-project runs detect redundant words, remove duplicates, and sort the local word list. File-scoped runs skip word-list maintenance.
+- Clarify which diagnostics appear in VS Code's Problems panel and which messages stay in the task terminal.
+
+### Maintenance
+
+- Update CSpell and its configuration libraries and types to 10.7.0, refresh `magicast`, Prettier, `yargs`, and `globby`, and add `jsonc-parser`.
+- Add CLI regression tests for imported and local Case Police exceptions, malformed lists, and spelling checks on exempt words.
+
 ## [8.15.0] - 2026-11-19
 
 ### Added
@@ -1248,3 +1273,4 @@ No notable changes.
 [8.14.0]: https://github.com/kitschpatrol/shared-config/compare/v8.13.1...v8.14.0
 [8.14.1]: https://github.com/kitschpatrol/shared-config/compare/v8.14.0...v8.14.1
 [8.15.0]: https://github.com/kitschpatrol/shared-config/compare/v8.14.1...v8.15.0
+[8.16.0]: https://github.com/kitschpatrol/shared-config/compare/v8.15.0...v8.16.0

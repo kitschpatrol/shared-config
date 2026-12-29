@@ -9,6 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [8.16.0] - 2026-12-29
+
+### Fixed
+
+- Allow `ksc-stylelint --help` and `--version` outside a package by resolving the project's `.gitignore` when `lint` or `fix` runs.
+- Merge existing VS Code files on Windows and preserve comments and trailing commas during `ksc-stylelint init`. Leave malformed files untouched and report the error location.
+- Format starter files after copying them with `ksc-stylelint init`, keeping the shared style when the project has no Prettier config.
+- Report a missing Stylelint executable or a signal that terminates Stylelint in native, machine, and JSON output.
+
+### Documentation
+
+- Clarify standalone pnpm setup, VS Code validation for CSS, HTML, Svelte, and Astro, and where task diagnostics appear.
+- Correct the link to custom rules and the `stylelint-disable-next-line` example, and show how to use `fix()` with Svelte source.
+
+### Maintenance
+
+- Update Stylelint to 18.3.0, `stylelint-config-standard` to 41.1.0, `stylelint-plugin-defensive-css` to 2.10.1, Prettier to 3.10.3, and `yargs` to 18.2.1, and add `jsonc-parser`.
+
 ## [8.15.0] - 2026-11-19
 
 ### Added
@@ -1061,3 +1079,4 @@ No notable changes.
 [8.14.0]: https://github.com/kitschpatrol/shared-config/compare/v8.13.1...v8.14.0
 [8.14.1]: https://github.com/kitschpatrol/shared-config/compare/v8.14.0...v8.14.1
 [8.15.0]: https://github.com/kitschpatrol/shared-config/compare/v8.14.1...v8.15.0
+[8.16.0]: https://github.com/kitschpatrol/shared-config/compare/v8.15.0...v8.16.0

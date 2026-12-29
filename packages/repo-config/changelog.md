@@ -9,6 +9,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [8.16.0] - 2026-12-29
+
+### Changed
+
+- Add `.cloudflare/` to the starter `.gitignore`.
+- Use pnpm's `:peer` override syntax for the `eslint-plugin-jsx-a11y` ESLint 10 exception in the starter `pnpm-workspace.yaml`. This syntax requires pnpm 12.17 or later.
+- Override `glob` 10 with `glob` 15 for `@npmcli/map-workspaces` 3, `@npmcli/package-json` 5, and `unified-engine` 11 in the pnpm starter.
+- Remove the starter's build approvals for `oxc-resolver` and `unrs-resolver`, leaving `esbuild` approved.
+- Check that a release tag's commit belongs to the default branch with `git merge-base --is-ancestor` in the GitHub release workflow.
+
+### Fixed
+
+- Find and update license files relative to the package root when running `ksc-repo lint` or `fix` from a subdirectory. Propagate file access errors so the check cannot silently pass.
+- Look up nested workspace packages correctly in `pnpm-lock.yaml` on Windows when calculating minimum Node.js versions.
+- Merge existing VS Code settings, extensions, and tasks on Windows and preserve comments and trailing commas during `ksc-repo init`. Leave malformed files untouched and report the error location.
+- Format copied and merged starter files with the project's Prettier config after `init` writes them. Keep the shared style when no config is available.
+
+### Documentation
+
+- Clarify license matching and copyright-year updates, how dependency requirements affect `engines.node` and `devEngines.runtime`, and where VS Code tasks report diagnostics.
+- Document the `.gitattributes` starter, pnpm setup order, and files that `ksc-repo init` overwrites in existing projects.
+- Correct the descriptions of GitHub workflow triggers, supported release tags, token permissions, and dependency update pull requests.
+- Explain how `ksc-update` merges starter workflow changes while preserving local edits and leaving omitted workflows absent.
+
+### Maintenance
+
+- Refresh the Node.js setup, release changelog, GitHub release, repository sync, and Skill to PR actions in the starter workflows.
+- Update the pnpm lockfile reader, `globby`, Prettier, and `yargs`, and add `jsonc-parser`.
+- Add regression tests for license checks from subdirectories and per-package Node.js requirements, including missing lockfiles and workspace entries.
+- Test that starter GitHub workflows and VS Code tasks match the ones used by this repository.
+
 ## [8.15.0] - 2026-11-19
 
 ### Changed
@@ -1115,3 +1146,4 @@ No notable changes.
 [8.14.0]: https://github.com/kitschpatrol/shared-config/compare/v8.13.1...v8.14.0
 [8.14.1]: https://github.com/kitschpatrol/shared-config/compare/v8.14.0...v8.14.1
 [8.15.0]: https://github.com/kitschpatrol/shared-config/compare/v8.14.1...v8.15.0
+[8.16.0]: https://github.com/kitschpatrol/shared-config/compare/v8.15.0...v8.16.0

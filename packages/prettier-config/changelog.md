@@ -9,6 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [8.16.0] - 2026-12-29
+
+### Fixed
+
+- Recognize unformatted files with spaces in their paths in machine and JSON output without mistaking general Prettier warnings for filenames.
+- Allow `ksc-prettier --help` and `--version` outside a package by resolving `.gitignore` and `.prettierignore` when `lint` or `fix` runs.
+- Merge existing VS Code files on Windows and preserve comments and trailing commas during `ksc-prettier init`. Leave malformed files untouched and report the error location.
+- Format starter files after copying them with `ksc-prettier init` so the newly written Prettier configuration takes effect.
+- Report a missing Prettier executable or a signal that terminates Prettier in native, machine, and JSON output.
+
+### Documentation
+
+- Correct the standalone pnpm setup and `prettier.config.ts` starter filename, and clarify which task diagnostics appear in VS Code's Problems panel.
+- Explain how the API resolves project and EditorConfig settings, falls back to the shared config, and applies per-call and file-specific overrides.
+- Update the notes on Tailwind class sorting in Astro templates and explain how to override `rubyExecutablePath` for Ruby installations outside `rbenv`.
+
+### Maintenance
+
+- Update Prettier to 3.10.3, `deepmerge-ts` to 9, `prettier-plugin-jsdoc` to 1.11.1, and `prettier-plugin-sh` to 0.21.0. Refresh `sort-package-json` and `yargs`, and add `jsonc-parser`.
+
 ## [8.15.0] - 2026-11-19
 
 ### Maintenance
@@ -1136,3 +1156,4 @@ No notable changes.
 [8.14.0]: https://github.com/kitschpatrol/shared-config/compare/v8.13.1...v8.14.0
 [8.14.1]: https://github.com/kitschpatrol/shared-config/compare/v8.14.0...v8.14.1
 [8.15.0]: https://github.com/kitschpatrol/shared-config/compare/v8.14.1...v8.15.0
+[8.16.0]: https://github.com/kitschpatrol/shared-config/compare/v8.15.0...v8.16.0

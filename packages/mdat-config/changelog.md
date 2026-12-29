@@ -9,6 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [8.16.0] - 2026-12-29
+
+### Fixed
+
+- Allow `ksc-mdat --help` and `--version` outside a package by looking up workspace packages and configuration only when `lint` or `fix` runs.
+- Merge VS Code tasks by label on Windows and preserve comments and trailing commas during `ksc-mdat init`.
+- Format starter files after copying them with `ksc-mdat init`, keeping the shared style when the project has no Prettier config.
+- Report a missing MDAT executable or a signal that terminates MDAT in native, machine, and JSON output.
+
+### Documentation
+
+- Correct the standalone pnpm setup and starter filename, and clarify that `mdat` ships as a dependency of this package.
+- Explain how `ksc-mdat fix` runs `mdat expand --format` across workspace READMEs, how `mdatConfig()` combines rules, and how to troubleshoot missing READMEs and find VS Code task output.
+
+### Maintenance
+
+- Update MDAT to 3.8.0, Prettier to 3.10.3, and `yargs` to 18.2.1, and add `jsonc-parser`.
+
 ## [8.15.0] - 2026-11-19
 
 ### Maintenance
@@ -846,3 +864,4 @@ No notable changes.
 [8.14.0]: https://github.com/kitschpatrol/shared-config/compare/v8.13.1...v8.14.0
 [8.14.1]: https://github.com/kitschpatrol/shared-config/compare/v8.14.0...v8.14.1
 [8.15.0]: https://github.com/kitschpatrol/shared-config/compare/v8.14.1...v8.15.0
+[8.16.0]: https://github.com/kitschpatrol/shared-config/compare/v8.15.0...v8.16.0

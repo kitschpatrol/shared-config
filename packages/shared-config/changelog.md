@@ -9,6 +9,48 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [8.16.0] - 2026-12-29
+
+### Added
+
+- Support package-wide Case Police exceptions through `casePolice.ignoreWords` in `cspell.config.ts`. `ksc lint` and `ksc fix` combine imported and local exceptions while continuing to check spelling.
+- Merge changes to `@kitschpatrol/repo-config` workflow templates during `ksc-update`. Preserve local edits and action pins, save conflicts separately, and leave missing or retired workflows alone.
+- Enable four new type-aware ESLint checks, including `ts/no-unnecessary-type-annotations` and `ts/no-unsafe-never`, plus five Unicorn rules and a warning for self-imports.
+- Print a summary of successful and failed tools when `ksc fix` fails in native mode. Successful runs stay quiet.
+
+### Changed
+
+- Use `unicorn/no-null` for both values and types and remove the duplicate `null` restriction from `ts/no-restricted-types`.
+- Treat `chagent.config.{js,mjs,ts}` as Knip entry points and ignore `modern-web-guidance` as an unused dependency.
+- Use scoped `:peer` overrides for peer dependency exceptions in `ksc-update` and the pnpm starter. The starter also overrides selected `glob` 10 dependencies and removes obsolete resolver build approvals.
+- Exclude `.cloudflare/` from Git in projects initialized with the repository starter.
+
+### Fixed
+
+- Keep file arguments following `--skip` in `ksc lint`, `ksc fix`, and `ksc print-config`. Each flag takes one value, so separate multiple tool names with commas or repeat `--skip`.
+- Allow `ksc --help` and `ksc --version` outside a package by deferring project discovery for Knip, MDAT, Prettier, and Stylelint until their commands run.
+- Identify missing executables and signals that terminate tools in native, machine, and JSON output.
+- Preserve Case Police and Prettier diagnostics for paths containing spaces in machine and JSON output.
+- Include Knip's unused subpaths, unresolved catalog references, and complete dependency cycles in structured reports, and correct the label for referenced optional peer dependencies.
+- Merge existing VS Code files on Windows and preserve comments and trailing commas during `ksc init`. Report malformed files with their error locations and leave them untouched.
+- Format copied and merged starter files after `ksc init` writes them, using the project's Prettier config when available. Report the reason for formatting failures.
+- Find and update licenses from package subdirectories and calculate workspace packages' minimum Node.js versions correctly on Windows.
+- Sort object keys and type properties ending in `Depth` after `Width` and `Height`, and `Post` after `Pre`.
+
+### Documentation
+
+- Document the pnpm 12.17 minimum, GitHub workflow token requirements, and the use of `workspace:*` and `file:` dependencies for local development.
+- Clarify parallel linting, the order of read-only checks during `fix`, `init --location package`, and the supported ways to pass multiple tools to `--skip`.
+- Update the `ksc` skill with `ksc-repo` checks, Case Police exceptions, multiple-tool skips, the `repo` abbreviation exception, and the rule responsible for `null` types.
+- Document the `ksc-update` workflow merge procedure, conflict handling, and use of the 8.15.0 templates to catch up projects updated with earlier versions of the skill.
+
+### Maintenance
+
+- Update CSpell to 10.7.0, MDAT to 3.8.0, Stylelint to 18.3.0, and Prettier to 3.10.3. Refresh the pnpm lockfile reader and CLI dependencies, including `deepmerge-ts` 9 and `globby` 17, and add `jsonc-parser`.
+- Merge local tarball overrides into existing pnpm override blocks in `ksc-update` consumer fixtures, and skip and report projects with invalid npm package names.
+- Add tests for workflow template merges, action pin preservation, conflicts, missing workflows, and alternate merge bases.
+- Separate starter file copying from the command builder and add regression tests for VS Code merges, formatting, CLI argument handling, tool failures, and structured diagnostics.
+
 ## [8.15.0] - 2026-11-19
 
 ### Added
@@ -1083,3 +1125,4 @@ No notable changes.
 [8.14.0]: https://github.com/kitschpatrol/shared-config/compare/v8.13.1...v8.14.0
 [8.14.1]: https://github.com/kitschpatrol/shared-config/compare/v8.14.0...v8.14.1
 [8.15.0]: https://github.com/kitschpatrol/shared-config/compare/v8.14.1...v8.15.0
+[8.16.0]: https://github.com/kitschpatrol/shared-config/compare/v8.15.0...v8.16.0

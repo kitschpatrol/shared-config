@@ -9,6 +9,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [8.16.0] - 2026-12-29
+
+### Added
+
+- Enable `ts/no-unnecessary-type-annotations`, `ts/no-unsafe-never`, `ts/no-unused-destructure-type-properties`, and `ts/restrict-comparison-operands` when type-aware linting is enabled.
+- Enable `unicorn/no-adjacent-block-comments`, `unicorn/no-magic-escape-sequences`, `unicorn/prefer-map-get`, `unicorn/prefer-named-character-references`, and `unicorn/prefer-string-coercion`. The last rule autofixes decimal number conversions to use `String()`.
+- Warn when a module imports itself with `import/no-self-import`.
+- Expose typed overrides for new Node.js, import, package.json, TypeScript, and Unicorn rules, including `node/require-child-process-timeout`, `import/no-self-package-import`, `json-package/no-nonportable-scripts`, and `ts/require-types-exports`.
+- Expose new options for existing HTML, import, JSDoc, Node.js, Vitest, TypeScript, and Unicorn rules, including `ignoreAccessors` for `ts/adjacent-overload-signatures` and `includeTypes` for `import/no-unresolved`.
+
+### Changed
+
+- Use `unicorn/no-null` for both values and types. Remove the duplicate `null` restriction from `ts/no-restricted-types` and update disable comments accordingly.
+- Report deprecated members of union types with `ts/no-deprecated`.
+- Extend the Prettier compatibility preset to disable conflicting HTML formatting, Vitest padding, and `ft-flow` style rules.
+
+### Fixed
+
+- Sort object keys and type properties ending in `Width`, `Height`, and `Depth` in that order, and sort `Pre` before `Post`.
+- Pick up the `svelte-eslint-parser` fix for `export let` in Svelte 4 components.
+- Merge existing VS Code files on Windows and preserve comments and trailing commas during `ksc-eslint init`. Leave malformed files untouched and report the error location.
+- Format starter files after copying them with `ksc-eslint init`, keeping the shared style when the project has no Prettier config.
+- Report missing ESLint executables and signals that terminate ESLint in native, machine, and JSON output.
+
+### Documentation
+
+- Correct the standalone pnpm setup, `ksc-eslint` commands, and `fixFile()` override example. Clarify when a `tsconfig.json` is needed and why ESLint requires a separate config file.
+- Clarify VS Code extension recommendations and task diagnostics, and use `import/no-unresolved` to illustrate the limits of ESLint's per-file cache.
+
+### Maintenance
+
+- Update ESLint to 10.17.0, typescript-eslint to 8.79.0, `eslint-plugin-unicorn` to 81, and `eslint-config-xo` to 9. Refresh the other plugins, parsers, and development tools, and add `jsonc-parser`.
+- Remove the inactive `ts/sort-type-constituents` setting, deprecated `@types/eslint-config-prettier` dependency, and obsolete parser and configuration code.
+- Write generated presets before formatting them, update tests for ESLint's typed `calculateConfigForFile()` result, and add regression coverage for semantic key ordering.
+
 ## [8.15.0] - 2026-11-19
 
 ### Added
@@ -1486,3 +1521,4 @@ No notable changes.
 [8.14.0]: https://github.com/kitschpatrol/shared-config/compare/v8.13.1...v8.14.0
 [8.14.1]: https://github.com/kitschpatrol/shared-config/compare/v8.14.0...v8.14.1
 [8.15.0]: https://github.com/kitschpatrol/shared-config/compare/v8.14.1...v8.15.0
+[8.16.0]: https://github.com/kitschpatrol/shared-config/compare/v8.15.0...v8.16.0

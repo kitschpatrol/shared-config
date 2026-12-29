@@ -9,6 +9,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [8.16.0] - 2026-12-29
+
+### Added
+
+- Support package-wide Case Police exceptions through `casePolice.ignoreWords` in `@kitschpatrol/cspell-config` and `@kitschpatrol/shared-config`, while continuing to check spelling.
+- Merge updates to `@kitschpatrol/repo-config` GitHub workflow templates through the `ksc-update` skill in `@kitschpatrol/shared-config`, preserving local edits and action pins.
+
+### Fixed
+
+- Preserve comments and trailing commas when `ksc init` and the individual package initializers merge VS Code files, merge them correctly on Windows, and apply project formatting after copying starter files.
+
+### Packages
+
+- [@kitschpatrol/cspell-config 8.16.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/cspell-config/changelog.md#8160---2026-12-29)
+- [@kitschpatrol/eslint-config 8.16.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/eslint-config/changelog.md#8160---2026-12-29)
+- [@kitschpatrol/knip-config 8.16.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/knip-config/changelog.md#8160---2026-12-29)
+- [@kitschpatrol/mdat-config 8.16.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/mdat-config/changelog.md#8160---2026-12-29)
+- [@kitschpatrol/prettier-config 8.16.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/prettier-config/changelog.md#8160---2026-12-29)
+- [@kitschpatrol/remark-config 8.16.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/remark-config/changelog.md#8160---2026-12-29)
+- [@kitschpatrol/repo-config 8.16.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/repo-config/changelog.md#8160---2026-12-29)
+- [@kitschpatrol/shared-config 8.16.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/shared-config/changelog.md#8160---2026-12-29)
+- [@kitschpatrol/stylelint-config 8.16.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/stylelint-config/changelog.md#8160---2026-12-29)
+- [@kitschpatrol/typescript-config 8.16.0](https://github.com/kitschpatrol/shared-config/blob/HEAD/packages/typescript-config/changelog.md#8160---2026-12-29)
+
 ## [8.15.0] - 2026-11-19
 
 ### Added
@@ -3838,3 +3862,4 @@ No notable changes.
 [8.14.0]: https://github.com/kitschpatrol/shared-config/compare/v8.13.1...v8.14.0
 [8.14.1]: https://github.com/kitschpatrol/shared-config/compare/v8.14.0...v8.14.1
 [8.15.0]: https://github.com/kitschpatrol/shared-config/compare/v8.14.1...v8.15.0
+[8.16.0]: https://github.com/kitschpatrol/shared-config/compare/v8.15.0...v8.16.0

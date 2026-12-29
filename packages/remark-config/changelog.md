@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [8.16.0] - 2026-12-29
+
+### Fixed
+
+- Merge existing VS Code extension recommendations on Windows and preserve comments and trailing commas during `ksc-remark init`.
+- Format starter files after copying them with `ksc-remark init`, keeping the shared style when the project has no Prettier config.
+
+### Documentation
+
+- Clarify how to install the repository starter for pnpm plugin resolution and initialize `.remarkrc.js` in an existing project.
+
+### Maintenance
+
+- Update `mdast-util-to-markdown` to 2.2.6, Prettier to 3.10.3, and `yargs` to 18.2.1, and add `jsonc-parser`.
+
 ## [8.15.0] - 2026-11-19
 
 ### Maintenance
@@ -924,3 +939,4 @@ No notable changes.
 [8.14.0]: https://github.com/kitschpatrol/shared-config/compare/v8.13.1...v8.14.0
 [8.14.1]: https://github.com/kitschpatrol/shared-config/compare/v8.14.0...v8.14.1
 [8.15.0]: https://github.com/kitschpatrol/shared-config/compare/v8.14.1...v8.15.0
+[8.16.0]: https://github.com/kitschpatrol/shared-config/compare/v8.15.0...v8.16.0

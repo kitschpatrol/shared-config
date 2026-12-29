@@ -9,6 +9,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [8.16.0] - 2026-12-29
+
+### Changed
+
+- Treat `chagent.config.js`, `chagent.config.mjs`, and `chagent.config.ts` as Knip entry points.
+- Ignore `modern-web-guidance` as an unused dependency, since it's installed for its agent skills.
+
+### Fixed
+
+- Include unused subpaths, unresolved catalog references, and circular dependencies in machine and JSON output. Report each cycle as a single chain and label referenced optional peer dependencies correctly.
+- Defer workspace selection until `ksc-knip lint` runs so help and version commands skip project discovery.
+- Merge VS Code tasks by label on Windows and preserve comments and trailing commas during `ksc-knip init`.
+- Format starter files after copying them with `ksc-knip init`, keeping the shared style when the project has no Prettier config.
+- Report a missing Knip executable or a signal that terminates Knip in native, machine, and JSON output.
+
+### Documentation
+
+- Clarify standalone pnpm setup, the `knip.config.ts` starter, and which task diagnostics appear in VS Code's Problems panel.
+
+### Maintenance
+
+- Update Knip to 6.59.0, `deepmerge-ts` to 9, Prettier to 3.10.3, and `yargs` to 18.2.1, and add `jsonc-parser`.
+- Check diagnostic labels against Knip's `IssueType` and add regression tests for nested cycles, duplicate exports, and previously omitted issue categories.
+
 ## [8.15.0] - 2026-11-19
 
 ### Changed
@@ -698,3 +722,4 @@ No notable changes.
 [8.14.0]: https://github.com/kitschpatrol/shared-config/compare/v8.13.1...v8.14.0
 [8.14.1]: https://github.com/kitschpatrol/shared-config/compare/v8.14.0...v8.14.1
 [8.15.0]: https://github.com/kitschpatrol/shared-config/compare/v8.14.1...v8.15.0
+[8.16.0]: https://github.com/kitschpatrol/shared-config/compare/v8.15.0...v8.16.0
