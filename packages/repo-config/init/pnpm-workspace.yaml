@@ -1,7 +1,5 @@
 allowBuilds:
   esbuild: true
-  oxc-resolver: true
-  unrs-resolver: true
 overrides:
   # These callers use glob's promise API. Remove each override when the caller upgrades from glob 10.
   '@npmcli/map-workspaces@3>glob@10': ^15.0.0
