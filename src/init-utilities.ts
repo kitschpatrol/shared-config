@@ -110,8 +110,9 @@ export async function copyAndMergeInitFiles(
 
 		logStream.write(`Adding initial configuration files from:\n"${source}" → "${destination}"\n`)
 
+		const writtenFiles: string[] = []
 		await fse.copy(source, destination, {
-			async filter(sourcePath, destinationPath) {
+			filter(sourcePath, destinationPath) {
 				const isFile = fs.statSync(sourcePath).isFile()
 				const destinationExists = fs.existsSync(destinationPath)
 
@@ -142,19 +143,14 @@ export async function copyAndMergeInitFiles(
 						// Merge
 						logStream.write(`Merging: \n"${sourcePath}" → "${destinationPath}"\n`)
 						mergeVsCodeJsonFile(sourcePath, destinationPath)
-						await formatFileInPlace(destinationPath)
+						writtenFiles.push(destinationPath)
 
 						return false
 					}
 
-					if (destinationExists) {
-						logStream.write(`Overwriting: \n"${sourcePath}" → "${destinationPath}"\n`)
-						await formatFileInPlace(destinationPath)
-						return true
-					}
-
-					logStream.write(`Copying: \n"${sourcePath}" → "${destinationPath}"\n`)
-					await formatFileInPlace(destinationPath)
+					const action = destinationExists ? 'Overwriting' : 'Copying'
+					logStream.write(`${action}: \n"${sourcePath}" → "${destinationPath}"\n`)
+					writtenFiles.push(destinationPath)
 					return true
 				}
 
@@ -163,6 +159,12 @@ export async function copyAndMergeInitFiles(
 			},
 			overwrite: true,
 		})
+
+		// The starter files already have the shared style, so without a Prettier
+		// config to follow (as on a project's first init) they are left as is
+		for (const file of writtenFiles) {
+			await formatFileInPlace(file, { requireConfig: true })
+		}
 	} catch (error) {
 		console.error(String(error))
 		return 1

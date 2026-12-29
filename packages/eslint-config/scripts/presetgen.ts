@@ -6,7 +6,7 @@ import { renamePluginsInRules } from 'eslint-flat-config-utils'
 import { globby } from 'globby'
 import fs from 'node:fs/promises'
 import process from 'node:process'
-import { formatTextAndSaveFile } from '../../../src/prettier-utilities'
+import { formatFileInPlace } from '../../../src/prettier-utilities'
 import { defaultPluginRenaming } from '../src/config'
 import { interopDefault } from '../src/utilities'
 
@@ -226,7 +226,8 @@ async function processFile(filePath: string): Promise<number | undefined> {
 	const ruleCount = expandedLines.length - cleanedLines.length
 
 	// Format and save the file
-	await formatTextAndSaveFile(filePath, expandedLines.join('\n'))
+	await fs.writeFile(filePath, expandedLines.join('\n'), 'utf8')
+	await formatFileInPlace(filePath)
 
 	return ruleCount
 }

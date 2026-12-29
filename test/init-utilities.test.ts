@@ -74,6 +74,30 @@ describe('init', () => {
 		}
 	})
 
+	it("formats copied and merged files with the project's Prettier config", async () => {
+		await writeProjectFile('.prettierrc.json', '{ "tabWidth": 3, "semi": true }')
+		await writeProjectFile('.vscode/settings.json', '{"window.title":"Mine" /* Keep me */}')
+
+		const { exitCode, stderr } = await runInit('cspell-config')
+
+		expect({ exitCode, stderr }).toEqual({ exitCode: 0, stderr: '' })
+		expect(await readProjectFile('cspell.config.ts')).toContain(';\n')
+		expect(await readProjectFile('.vscode/tasks.json')).toContain('{\n   "version"')
+		expect(await readProjectFile('.vscode/settings.json')).toContain(
+			'{\n   "window.title": "Mine" /* Keep me */,\n',
+		)
+	})
+
+	it('warns with the reason when a file cannot be formatted', async () => {
+		await writeProjectFile('.prettierrc.json', '{ "plugins": ["ksc-test-missing-plugin"] }')
+
+		const { exitCode, stderr } = await runInit('knip-config')
+
+		expect(exitCode).toBe(0)
+		expect(stderr).toContain('Skipped formatting')
+		expect(stderr).toContain('ksc-test-missing-plugin')
+	})
+
 	it('overwrites files that cannot be merged', async () => {
 		await writeProjectFile('.gitattributes', 'mine\n')
 
