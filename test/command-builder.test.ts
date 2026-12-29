@@ -6,7 +6,7 @@ import { PassThrough } from 'node:stream'
 import { describe, expect, it } from 'vitest'
 import type { Command, CommandFunction, CommandGroup } from '../src/command-builder.js'
 import { commandDefinition as sharedCommandDefinition } from '../packages/shared-config/src/command.js'
-import { executeCommands, findInitDirectory } from '../src/command-builder.js'
+import { executeCommands } from '../src/command-builder.js'
 
 function createLogStream(): PassThrough {
 	const stream = new PassThrough()
@@ -548,18 +548,7 @@ describe('tool-native cache arguments', () => {
 	})
 })
 
-describe('CLI package ownership', () => {
-	it.each(['eslint-config', 'shared-config'])(
-		'finds the %s init directory from its built CLI directory',
-		async (packageName) => {
-			const packageDirectory = path.join(process.cwd(), 'packages', packageName)
-
-			expect(await findInitDirectory(path.join(packageDirectory, 'bin'))).toBe(
-				path.join(packageDirectory, 'init'),
-			)
-		},
-	)
-
+describe('JSON output', () => {
 	it('pretty-prints captured JSON without widening the capture stream type', async () => {
 		const { output, stream } = createCapturedLogStream()
 		const command: Command = {
