@@ -33,9 +33,10 @@ overrides:
 packages:
   - packages/*
 permissions:
-  # Vendored and re-shipped by @kitschpatrol/shared-config (see build:3-skills)
+  '@kitschpatrol/shared-config':
+    skills: [ksc, ksc-update]
   mdat:
-    skills: false
+    skills: [mdat]
   tsdown:
     skills: true
 publicHoistPattern:
