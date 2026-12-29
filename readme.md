@@ -94,7 +94,7 @@ ksc-remark init
 ksc-prettier init
 ```
 
-_(Sub-commands are always executed in the above order.)_
+_(Sub-commands are generally executed in the above order. The `lint` command runs in parallel, and `fix` runs any read-only tools last.)_
 
 The top-level `ksc` command also takes care of some nuances in terms of _which_ sub-packages implement _which_ commands, and which subcommands take arguments.
 
@@ -128,7 +128,7 @@ Alternatively, this one-liner will bootstrap a new project and open it in VS Cod
 git init && pnpm init && pnpm pkg set type="module" && pnpm --package=@kitschpatrol/repo-config dlx ksc-repo init && pnpm add -D @kitschpatrol/shared-config && pnpm ksc init && pnpm i && code .
 ```
 
-Note that `ksc init` takes an optional `--location package` flag will put as much configuration in your `package.json` as possible instead of creating discrete config files in your project root for each tool. Putting config in `package.json` can save some clutter, but it makes configs less discoverable and can make it clunkier to extend or customize configurations since you don't have the benefit of type safety and autocomplete.
+Note that `ksc init` takes an optional `--location package` flag that puts as much configuration in your `package.json` as possible instead of creating discrete config files in your project root for each tool. Putting config in `package.json` can save some clutter, but it makes configs less discoverable and can make it clunkier to extend or customize configurations since you don't have the benefit of type safety and autocomplete.
 
 At any point, you can call `ksc init` again with the `--location package` or `--location file` flag to reinitialize your configuration files in one place or the other and restore the default configurations.
 
