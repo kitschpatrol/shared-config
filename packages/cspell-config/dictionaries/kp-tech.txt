@@ -201,6 +201,7 @@ doctest
 doctests
 Dokku
 domcontentloaded
+domutils
 dotenvx
 dpkg
 draggability
@@ -392,6 +393,7 @@ jxrs
 jxsc
 jxsi
 jxss
+katex
 keepnames
 Keybr
 keydown
@@ -566,6 +568,7 @@ myip
 mypy
 nannou
 nanotech
+nargs
 navas
 Navizon
 nawk
@@ -678,6 +681,7 @@ pango
 Parachain
 parsimmon
 pastebot
+PATHEXT
 pathtrace
 pathtracer
 pbxproj
