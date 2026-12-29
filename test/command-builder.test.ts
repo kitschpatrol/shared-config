@@ -548,6 +548,105 @@ describe('tool-native cache arguments', () => {
 	})
 })
 
+describe('tools that cannot run to completion', () => {
+	const missingTool: Command = { name: 'ksc-test-missing-tool' }
+	const missingToolMessage =
+		'Could not run "ksc-test-missing-tool" (spawn ksc-test-missing-tool ENOENT). Check that it is installed.'
+
+	it.each<[string, Command]>([
+		['a plain tool', missingTool],
+		['a tool with pretty-printed JSON output', { ...missingTool, prettyJsonOutput: true }],
+	])('names %s that is missing in native output', async (_, command) => {
+		const { output, stream } = createCapturedLogStream()
+
+		const { exitCode } = await executeCommands(stream, [], [], [command])
+
+		expect(exitCode).toBe(1)
+		expect(output()).toBe(`${missingToolMessage}\n`)
+	})
+
+	it.each<[string, Command]>([
+		['without an adapter', missingTool],
+		[
+			'with an adapter',
+			{ ...missingTool, collect: { parse: () => ({ diagnostics: [], unparsed: [] }) } },
+		],
+		[
+			'with an adapter that throws',
+			{
+				...missingTool,
+				collect: {
+					parse() {
+						throw new Error('Unexpected end of JSON input')
+					},
+				},
+			},
+		],
+		['that reports its own format', { ...missingTool, outputFormatAware: true }],
+	])('names a missing tool %s in JSON output', async (_, command) => {
+		const { exitCode, report } = await executeCommands(
+			createLogStream(),
+			[],
+			[],
+			[command],
+			undefined,
+			undefined,
+			undefined,
+			'json',
+		)
+
+		expect(exitCode).toBe(1)
+		expect(report?.success).toBe(false)
+		expect(report?.tools[0]?.unparsed).toContain(missingToolMessage)
+	})
+
+	it('names a missing tool in machine output', async () => {
+		const { output, stream } = createCapturedLogStream()
+
+		const { exitCode } = await executeCommands(
+			stream,
+			[],
+			[],
+			[missingTool],
+			undefined,
+			undefined,
+			undefined,
+			'machine',
+		)
+
+		expect(exitCode).toBe(1)
+		expect(output()).toBe(`${missingToolMessage}\n`)
+	})
+
+	it.skipIf(process.platform === 'win32')('names the signal that killed a tool', async () => {
+		const { output, stream } = createCapturedLogStream()
+
+		const { exitCode } = await executeCommands(
+			stream,
+			[],
+			[],
+			[{ name: process.execPath, optionFlags: ['-e', 'process.kill(process.pid)'] }],
+		)
+
+		expect(exitCode).toBe(1)
+		expect(output()).toBe(`"${process.execPath}" was killed by SIGTERM.\n`)
+	})
+
+	it('adds nothing when a tool runs and fails', async () => {
+		const { output, stream } = createCapturedLogStream()
+
+		const { exitCode } = await executeCommands(
+			stream,
+			[],
+			[],
+			[{ name: process.execPath, optionFlags: ['-e', 'process.exit(3)'] }],
+		)
+
+		expect(exitCode).toBe(1)
+		expect(output()).toBe('')
+	})
+})
+
 describe('JSON output', () => {
 	it('pretty-prints captured JSON without widening the capture stream type', async () => {
 		const { output, stream } = createCapturedLogStream()

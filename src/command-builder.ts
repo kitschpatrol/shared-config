@@ -22,7 +22,7 @@ import {
 	shouldColorStream,
 } from './color-utilities.js'
 import { createLintReport, renderMachineDiagnostic, toOutputLines } from './diagnostics.js'
-import { isErrorExecaError } from './execa-utilities.js'
+import { describeAbnormalExit, isErrorExecaError } from './execa-utilities.js'
 import { copyAndMergeInitFiles } from './init-utilities.js'
 import { stringify } from './json-utilities.js'
 import {
@@ -358,8 +358,11 @@ async function executeCliCommand(
 		}
 
 		const result = await subprocess
+		const abnormalExit = describeAbnormalExit(command.name, result)
 
-		if (prettyJsonStream !== undefined) {
+		if (abnormalExit !== undefined) {
+			targetStream.write(`${abnormalExit}\n`)
+		} else if (prettyJsonStream !== undefined) {
 			prettyJsonStream.end()
 			const jsonString = await streamToString(prettyJsonStream)
 			const prettyAndColorfulJsonLines = stringify(JSON.parse(jsonString)).split('\n')
@@ -391,6 +394,9 @@ function isCommandGroup(command: Command): command is CommandGroup {
 	return 'kind' in command
 }
 
+/** Captured output, plus an explanation if the tool couldn't run to completion. */
+type CapturedRun = CollectContext & { abnormalExit?: string }
+
 /**
  * Runs a CLI command with output captured instead of streamed, for the machine
  * and JSON output modes. Color is disabled so parsers see plain text.
@@ -403,7 +409,7 @@ async function runCliCommandCaptured(
 	command: CommandCli,
 	cache: boolean,
 	pipeStderrTo?: NodeJS.WritableStream,
-): Promise<CollectContext> {
+): Promise<CapturedRun> {
 	const activeOptionFlags = command.collect?.optionFlags ?? command.optionFlags
 	const resolvedArguments = resolveCliArguments(
 		command,
@@ -429,6 +435,7 @@ async function runCliCommandCaptured(
 
 		const result = await subprocess
 		return {
+			abnormalExit: describeAbnormalExit(command.name, result),
 			cwd,
 			exitCode: result.exitCode ?? 1,
 			stderr: result.stderr,
@@ -464,6 +471,10 @@ function isLintReport(value: unknown): value is LintReport {
 		'tools' in value &&
 		Array.isArray(value.tools)
 	)
+}
+
+function toAbnormalExitLines({ abnormalExit }: CapturedRun): string[] {
+	return abnormalExit === undefined ? [] : toOutputLines(abnormalExit)
 }
 
 /** Parsed errors are authoritative even if a child tool accidentally exits 0. */
@@ -578,7 +589,7 @@ async function collectCommand(
 						durationMs: elapsed(),
 						exitCode: context.exitCode,
 						name: command.name,
-						unparsed: toOutputLines(context.stdout),
+						unparsed: [...toOutputLines(context.stdout), ...toAbnormalExitLines(context)],
 					},
 				],
 			}
@@ -594,7 +605,14 @@ async function collectCommand(
 			return {
 				diagnostics,
 				exitCode,
-				tools: [{ durationMs: elapsed(), exitCode, name: command.name, unparsed }],
+				tools: [
+					{
+						durationMs: elapsed(),
+						exitCode,
+						name: command.name,
+						unparsed: [...unparsed, ...toAbnormalExitLines(context)],
+					},
+				],
 			}
 		} catch (error) {
 			return {
@@ -608,6 +626,7 @@ async function collectCommand(
 						unparsed: [
 							...toOutputLines(context.stdout),
 							...toOutputLines(context.stderr),
+							...toAbnormalExitLines(context),
 							String(error),
 						],
 					},
@@ -625,7 +644,11 @@ async function collectCommand(
 				durationMs: elapsed(),
 				exitCode: context.exitCode,
 				name: command.name,
-				unparsed: [...toOutputLines(context.stdout), ...toOutputLines(context.stderr)],
+				unparsed: [
+					...toOutputLines(context.stdout),
+					...toOutputLines(context.stderr),
+					...toAbnormalExitLines(context),
+				],
 			},
 		],
 	}
