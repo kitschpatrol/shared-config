@@ -53,7 +53,7 @@ const kpPerfectionistSortConfig = [
 	// strings like `{ minImageWidth: 1, minImageHeight: 1 }` correctly
 	generatePerfectionistSortConfig(['width', 'height', 'depth']),
 	generatePerfectionistSortConfig(['width', 'height', 'depth'], 'leading'),
-	generatePerfectionistSortConfig(['Width', 'Height', 'depth'], 'trailing'),
+	generatePerfectionistSortConfig(['Width', 'Height', 'Depth'], 'trailing'),
 
 	generatePerfectionistSortConfig(['min', 'max']),
 	generatePerfectionistSortConfig(['min', 'max'], 'leading'),
@@ -92,7 +92,7 @@ const kpPerfectionistSortConfig = [
 
 	generatePerfectionistSortConfig(['pre', 'post']),
 	generatePerfectionistSortConfig(['pre', 'post'], 'leading'),
-	generatePerfectionistSortConfig(['Pre', 'post'], 'trailing'),
+	generatePerfectionistSortConfig(['Pre', 'Post'], 'trailing'),
 
 	// Semantic sorting for Itson config objects
 	// See https://github.com/kitschpatrol/itson

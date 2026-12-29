@@ -116,3 +116,21 @@ describe('capitalized comments', () => {
 		expect(result.messages.map((message) => message.ruleId)).toContain('capitalized-comments')
 	})
 })
+
+describe('semantic key order', () => {
+	it.each([
+		['dimensions', ['imageWidth', 'imageHeight', 'imageDepth']],
+		['pre and post', ['hookPre', 'hookPost']],
+	])('sorts %s suffixes by meaning instead of alphabetically', async (_, keys) => {
+		const eslint = await createEslint(false, true)
+		const toSource = (names: string[]) =>
+			`export const value = { ${names.map((name) => `${name}: 1`).join(', ')} }\n`
+
+		const sorted = await lint(eslint, toSource(keys), 'keys.js')
+		expect(sorted.messages).toEqual([])
+		expect(sorted.output).toBeUndefined()
+
+		const unsorted = await lint(eslint, toSource(keys.toReversed()), 'keys.js')
+		expect(unsorted.output).toBe(toSource(keys))
+	})
+})
