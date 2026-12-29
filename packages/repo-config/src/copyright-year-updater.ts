@@ -1,6 +1,7 @@
 // eslint-disable-next-line depend/ban-dependencies
 import { globby } from 'globby'
 import fs from 'node:fs/promises'
+import path from 'node:path'
 import type { CollectResult } from '../../../src/command-builder.js'
 import { normalizeDiagnosticPath } from '../../../src/diagnostics.js'
 import { getPackageDirectory } from '../../../src/path-utilities'
@@ -148,34 +149,38 @@ function updateYearInSpan(content: string, currentYear: number): string {
 	return content
 }
 
+/**
+ * Finds license files with an outdated copyright year, optionally updating
+ * them. Returned paths are relative to the package directory.
+ */
 async function findOutdatedLicenseFiles(fix: boolean): Promise<string[]> {
 	const currentYear = new Date().getFullYear()
+	const packageDirectory = getPackageDirectory()
 
 	// Use multiple glob patterns to cover different casings for "license.txt"
 	const patterns = ['**/license.txt', '**/license', ...IGNORE_PATTERNS.map((p) => `!${p}`)]
 
 	const licenseFiles = await globby(patterns, {
 		caseSensitiveMatch: false,
-		cwd: getPackageDirectory(),
+		cwd: packageDirectory,
 		followSymbolicLinks: false, // Avoid infinite loops
 		gitignore: true,
 	})
 
 	const outdatedLicenseFiles: string[] = []
 
-	for (const filePath of licenseFiles) {
-		try {
-			const originalContent = await fs.readFile(filePath, 'utf8')
-			const updatedContent = updateLicenseContent(originalContent, currentYear)
+	for (const licenseFile of licenseFiles) {
+		const filePath = path.join(packageDirectory, licenseFile)
+		const originalContent = await fs.readFile(filePath, 'utf8')
+		const updatedContent = updateLicenseContent(originalContent, currentYear)
 
-			if (updatedContent !== originalContent) {
-				outdatedLicenseFiles.push(filePath)
-				if (fix) {
-					await fs.writeFile(filePath, updatedContent, 'utf8')
-				}
-			}
-		} catch (error) {
-			console.error(`Failed to process ${filePath}:`, error)
+		if (updatedContent === originalContent) {
+			continue
+		}
+
+		outdatedLicenseFiles.push(licenseFile)
+		if (fix) {
+			await fs.writeFile(filePath, updatedContent, 'utf8')
 		}
 	}
 

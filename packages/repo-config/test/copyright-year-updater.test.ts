@@ -1,5 +1,15 @@
-import { describe, expect, it } from 'vitest'
-import { updateLicenseContent } from '../src/copyright-year-updater.js'
+import fs from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
+import process from 'node:process'
+import { PassThrough } from 'node:stream'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import {
+	copyrightYearFixerCommand,
+	copyrightYearLinterCollect,
+	copyrightYearLinterCommand,
+	updateLicenseContent,
+} from '../src/copyright-year-updater.js'
 
 const MIT_BODY = `Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -84,5 +94,43 @@ describe('updateLicenseContent', () => {
 		expect(updateLicenseContent(content, 2026)).toBe(
 			'MIT License\r\n\r\nCopyright (c) 2020 A\r\nCopyright (c) 2021-2026 B\r\n',
 		)
+	})
+})
+
+describe('license file commands', () => {
+	const currentYear = new Date().getFullYear()
+	const originalDirectory = process.cwd()
+	let projectDirectory: string
+	let licensePath: string
+
+	beforeEach(async () => {
+		projectDirectory = await fs.mkdtemp(path.join(os.tmpdir(), 'ksc-license-'))
+		licensePath = path.join(projectDirectory, 'license.txt')
+		await fs.mkdir(path.join(projectDirectory, 'src'))
+		await fs.writeFile(path.join(projectDirectory, 'package.json'), '{}')
+		await fs.writeFile(licensePath, mit('Copyright (c) 2021 Eric Mika'))
+	})
+
+	afterEach(async () => {
+		process.chdir(originalDirectory)
+		await fs.rm(projectDirectory, { force: true, recursive: true })
+	})
+
+	it.each(['.', 'src'])('finds and fixes an outdated license from "%s"', async (directory) => {
+		process.chdir(path.join(projectDirectory, directory))
+		const logStream = new PassThrough().resume()
+
+		expect(await copyrightYearLinterCommand(logStream)).toBe(1)
+		const { diagnostics, exitCode } = await copyrightYearLinterCollect()
+		expect(exitCode).toBe(1)
+		expect(diagnostics.map(({ file }) => file)).toEqual([
+			path.relative(path.resolve(directory), 'license.txt'),
+		])
+
+		expect(await copyrightYearFixerCommand(logStream)).toBe(0)
+		expect(await fs.readFile(licensePath, 'utf8')).toBe(
+			mit(`Copyright (c) 2021-${currentYear} Eric Mika`),
+		)
+		expect(await copyrightYearLinterCommand(logStream)).toBe(0)
 	})
 })
