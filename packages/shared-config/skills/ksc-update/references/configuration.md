@@ -315,6 +315,40 @@ and after, and justification even when unchanged. Treat corrections as bug fixes
 and a newly added `false` as a performance improvement for the release
 recommendation.
 
+## Workflow templates
+
+`@kitschpatrol/repo-config` ships starter workflows that `ksc-repo init` copies
+into a repository. Updating the package does not update those copies, and
+running `ksc init` or `ksc-repo init` again overwrites local edits, so never use
+them for this. Merge the template changes instead. Skip this section when the
+package is not installed or the repository has no `.github/workflows`.
+
+During Setup, after the baseline install, save the installed templates:
+
+```bash
+cp -R node_modules/@kitschpatrol/repo-config/init/.github/workflows \
+  "$run_dir/workflow-templates"
+```
+
+After the update resolves, run `scripts/workflow-templates.mjs` from the
+workspace root. It applies what changed between the saved and the installed
+templates to the repository's workflows, keeps local edits, and ignores action
+pins, which step 1 manages. Handle each status:
+
+| Status                 | Action                                                                                                                                                          |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `merged`               | Read the diff. Undo a change that a local customization makes wrong here or that the repository's history shows was deliberately reverted, and report why.      |
+| `conflict`             | The workflow is untouched. Resolve the saved merge in `<run directory>/workflow-conflicts/` by hand only when both sides' intent is clear; otherwise report it. |
+| `absent`               | Do not add the workflow; it may have been left out on purpose. Report it.                                                                                       |
+| `no-base`              | Compare the two files and report relevant differences without applying them.                                                                                    |
+| `removed`              | Keep the workflow and report that its template is gone.                                                                                                         |
+| `current`, `unchanged` | Nothing to do.                                                                                                                                                  |
+
+Template changes are authored, so apply them in both modes, but name every added
+permission, secret, and trigger in the report summary. When a merge adds an
+action, rerun step 1's command. Lint merged workflows with `actionlint` and
+`zizmor` when they are available.
+
 ## Final override minimization
 
 After the full workflow, recheck every policy in this reference. Inventory all
@@ -372,3 +406,20 @@ condition is met and update this list.
     # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081
     eslint-plugin-jsx-a11y@6>eslint:peer: ^10.0.0
   ```
+
+- **Workflow templates from 8.15.0:** the run that updates a project uses the
+  skill version already installed, and versions through 8.15.0 had no template
+  merge, so the template changes in the first release after 8.15.0 would never
+  reach the project. Use the 8.15.0 templates as the base instead of the saved
+  ones, even when the installed version did not change during this run. Changes
+  the repository already has are reported as `current`. Remove this entry once
+  every consuming project has had one run with it.
+
+  ```bash
+  mkdir -p "$run_dir/repo-config-8.15.0"
+  curl -fsS https://registry.npmjs.org/@kitschpatrol/repo-config/-/repo-config-8.15.0.tgz \
+    | tar -xzf - -C "$run_dir/repo-config-8.15.0"
+  ```
+
+  Then run `scripts/workflow-templates.mjs` with
+  `--base "$run_dir/repo-config-8.15.0/package/init/.github/workflows"`.

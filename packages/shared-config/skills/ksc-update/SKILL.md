@@ -138,6 +138,7 @@ usage in a header comment; the references say where each fits.
 | `packed-fixture.mjs`     | Packed or published consumer fixture install                  |
 | `run-at-node.mjs`        | Command at an exact Node.js release, with child-process proof |
 | `compare-outputs.mjs`    | Normalized comparison of captured outputs and build trees     |
+| `workflow-templates.mjs` | Three-way merge of changed workflow templates (step 5)        |
 
 The scripts are conveniences, not requirements; the procedures they serve are.
 When one fails for a reason that is not the repository's fault, produces output
@@ -200,7 +201,9 @@ observations before relying on it.
    Record the [baseline](references/verification.md#baselines): install
    attempts, build, test, lint, build artifacts, Node.js requirements, the
    production-engine inventory, the advisory report, and packed-install fixture
-   results.
+   results. Then save the installed workflow templates as the
+   [workflow template policy](references/configuration.md#workflow-templates)
+   describes; the update replaces them.
 
 5. Discover authored packages, those whose registry metadata lists
    `kitschpatrol` in `maintainers`. The ownership endpoint is a shortcut for the
@@ -248,6 +251,8 @@ unchanged versions, and the retained version of a deferred update. Pin container
 actions by digest; local `./` actions use the checkout. Remove zizmor
 `unpinned-uses` exceptions the pins make contradictory. Keep only reviewed
 changes and preserve user edits; local tests do not validate remote workflows.
+This step updates pins only. Other changes to the shared workflow templates are
+merged in step 5, once the new templates are installed.
 
 ## Step 2: Discover candidates
 
@@ -388,6 +393,10 @@ saved pre-resolution lockfile to list young versions it introduced, and diff
 itself when it falls back to young versions, and each one needs the policy's
 review.
 
+Once `@kitschpatrol/shared-config` or `@kitschpatrol/repo-config` is at its
+accepted target, merge template changes into the repository's workflows under
+the [workflow template policy](references/configuration.md#workflow-templates).
+
 Run the [validation procedure](references/verification.md#updated-validation):
 build, fix, rebuild when needed, test, lint, baseline and output comparison,
 warning review, advisory comparison, packed consumer installs, and exact-floor
@@ -476,7 +485,8 @@ recorded above and in both references:
 - **Maintenance:** the Homebrew pnpm selection; every configuration decision
   with its justification, including build trust, overrides and peers, preserved
   hoisting, keywords, Node.js ranges and types, exact pins, CSpell, and side
-  effects; remaining age exemptions with reasons and removal dates;
+  effects; workflow template merges, conflicts, and templates the repository
+  does not have; remaining age exemptions with reasons and removal dates;
   documentation changes and mdat conversions.
 - **Evidence and gaps:** the original versus Setup baseline distinction and any
   lockfile drift, checks with their exact runtimes, installation and fixture
