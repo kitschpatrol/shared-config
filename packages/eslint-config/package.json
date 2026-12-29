@@ -95,6 +95,7 @@
 		"get-tsconfig": "^4.14.8",
 		"globals": "^17.15.1",
 		"json-stringify-pretty-compact": "^4.0.0",
+		"jsonc-parser": "^3.3.1",
 		"local-pkg": "^2.0.0",
 		"package-up": "^5.0.0",
 		"picocolors": "^1.1.1",

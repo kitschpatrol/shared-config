@@ -85,6 +85,7 @@
 		"fs-extra": "^11.4.1",
 		"globby": "^17.0.0",
 		"json-stringify-pretty-compact": "^4.0.0",
+		"jsonc-parser": "^3.3.1",
 		"magicast": "^0.6.1",
 		"mdat": "^3.8.0",
 		"package-up": "^5.0.0",

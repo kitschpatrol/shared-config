@@ -2,13 +2,36 @@ import fse from 'fs-extra'
 import fs from 'node:fs'
 import path from 'node:path'
 import { packageUp } from 'package-up'
-import { merge, mergeVsCodeTasks } from './json-utilities.js'
+import { merge, mergeVsCodeTasks, updateJsonc } from './json-utilities.js'
 import { formatFileInPlace } from './prettier-utilities.js'
 
 /** Find the init directory belonging to the package that contains a built CLI. */
 export async function findInitDirectory(moduleDirectory: string): Promise<string | undefined> {
 	const sourcePackage = await packageUp({ cwd: moduleDirectory })
 	return sourcePackage === undefined ? undefined : path.join(path.dirname(sourcePackage), 'init')
+}
+
+function isVsCodeJsonFile(relativePath: string): boolean {
+	return relativePath.split(path.sep)[0] === '.vscode' && path.extname(relativePath) === '.json'
+}
+
+function mergeVsCodeJsonFile(sourcePath: string, destinationPath: string): void {
+	const sourceJson = fse.readJSONSync(sourcePath) as Record<string, unknown>
+	// Tasks are merged by label to avoid splicing unrelated tasks together
+	const mergeJson = path.basename(destinationPath) === 'tasks.json' ? mergeVsCodeTasks : merge
+
+	try {
+		const mergedText = updateJsonc(fs.readFileSync(destinationPath, 'utf8'), (destinationJson) =>
+			mergeJson(destinationJson, sourceJson),
+		)
+		fs.writeFileSync(destinationPath, mergedText)
+	} catch (error) {
+		const reason = error instanceof Error ? error.message : String(error)
+		throw new Error(
+			`Could not merge into "${destinationPath}": ${reason}. Fix or remove the file, then run init again.`,
+			{ cause: error },
+		)
+	}
 }
 
 /**
@@ -114,23 +137,11 @@ export async function copyAndMergeInitFiles(
 						return false
 					}
 
-					// Special case to merge package.json and .vscode json settings files
-					if (
-						destinationExists &&
-						(destinationPath.includes('.vscode/') || destinationPath.includes('package.json')) &&
-						path.extname(destinationPath) === '.json'
-					) {
+					// Special case to merge .vscode json settings files
+					if (destinationExists && isVsCodeJsonFile(path.relative(destination, destinationPath))) {
 						// Merge
 						logStream.write(`Merging: \n"${sourcePath}" → "${destinationPath}"\n`)
-
-						const sourceJson = fse.readJSONSync(sourcePath) as Record<string, unknown>
-						const destinationJson = fse.readJSONSync(destinationPath) as Record<string, unknown>
-						// Tasks are merged by label to avoid splicing unrelated tasks together
-						const mergedJson = destinationPath.endsWith('.vscode/tasks.json')
-							? mergeVsCodeTasks(destinationJson, sourceJson)
-							: merge(destinationJson, sourceJson)
-
-						fse.writeJSONSync(destinationPath, mergedJson, { spaces: '\t' })
+						mergeVsCodeJsonFile(sourcePath, destinationPath)
 						await formatFileInPlace(destinationPath)
 
 						return false
