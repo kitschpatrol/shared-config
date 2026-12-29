@@ -19,6 +19,7 @@ export const sharedKnipConfig: KnipConfig = {
 		'scripts/**/*.{js,mjs,cjs,ts,mts,cts}',
 		'skills/*/scripts/**/*.{js,mjs,cjs,ts,mts,cts}', // Agent Skills bundled scripts
 		'.remarkrc.{js,mjs,cjs,ts,mts,cts}',
+		'chagent.config.{js,mjs,ts}',
 		'eslint.config.{js,mjs,cjs,ts,mts,cts}',
 		'mdat.config.{js,mjs,cjs,ts,mts,cts}',
 		'prettier.config.{js,mjs,cjs,ts,mts,cts}',
