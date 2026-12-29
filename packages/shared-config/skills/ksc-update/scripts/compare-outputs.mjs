@@ -14,7 +14,8 @@
  *   segment varies with the state name's length, not just the hash.
  * - Git blob ids in captured diffs (`index abc123..def456`) become `index
  *   <BLOBS>`.
- * - Content-hashed filenames (`name.<8+ characters>.js`) become `name.[hash].js`.
+ * - Content-hashed filenames (`name.<8+ characters>.js`) become
+ *   `name.[hash].js`.
  * - `--sort-lines` sorts lines first, for output that parallel tools interleave
  *   differently on each run. Never use it where order is meaningful.
  *

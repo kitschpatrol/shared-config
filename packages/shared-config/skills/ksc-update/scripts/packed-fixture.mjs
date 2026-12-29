@@ -8,7 +8,9 @@
  * depends on the requested packages through `file:` tarballs, and adds an
  * `overrides` entry for every packed package. Packing rewrites `workspace:`
  * ranges to registry versions, so without the overrides sibling packages would
- * silently come from the registry instead of this build.
+ * silently come from the registry instead of this build. Packages whose name is
+ * not a valid npm name, such as project templates with a placeholder name, can
+ * never be published, so they are skipped and listed on stderr.
  *
  * Published mode (`--published`) depends on the given `name@version` specs from
  * the registry instead, for the fresh-install check of the current release.
@@ -17,8 +19,8 @@
  * install, for consumer setup that must exist first, such as an init command
  * that writes hoisting settings. It receives `FIXTURE_TARBALLS`, the path of a
  * JSON file mapping package names to tarball paths. If the command writes
- * `pnpm-workspace.yaml`, the script appends its `overrides` and `allowBuilds`
- * blocks only when those keys are absent, and fails otherwise.
+ * `pnpm-workspace.yaml`, the script merges its entries into an existing
+ * `overrides` block and appends `allowBuilds` only when that key is absent.
  *
  * Usage, from the workspace root:
  *
@@ -33,7 +35,6 @@
  */
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
-	appendFileSync,
 	existsSync,
 	mkdirSync,
 	readdirSync,
@@ -89,6 +90,7 @@ const tarballs = {}
 const dependencies = {}
 /** @type {Record<string, unknown>[]} */
 const manifests = []
+const PACKAGE_NAME_PATTERN = /^(?:@[a-z\d~\-][a-z\d._~\-]*\/)?[a-z\d~\-][a-z\d._~\-]*$/v
 
 if (published) {
 	if (requested.length === 0) {
@@ -122,6 +124,11 @@ if (published) {
 
 		const name = asString(manifest.name)
 		if (name === undefined) {
+			continue
+		}
+
+		if (!PACKAGE_NAME_PATTERN.test(name)) {
+			process.stderr.write(`Skipped ${projectPath}: "${name}" is not a valid npm package name\n`)
 			continue
 		}
 
@@ -196,31 +203,33 @@ if (beforeInstall !== undefined) {
 }
 
 const workspaceFile = join(fixture, 'pnpm-workspace.yaml')
-const existing = existsSync(workspaceFile) ? readFileSync(workspaceFile, 'utf8') : ''
-/** @type {string[]} */
-const blocks = []
+let workspace = existsSync(workspaceFile) ? readFileSync(workspaceFile, 'utf8') : ''
+if (workspace !== '' && !workspace.endsWith('\n')) {
+	workspace += '\n'
+}
+
 const overrideLines = Object.entries(tarballs).map(([name, path]) => `  '${name}': file:${path}`)
 if (overrideLines.length > 0) {
-	if (/^overrides:/mv.test(existing)) {
-		throw new Error(`${workspaceFile} already has overrides; merge the tarball overrides by hand`)
+	const overrides = `overrides:\n${overrideLines.join('\n')}\n`
+	if (/^overrides:\n/mv.test(workspace)) {
+		workspace = workspace.replace(/^overrides:\n/mv, () => overrides)
+	} else if (/^overrides:/mv.test(workspace)) {
+		throw new Error(`${workspaceFile} has inline overrides; merge the tarball overrides by hand`)
+	} else {
+		workspace += overrides
 	}
-
-	blocks.push(['overrides:', ...overrideLines].join('\n'))
 }
 
 const repositoryWorkspace = existsSync('pnpm-workspace.yaml')
 	? readFileSync('pnpm-workspace.yaml', 'utf8')
 	: ''
 const allowBuilds = /^allowBuilds:\n((?: {2}.+\n)+)/mv.exec(repositoryWorkspace)?.[1]
-if (allowBuilds !== undefined && !/^allowBuilds:/mv.test(existing)) {
-	blocks.push(`allowBuilds:\n${allowBuilds.trimEnd()}`)
+if (allowBuilds !== undefined && !/^allowBuilds:/mv.test(workspace)) {
+	workspace += `allowBuilds:\n${allowBuilds}`
 }
 
-if (blocks.length > 0) {
-	appendFileSync(
-		workspaceFile,
-		`${existing === '' || existing.endsWith('\n') ? '' : '\n'}${blocks.join('\n')}\n`,
-	)
+if (workspace !== '') {
+	writeFileSync(workspaceFile, workspace)
 }
 
 const install = spawnSync('pnpm', ['install'], { cwd: fixture, encoding: 'utf8' })

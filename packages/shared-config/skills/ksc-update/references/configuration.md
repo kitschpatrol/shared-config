@@ -52,25 +52,27 @@ policy.
 
 ### Overrides and peer rules
 
-Review every `overrides` and `peerDependencyRules` entry, including existing
+Review every `overrides` entry, including `:peer` peer exceptions and existing
 suppressions, with the [final minimization
-procedure](#final-override-minimization). Remove peer rules for absent packages,
-resolved upstream declarations, or versions no longer installed, and keep
-remaining exceptions scoped to the affected parent and the tested peer range.
-Never use broad `allowAny`, disable strict peer checks, or use overrides to
-evade the consumer-range decision.
+procedure](#final-override-minimization). Move any `peerDependencyRules` entry
+to a `:peer` override: pnpm 12.28 deprecated the setting and pnpm 13 does not
+read it. Remove peer exceptions for absent packages, resolved upstream
+declarations, or versions no longer installed, and keep the remaining ones
+scoped to the affected parent and the tested peer range. Never override a peer
+range without naming the parent or with `*`, disable strict peer checks, or use
+overrides to evade the consumer-range decision.
 
 For each new warning, deprecation, or peer issue, trace its origin with `pnpm
 why` and search upstream, then report the finding and its source. When checks
 pass with the installed peer combination and no upstream report contradicts
-compatibility, add a scoped `allowedVersions` entry such as
-`"parent@range>peer": "tested-range"` to the consuming repository's
-`pnpm-workspace.yaml`. This is authorized in both modes, including for warnings
-that arrive through authored packages, but it is a suppression, not a fix:
-report the evidence and the upstream fix separately. If the combination is
-incompatible, resolve or defer the update instead. Every other suppression
-follows the authorization table. Known entries are listed under [Current
-exceptions](#current-exceptions).
+compatibility, add a scoped `overrides` entry such as
+`"parent@range>peer:peer": "tested-range"` to the consuming repository's
+`pnpm-workspace.yaml`; the `:peer` selector needs pnpm 12.17 or later. This is
+authorized in both modes, including for warnings that arrive through authored
+packages, but it is a suppression, not a fix: report the evidence and the
+upstream fix separately. If the combination is incompatible, resolve or defer
+the update instead. Every other suppression follows the authorization table.
+Known entries are listed under [Current exceptions](#current-exceptions).
 
 ### Hoisting and sorting
 
@@ -360,14 +362,13 @@ condition is met and update this list.
 
 - **`eslint-plugin-jsx-a11y` 6 with ESLint 10:** after verifying compatibility
   by the standard in [Overrides and peer rules](#overrides-and-peer-rules), use
-  exactly this entry and these comments, merged with other still-needed rules.
-  Remove it once the installed plugin declares ESLint 10 support.
+  exactly this entry and these comments, merged with other still-needed
+  overrides. Remove it once the installed plugin declares ESLint 10 support.
 
   ```yaml
-  peerDependencyRules:
-    allowedVersions:
-      # Remove once the installed version declares ESLint 10 support.
-      # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075
-      # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081
-      eslint-plugin-jsx-a11y@6>eslint: ^10.0.0
+  overrides:
+    # Remove once the installed version declares ESLint 10 support.
+    # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075
+    # https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/pull/1081
+    eslint-plugin-jsx-a11y@6>eslint:peer: ^10.0.0
   ```

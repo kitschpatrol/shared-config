@@ -274,7 +274,7 @@ Check these primary sources or the installed tool's help when behavior differs:
   [minimumReleaseAge](https://pnpm.io/settings/dependency-resolution#minimumreleaseage),
   [trustPolicy](https://pnpm.io/settings/dependency-resolution#trustpolicy),
   [allowBuilds](https://pnpm.io/settings/build#allowbuilds), and
-  [peer rules](https://pnpm.io/settings/peer-dependencies#peerdependencyrulesallowedversions).
+  [overrides](https://pnpm.io/settings/dependency-resolution#overrides).
   Current pnpm reads only registry and auth settings from `.npmrc`.
 - [devEngines.runtime](https://pnpm.io/package_json#devenginesruntime): exact
   runtime downloads for fixtures.

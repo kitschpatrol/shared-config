@@ -56,7 +56,7 @@ Both commands accept file arguments (`pnpm ksc fix src/thing.ts`) and `--skip <t
 
 ## TypeScript rules that fail most often
 
-- **No `null`.** Use `undefined` (`unicorn/no-null`, `ts/no-restricted-types`). Convert at API boundaries: `apiResult() ?? undefined`. Comparing against `null` with `===` is allowed.
+- **No `null`.** Use `undefined` for values and types (`unicorn/no-null`). Convert at API boundaries: `apiResult() ?? undefined`. Comparing against `null` with `===` is allowed.
 - **No `any`.** Use `unknown` and narrow (`ts/no-explicit-any`, plus `ts/no-unsafe-assignment`, `-call`, `-member-access`, `-return`).
 - **No `Buffer` or `object` types.** Use `Uint8Array` and `Record<string, unknown>`.
 - **Handle every promise** (`ts/no-floating-promises`). Use `await`, or `void someAsyncFunction()` for deliberate fire-and-forget. Functions that return a promise must be declared `async` (`ts/promise-function-async`).
