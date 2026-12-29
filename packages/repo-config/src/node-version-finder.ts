@@ -203,7 +203,11 @@ export async function getMinimumNodeVersions(projectPath: string): Promise<Minim
 
 	// Only process the importer matching the requested project path, so that
 	// each workspace package gets its own per-package engine constraints.
-	const relativeProjectPath = path.relative(lockfileDirectory, projectPath)
+	// Importer keys always use forward slashes.
+	const relativeProjectPath = path
+		.relative(lockfileDirectory, projectPath)
+		.split(path.sep)
+		.join('/')
 	const importerKey = relativeProjectPath === '' ? '.' : relativeProjectPath
 	const importer = lockfile.importers[importerKey as ProjectId]
 	if (importer !== undefined) {
