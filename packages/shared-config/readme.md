@@ -120,7 +120,7 @@ The top-level `ksc` command also takes care of some nuances in terms of _which_ 
 
 <!-- /dependencies -->
 
-[pnpm](https://pnpm.io) >=12 is recommended. NPM and yarn might work as well, but I haven't tested them.
+The minimum [pnpm](https://pnpm.io) version is 12.17. NPM and yarn might work as well, but I haven't tested them.
 
 ### Installation
 

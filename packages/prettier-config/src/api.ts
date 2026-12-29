@@ -165,7 +165,7 @@ export async function fix(
 	config?: PrettierConfig,
 ): Promise<string> {
 	let filepath = 'file.ts'
-	let overrides: PrettierConfig | undefined = config
+	let overrides = config
 
 	if (typeof fileTypeOrConfig === 'string') {
 		filepath = resolveFileType(fileTypeOrConfig)

@@ -1276,312 +1276,320 @@ export interface RuleOptions {
 	/**
 	 * Forbid authoring of barrel files.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/avoid-barrel-files.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/avoid-barrel-files.md
 	 */
 	'import/avoid-barrel-files'?: Linter.RuleEntry<ImportAvoidBarrelFiles>
 	/**
 	 * Forbid importing barrel files.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/avoid-importing-barrel-files.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/avoid-importing-barrel-files.md
 	 */
 	'import/avoid-importing-barrel-files'?: Linter.RuleEntry<ImportAvoidImportingBarrelFiles>
 	/**
 	 * Forbid namespace imports.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/avoid-namespace-import.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/avoid-namespace-import.md
 	 */
 	'import/avoid-namespace-import'?: Linter.RuleEntry<ImportAvoidNamespaceImport>
 	/**
 	 * Forbid re-exporting * from a module.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/avoid-re-export-all.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/avoid-re-export-all.md
 	 */
 	'import/avoid-re-export-all'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce or ban the use of inline type-only markers for named imports.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/consistent-type-specifier-style.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/consistent-type-specifier-style.md
 	 */
 	'import/consistent-type-specifier-style'?: Linter.RuleEntry<ImportConsistentTypeSpecifierStyle>
 	/**
 	 * Ensure a default export is present, given a default import.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/default.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/default.md
 	 */
 	'import/default'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce a leading comment with the webpackChunkName for dynamic imports.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/dynamic-import-chunkname.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/dynamic-import-chunkname.md
 	 */
 	'import/dynamic-import-chunkname'?: Linter.RuleEntry<ImportDynamicImportChunkname>
 	/**
-	 * Forbid any invalid exports, i.e. re-export of the same name.
+	 * Forbid any invalid exports, i.e. re-export of the same name or duplicate
+	 * local exports.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/export.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/export.md
 	 */
 	'import/export'?: Linter.RuleEntry<[]>
 	/**
 	 * Ensure all exports appear after other statements.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/exports-last.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/exports-last.md
 	 */
 	'import/exports-last'?: Linter.RuleEntry<[]>
 	/**
 	 * Ensure consistent use of file extension within the import path.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/extensions.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/extensions.md
 	 */
 	'import/extensions'?: Linter.RuleEntry<ImportExtensions>
 	/**
 	 * Ensure all imports appear before other statements.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/first.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/first.md
 	 */
 	'import/first'?: Linter.RuleEntry<ImportFirst>
 	/**
 	 * Prefer named exports to be grouped together in a single export declaration.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/group-exports.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/group-exports.md
 	 */
 	'import/group-exports'?: Linter.RuleEntry<[]>
 	/**
 	 * Replaced by `import-x/first`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/imports-first.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/imports-first.md
 	 */
 	'import/imports-first'?: Linter.RuleEntry<ImportImportsFirst>
 	/**
 	 * Enforce the maximum number of dependencies a module can have.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/max-dependencies.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/max-dependencies.md
 	 */
 	'import/max-dependencies'?: Linter.RuleEntry<ImportMaxDependencies>
 	/**
 	 * Ensure named imports correspond to a named export in the remote file.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/named.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/named.md
 	 */
 	'import/named'?: Linter.RuleEntry<ImportNamed>
 	/**
 	 * Ensure imported namespaces contain dereferenced properties as they are
 	 * dereferenced.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/namespace.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/namespace.md
 	 */
 	'import/namespace'?: Linter.RuleEntry<ImportNamespace>
 	/**
 	 * Enforce a newline after import statements.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/newline-after-import.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/newline-after-import.md
 	 */
 	'import/newline-after-import'?: Linter.RuleEntry<ImportNewlineAfterImport>
 	/**
 	 * Forbid import of modules using absolute paths.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-absolute-path.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-absolute-path.md
 	 */
 	'import/no-absolute-path'?: Linter.RuleEntry<ImportNoAbsolutePath>
 	/**
 	 * Forbid AMD `require` and `define` calls.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-amd.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-amd.md
 	 */
 	'import/no-amd'?: Linter.RuleEntry<[]>
 	/**
 	 * Forbid anonymous values as default exports.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-anonymous-default-export.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-anonymous-default-export.md
 	 */
 	'import/no-anonymous-default-export'?: Linter.RuleEntry<ImportNoAnonymousDefaultExport>
 	/**
 	 * Forbid CommonJS `require` calls and `module.exports` or `exports.*`.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-commonjs.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-commonjs.md
 	 */
 	'import/no-commonjs'?: Linter.RuleEntry<ImportNoCommonjs>
 	/**
 	 * Forbid a module from importing a module with a dependency path back to
 	 * itself.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-cycle.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-cycle.md
 	 */
 	'import/no-cycle'?: Linter.RuleEntry<ImportNoCycle>
 	/**
 	 * Forbid default exports.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-default-export.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-default-export.md
 	 */
 	'import/no-default-export'?: Linter.RuleEntry<[]>
 	/**
 	 * Forbid imported names marked with `@deprecated` documentation tag.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-deprecated.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-deprecated.md
 	 */
 	'import/no-deprecated'?: Linter.RuleEntry<[]>
 	/**
 	 * Forbid repeated import of the same module in multiple places.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-duplicates.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-duplicates.md
 	 */
 	'import/no-duplicates'?: Linter.RuleEntry<ImportNoDuplicates>
 	/**
 	 * Forbid `require()` calls with expressions.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-dynamic-require.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-dynamic-require.md
 	 */
 	'import/no-dynamic-require'?: Linter.RuleEntry<ImportNoDynamicRequire>
 	/**
 	 * Forbid empty named import blocks.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-empty-named-blocks.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-empty-named-blocks.md
 	 */
 	'import/no-empty-named-blocks'?: Linter.RuleEntry<[]>
 	/**
 	 * Forbid the use of extraneous packages.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-extraneous-dependencies.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-extraneous-dependencies.md
 	 */
 	'import/no-extraneous-dependencies'?: Linter.RuleEntry<ImportNoExtraneousDependencies>
 	/**
 	 * Forbid import statements with CommonJS module.exports.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-import-module-exports.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-import-module-exports.md
 	 */
 	'import/no-import-module-exports'?: Linter.RuleEntry<ImportNoImportModuleExports>
 	/**
 	 * Forbid importing the submodules of other modules.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-internal-modules.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-internal-modules.md
 	 */
 	'import/no-internal-modules'?: Linter.RuleEntry<ImportNoInternalModules>
 	/**
 	 * Forbid the use of mutable exports with `var` or `let`.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-mutable-exports.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-mutable-exports.md
 	 */
 	'import/no-mutable-exports'?: Linter.RuleEntry<[]>
 	/**
 	 * Forbid use of exported name as identifier of default export.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-named-as-default.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-named-as-default.md
 	 */
 	'import/no-named-as-default'?: Linter.RuleEntry<[]>
 	/**
 	 * Forbid use of exported name as property of default export.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-named-as-default-member.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-named-as-default-member.md
 	 */
 	'import/no-named-as-default-member'?: Linter.RuleEntry<[]>
 	/**
-	 * Forbid named default exports.
+	 * Forbid named imports of the default export.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-named-default.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-named-default.md
 	 */
 	'import/no-named-default'?: Linter.RuleEntry<[]>
 	/**
 	 * Forbid named exports.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-named-export.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-named-export.md
 	 */
 	'import/no-named-export'?: Linter.RuleEntry<[]>
 	/**
 	 * Forbid namespace (a.k.a. "wildcard" `*`) imports.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-namespace.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-namespace.md
 	 */
 	'import/no-namespace'?: Linter.RuleEntry<ImportNoNamespace>
 	/**
 	 * Forbid Node.js builtin modules.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-nodejs-modules.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-nodejs-modules.md
 	 */
 	'import/no-nodejs-modules'?: Linter.RuleEntry<ImportNoNodejsModules>
 	/**
 	 * Forbid importing packages through relative paths.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-relative-packages.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-relative-packages.md
 	 */
 	'import/no-relative-packages'?: Linter.RuleEntry<ImportNoRelativePackages>
 	/**
 	 * Forbid importing modules from parent directories.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-relative-parent-imports.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-relative-parent-imports.md
 	 */
 	'import/no-relative-parent-imports'?: Linter.RuleEntry<ImportNoRelativeParentImports>
 	/**
 	 * Forbid importing a default export by a different name.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-rename-default.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-rename-default.md
 	 */
 	'import/no-rename-default'?: Linter.RuleEntry<ImportNoRenameDefault>
 	/**
 	 * Enforce which files can be imported in a given folder.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-restricted-paths.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-restricted-paths.md
 	 */
 	'import/no-restricted-paths'?: Linter.RuleEntry<ImportNoRestrictedPaths>
 	/**
 	 * Forbid a module from importing itself.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-self-import.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-self-import.md
 	 */
 	'import/no-self-import'?: Linter.RuleEntry<[]>
 	/**
+	 * Forbid a package from importing itself through its own `exports` map.
+	 *
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-self-package-import.md
+	 */
+	'import/no-self-package-import'?: Linter.RuleEntry<ImportNoSelfPackageImport>
+	/**
 	 * Forbid unassigned imports.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-unassigned-import.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-unassigned-import.md
 	 */
 	'import/no-unassigned-import'?: Linter.RuleEntry<ImportNoUnassignedImport>
 	/**
 	 * Ensure imports point to a file/module that can be resolved.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-unresolved.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-unresolved.md
 	 */
 	'import/no-unresolved'?: Linter.RuleEntry<ImportNoUnresolved>
 	/**
 	 * Forbid modules without exports, or exports without matching import in
 	 * another module.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-unused-modules.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-unused-modules.md
 	 */
 	'import/no-unused-modules'?: Linter.RuleEntry<ImportNoUnusedModules>
 	/**
 	 * Forbid unnecessary path segments in import and require statements.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-useless-path-segments.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-useless-path-segments.md
 	 */
 	'import/no-useless-path-segments'?: Linter.RuleEntry<ImportNoUselessPathSegments>
 	/**
 	 * Forbid webpack loader syntax in imports.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/no-webpack-loader-syntax.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/no-webpack-loader-syntax.md
 	 */
 	'import/no-webpack-loader-syntax'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce a convention in module import order.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/order.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/order.md
 	 */
 	'import/order'?: Linter.RuleEntry<ImportOrder>
 	/**
-	 * Prefer a default export if module exports a single name or multiple names.
+	 * Prefer a default export if module exports a single name, or multiple names
+	 * when using the `any` target.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/prefer-default-export.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/prefer-default-export.md
 	 */
 	'import/prefer-default-export'?: Linter.RuleEntry<ImportPreferDefaultExport>
 	/**
 	 * Enforce using namespace imports for specific modules, like
 	 * `react`/`react-dom`, etc.
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/prefer-namespace-import.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/prefer-namespace-import.md
 	 */
 	'import/prefer-namespace-import'?: Linter.RuleEntry<ImportPreferNamespaceImport>
 	/**
 	 * Forbid potentially ambiguous parse goal (`script` vs. `module`).
 	 *
-	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.18.1/docs/rules/unambiguous.md
+	 * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.20.5/docs/rules/unambiguous.md
 	 */
 	'import/unambiguous'?: Linter.RuleEntry<[]>
 	/**
@@ -1710,8 +1718,8 @@ export interface RuleOptions {
 	 */
 	'jsdoc/implements-on-classes'?: Linter.RuleEntry<JsdocImplementsOnClasses>
 	/**
-	 * Reports if JSDoc `import()` statements point to a package which is not
-	 * listed in `dependencies` or `devDependencies`
+	 * Reports if JSDoc `import()` statements or `@import` tags point to a package
+	 * which is not listed in `dependencies` or `devDependencies`
 	 *
 	 * @see https://github.com/gajus/eslint-plugin-jsdoc/blob/main/docs/rules/imports-as-dependencies.md#repos-sticky-header
 	 */
@@ -2109,77 +2117,83 @@ export interface RuleOptions {
 	/**
 	 * Enforce that names for bin properties are in kebab case.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/bin-name-casing
+	 * @see https://eslint-plugin-package-json.dev/rules/bin-name-casing/
 	 */
 	'json-package/bin-name-casing'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the package manager is declared in either `packageManager` or
 	 * `devEngines.packageManager`.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/consistent-package-manager-declaration
+	 * @see https://eslint-plugin-package-json.dev/rules/consistent-package-manager-declaration/
 	 */
 	'json-package/consistent-package-manager-declaration'?: Linter.RuleEntry<JsonPackageConsistentPackageManagerDeclaration>
 	/**
 	 * Enforce a consistent spelling for properties that have a well-known alias.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/consistent-property-aliases
+	 * @see https://eslint-plugin-package-json.dev/rules/consistent-property-aliases/
 	 */
 	'json-package/consistent-property-aliases'?: Linter.RuleEntry<JsonPackageConsistentPropertyAliases>
 	/**
 	 * Enforce consistent format for the exports field (implicit or explicit
 	 * subpaths).
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/exports-subpaths-style
+	 * @see https://eslint-plugin-package-json.dev/rules/exports-subpaths-style/
 	 */
 	'json-package/exports-subpaths-style'?: Linter.RuleEntry<JsonPackageExportsSubpathsStyle>
 	/**
 	 * Reports on unnecessary empty arrays and objects.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/no-empty-fields
+	 * @see https://eslint-plugin-package-json.dev/rules/no-empty-fields/
 	 */
 	'json-package/no-empty-fields'?: Linter.RuleEntry<JsonPackageNoEmptyFields>
 	/**
 	 * Requires that dependencies do not use local file paths, which will likely
 	 * result in errors when installing from a registry.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/no-local-dependencies
+	 * @see https://eslint-plugin-package-json.dev/rules/no-local-dependencies/
 	 */
 	'json-package/no-local-dependencies'?: Linter.RuleEntry<JsonPackageNoLocalDependencies>
 	/**
+	 * Reports individual `scripts` that likely won't work on all platforms.
+	 *
+	 * @see https://eslint-plugin-package-json.dev/rules/no-nonportable-scripts/
+	 */
+	'json-package/no-nonportable-scripts'?: Linter.RuleEntry<JsonPackageNoNonportableScripts>
+	/**
 	 * Prevents adding unnecessary / redundant files.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/no-redundant-files
+	 * @see https://eslint-plugin-package-json.dev/rules/no-redundant-files/
 	 */
 	'json-package/no-redundant-files'?: Linter.RuleEntry<[]>
 	/**
 	 * Warns when publishConfig.access is used in unscoped packages.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/no-redundant-publishConfig
+	 * @see https://eslint-plugin-package-json.dev/rules/no-redundant-publishConfig/
 	 */
 	'json-package/no-redundant-publishConfig'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforces that package properties are declared in a consistent order.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/order-properties
+	 * @see https://eslint-plugin-package-json.dev/rules/order-properties/
 	 */
 	'json-package/order-properties'?: Linter.RuleEntry<JsonPackageOrderProperties>
 	/**
 	 * Require that dependencies declared with workspace protocol use a rolling
 	 * workspace spec instead of a specific semver range.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/prefer-rolling-workspace-spec
+	 * @see https://eslint-plugin-package-json.dev/rules/prefer-rolling-workspace-spec/
 	 */
 	'json-package/prefer-rolling-workspace-spec'?: Linter.RuleEntry<JsonPackagePreferRollingWorkspaceSpec>
 	/**
 	 * Enforce that package names use a specific scope or set of scopes.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/prefer-scoped-name
+	 * @see https://eslint-plugin-package-json.dev/rules/prefer-scoped-name/
 	 */
 	'json-package/prefer-scoped-name'?: Linter.RuleEntry<JsonPackagePreferScopedName>
 	/**
 	 * Enforce either object or shorthand declaration for repository.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/repository-shorthand
+	 * @see https://eslint-plugin-package-json.dev/rules/repository-shorthand/
 	 */
 	'json-package/repository-shorthand'?: Linter.RuleEntry<JsonPackageRepositoryShorthand>
 	/**
@@ -2187,558 +2201,558 @@ export interface RuleOptions {
 	 * or `contributors` is defined, and that if `contributors` is present, it
 	 * should include at least one contributor.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-attribution
+	 * @see https://eslint-plugin-package-json.dev/rules/require-attribution/
 	 */
 	'json-package/require-attribution'?: Linter.RuleEntry<JsonPackageRequireAttribution>
 	/**
 	 * Requires the `author` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-author
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-author/
 	 */
 	'json-package/require-author'?: Linter.RuleEntry<JsonPackageRequireAuthor>
 	/**
 	 * Requires the `bin` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-bin
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-bin/
 	 */
 	'json-package/require-bin'?: Linter.RuleEntry<JsonPackageRequireBin>
 	/**
 	 * Requires the `browser` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-browser
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-browser/
 	 */
 	'json-package/require-browser'?: Linter.RuleEntry<JsonPackageRequireBrowser>
 	/**
 	 * Requires the `bugs` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-bugs
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-bugs/
 	 */
 	'json-package/require-bugs'?: Linter.RuleEntry<JsonPackageRequireBugs>
 	/**
 	 * Requires the `bundleDependencies` property (or its alias
 	 * `bundledDependencies`) to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-bundleDependencies
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-bundleDependencies/
 	 */
 	'json-package/require-bundleDependencies'?: Linter.RuleEntry<JsonPackageRequireBundleDependencies>
 	/**
 	 * Requires the `config` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-config
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-config/
 	 */
 	'json-package/require-config'?: Linter.RuleEntry<JsonPackageRequireConfig>
 	/**
 	 * Requires the `contributors` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-contributors
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-contributors/
 	 */
 	'json-package/require-contributors'?: Linter.RuleEntry<JsonPackageRequireContributors>
 	/**
 	 * Requires the `cpu` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-cpu
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-cpu/
 	 */
 	'json-package/require-cpu'?: Linter.RuleEntry<JsonPackageRequireCpu>
 	/**
 	 * Requires the `dependencies` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-dependencies
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-dependencies/
 	 */
 	'json-package/require-dependencies'?: Linter.RuleEntry<JsonPackageRequireDependencies>
 	/**
 	 * Requires the `description` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-description
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-description/
 	 */
 	'json-package/require-description'?: Linter.RuleEntry<JsonPackageRequireDescription>
 	/**
 	 * Requires the `devDependencies` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-devDependencies
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-devDependencies/
 	 */
 	'json-package/require-devDependencies'?: Linter.RuleEntry<JsonPackageRequireDevDependencies>
 	/**
 	 * Requires the `devEngines` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-devEngines
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-devEngines/
 	 */
 	'json-package/require-devEngines'?: Linter.RuleEntry<JsonPackageRequireDevEngines>
 	/**
 	 * Requires the `directories` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-directories
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-directories/
 	 */
 	'json-package/require-directories'?: Linter.RuleEntry<JsonPackageRequireDirectories>
 	/**
 	 * Requires the `engines` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-engines
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-engines/
 	 */
 	'json-package/require-engines'?: Linter.RuleEntry<JsonPackageRequireEngines>
 	/**
 	 * Requires the `exports` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-exports
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-exports/
 	 */
 	'json-package/require-exports'?: Linter.RuleEntry<JsonPackageRequireExports>
 	/**
 	 * Requires the `files` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-files
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-files/
 	 */
 	'json-package/require-files'?: Linter.RuleEntry<JsonPackageRequireFiles>
 	/**
 	 * Requires the `funding` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-funding
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-funding/
 	 */
 	'json-package/require-funding'?: Linter.RuleEntry<JsonPackageRequireFunding>
 	/**
 	 * Requires the `gypfile` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-gypfile
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-gypfile/
 	 */
 	'json-package/require-gypfile'?: Linter.RuleEntry<JsonPackageRequireGypfile>
 	/**
 	 * Requires the `homepage` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-homepage
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-homepage/
 	 */
 	'json-package/require-homepage'?: Linter.RuleEntry<JsonPackageRequireHomepage>
 	/**
 	 * Requires the `keywords` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-keywords
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-keywords/
 	 */
 	'json-package/require-keywords'?: Linter.RuleEntry<JsonPackageRequireKeywords>
 	/**
 	 * Requires the `libc` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-libc
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-libc/
 	 */
 	'json-package/require-libc'?: Linter.RuleEntry<JsonPackageRequireLibc>
 	/**
 	 * Requires the `license` property (or its alias `licence`) to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-license
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-license/
 	 */
 	'json-package/require-license'?: Linter.RuleEntry<JsonPackageRequireLicense>
 	/**
 	 * Requires the `main` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-main
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-main/
 	 */
 	'json-package/require-main'?: Linter.RuleEntry<JsonPackageRequireMain>
 	/**
 	 * Requires the `man` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-man
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-man/
 	 */
 	'json-package/require-man'?: Linter.RuleEntry<JsonPackageRequireMan>
 	/**
 	 * Requires the `module` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-module
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-module/
 	 */
 	'json-package/require-module'?: Linter.RuleEntry<JsonPackageRequireModule>
 	/**
 	 * Requires the `name` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-name
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-name/
 	 */
 	'json-package/require-name'?: Linter.RuleEntry<JsonPackageRequireName>
 	/**
 	 * Requires the `optionalDependencies` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-optionalDependencies
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-optionalDependencies/
 	 */
 	'json-package/require-optionalDependencies'?: Linter.RuleEntry<JsonPackageRequireOptionalDependencies>
 	/**
 	 * Requires the `os` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-os
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-os/
 	 */
 	'json-package/require-os'?: Linter.RuleEntry<JsonPackageRequireOs>
 	/**
 	 * Reports unrestricted npm override selectors that can affect multiple
 	 * dependency versions.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-override-restrictions
+	 * @see https://eslint-plugin-package-json.dev/rules/require-override-restrictions/
 	 */
 	'json-package/require-override-restrictions'?: Linter.RuleEntry<[]>
 	/**
 	 * Ensures that if a package specifies `exports` (or `publishConfig.exports`),
 	 * an explicit `package.json` export is included.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-package-json-export
+	 * @see https://eslint-plugin-package-json.dev/rules/require-package-json-export/
 	 */
 	'json-package/require-package-json-export'?: Linter.RuleEntry<[]>
 	/**
 	 * Requires the `packageManager` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-packageManager
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-packageManager/
 	 */
 	'json-package/require-packageManager'?: Linter.RuleEntry<JsonPackageRequirePackageManager>
 	/**
 	 * Requires the `peerDependencies` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-peerDependencies
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-peerDependencies/
 	 */
 	'json-package/require-peerDependencies'?: Linter.RuleEntry<JsonPackageRequirePeerDependencies>
 	/**
 	 * Requires the `peerDependenciesMeta` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-peerDependenciesMeta
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-peerDependenciesMeta/
 	 */
 	'json-package/require-peerDependenciesMeta'?: Linter.RuleEntry<JsonPackageRequirePeerDependenciesMeta>
 	/**
 	 * Requires the `private` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-private
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-private/
 	 */
 	'json-package/require-private'?: Linter.RuleEntry<[]>
 	/**
 	 * Requires the `publishConfig` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-publishConfig
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-publishConfig/
 	 */
 	'json-package/require-publishConfig'?: Linter.RuleEntry<JsonPackageRequirePublishConfig>
 	/**
 	 * Requires the `repository` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-repository
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-repository/
 	 */
 	'json-package/require-repository'?: Linter.RuleEntry<JsonPackageRequireRepository>
 	/**
 	 * Requires the `scripts` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-scripts
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-scripts/
 	 */
 	'json-package/require-scripts'?: Linter.RuleEntry<JsonPackageRequireScripts>
 	/**
 	 * Requires the `sideEffects` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-sideEffects
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-sideEffects/
 	 */
 	'json-package/require-sideEffects'?: Linter.RuleEntry<JsonPackageRequireSideEffects>
 	/**
 	 * Requires the `type` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-type
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-type/
 	 */
 	'json-package/require-type'?: Linter.RuleEntry<JsonPackageRequireType>
 	/**
 	 * Requires the `types` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-types
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-types/
 	 */
 	'json-package/require-types'?: Linter.RuleEntry<JsonPackageRequireTypes>
 	/**
 	 * Requires the `version` property to be present.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-version
+	 * @see https://eslint-plugin-package-json.dev/rules/require-properties/require-version/
 	 */
 	'json-package/require-version'?: Linter.RuleEntry<JsonPackageRequireVersion>
 	/**
 	 * Restricts the range of dependencies to allow or disallow specific types of
 	 * ranges.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/restrict-dependency-ranges
+	 * @see https://eslint-plugin-package-json.dev/rules/restrict-dependency-ranges/
 	 */
 	'json-package/restrict-dependency-ranges'?: Linter.RuleEntry<JsonPackageRestrictDependencyRanges>
 	/**
 	 * Restricts dependency dist-tags to an allowed list and selected dependency
 	 * types.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/restrict-dist-tags
+	 * @see https://eslint-plugin-package-json.dev/rules/restrict-dist-tags/
 	 */
 	'json-package/restrict-dist-tags'?: Linter.RuleEntry<JsonPackageRestrictDistTags>
 	/**
 	 * Disallows unnecessary properties in private packages.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/restrict-private-properties
+	 * @see https://eslint-plugin-package-json.dev/rules/restrict-private-properties/
 	 */
 	'json-package/restrict-private-properties'?: Linter.RuleEntry<JsonPackageRestrictPrivateProperties>
 	/**
 	 * Disallows specified top-level properties in package.json.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/restrict-top-level-properties
+	 * @see https://eslint-plugin-package-json.dev/rules/restrict-top-level-properties/
 	 */
 	'json-package/restrict-top-level-properties'?: Linter.RuleEntry<JsonPackageRestrictTopLevelProperties>
 	/**
 	 * Enforce that names for `scripts` are in kebab case (optionally separated by
 	 * colons).
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/scripts-name-casing
+	 * @see https://eslint-plugin-package-json.dev/rules/scripts-name-casing/
 	 */
 	'json-package/scripts-name-casing'?: Linter.RuleEntry<JsonPackageScriptsNameCasing>
 	/**
 	 * Selected collections must be in a consistent order (lexicographical for
 	 * most; lifecycle-aware for scripts).
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/sort-collections
+	 * @see https://eslint-plugin-package-json.dev/rules/sort-collections/
 	 */
 	'json-package/sort-collections'?: Linter.RuleEntry<JsonPackageSortCollections>
 	/**
 	 * Requires that all peer dependencies are also declared as dev dependencies
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/specify-peers-locally
+	 * @see https://eslint-plugin-package-json.dev/rules/specify-peers-locally/
 	 */
 	'json-package/specify-peers-locally'?: Linter.RuleEntry<[]>
 	/**
 	 * Checks a dependency isn't specified more than once (i.e. in `dependencies`
 	 * and `devDependencies`)
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/unique-dependencies
+	 * @see https://eslint-plugin-package-json.dev/rules/unique-dependencies/
 	 */
 	'json-package/unique-dependencies'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `author` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-author
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-author/
 	 */
 	'json-package/valid-author'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `bin` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-bin
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-bin/
 	 */
 	'json-package/valid-bin'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `browser` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-browser
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-browser/
 	 */
 	'json-package/valid-browser'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `bugs` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-bugs
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-bugs/
 	 */
 	'json-package/valid-bugs'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `bundleDependencies` property (or its alias
 	 * `bundledDependencies`) is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-bundleDependencies
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-bundleDependencies/
 	 */
 	'json-package/valid-bundleDependencies'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `config` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-config
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-config/
 	 */
 	'json-package/valid-config'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `contributors` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-contributors
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-contributors/
 	 */
 	'json-package/valid-contributors'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `cpu` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-cpu
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-cpu/
 	 */
 	'json-package/valid-cpu'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `dependencies` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-dependencies
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-dependencies/
 	 */
 	'json-package/valid-dependencies'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `description` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-description
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-description/
 	 */
 	'json-package/valid-description'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `devDependencies` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-devDependencies
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-devDependencies/
 	 */
 	'json-package/valid-devDependencies'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `devEngines` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-devEngines
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-devEngines/
 	 */
 	'json-package/valid-devEngines'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `directories` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-directories
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-directories/
 	 */
 	'json-package/valid-directories'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `engines` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-engines
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-engines/
 	 */
 	'json-package/valid-engines'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `exports` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-exports
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-exports/
 	 */
 	'json-package/valid-exports'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `files` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-files
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-files/
 	 */
 	'json-package/valid-files'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `funding` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-funding
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-funding/
 	 */
 	'json-package/valid-funding'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `gypfile` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-gypfile
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-gypfile/
 	 */
 	'json-package/valid-gypfile'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `homepage` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-homepage
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-homepage/
 	 */
 	'json-package/valid-homepage'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `keywords` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-keywords
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-keywords/
 	 */
 	'json-package/valid-keywords'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `libc` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-libc
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-libc/
 	 */
 	'json-package/valid-libc'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `license` property (or its alias `licence`) is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-license
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-license/
 	 */
 	'json-package/valid-license'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `main` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-main
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-main/
 	 */
 	'json-package/valid-main'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `man` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-man
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-man/
 	 */
 	'json-package/valid-man'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `module` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-module
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-module/
 	 */
 	'json-package/valid-module'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `name` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-name
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-name/
 	 */
 	'json-package/valid-name'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `optionalDependencies` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-optionalDependencies
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-optionalDependencies/
 	 */
 	'json-package/valid-optionalDependencies'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `os` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-os
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-os/
 	 */
 	'json-package/valid-os'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `packageManager` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-packageManager
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-packageManager/
 	 */
 	'json-package/valid-packageManager'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `peerDependencies` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-peerDependencies
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-peerDependencies/
 	 */
 	'json-package/valid-peerDependencies'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `peerDependenciesMeta` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-peerDependenciesMeta
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-peerDependenciesMeta/
 	 */
 	'json-package/valid-peerDependenciesMeta'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforces that any dependencies declared in `peerDependenciesMeta` are also
 	 * defined in the package's `peerDependencies`.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-peerDependenciesMeta-relationship
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-peerDependenciesMeta-relationship/
 	 */
 	'json-package/valid-peerDependenciesMeta-relationship'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `private` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-private
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-private/
 	 */
 	'json-package/valid-private'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `publishConfig` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-publishConfig
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-publishConfig/
 	 */
 	'json-package/valid-publishConfig'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `repository` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-repository
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-repository/
 	 */
 	'json-package/valid-repository'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that if repository directory is specified, it matches the path to
 	 * the package.json file
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-repository-directory
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-repository-directory/
 	 */
 	'json-package/valid-repository-directory'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `scripts` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-scripts
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-scripts/
 	 */
 	'json-package/valid-scripts'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `sideEffects` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-sideEffects
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-sideEffects/
 	 */
 	'json-package/valid-sideEffects'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `type` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-type
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-type/
 	 */
 	'json-package/valid-type'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `version` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-version
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-version/
 	 */
 	'json-package/valid-version'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that the `workspaces` property is valid.
 	 *
-	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-workspaces
+	 * @see https://eslint-plugin-package-json.dev/rules/valid-properties/valid-workspaces/
 	 */
 	'json-package/valid-workspaces'?: Linter.RuleEntry<[]>
 	/**
@@ -8719,296 +8733,296 @@ export interface RuleOptions {
 	/**
 	 * Require that function overload signatures be consecutive
 	 *
-	 * @see https://typescript-eslint.io/rules/adjacent-overload-signatures
+	 * @see https://typescript-eslint.io/rules/adjacent-overload-signatures/
 	 */
 	'ts/adjacent-overload-signatures'?: Linter.RuleEntry<TsAdjacentOverloadSignatures>
 	/**
 	 * Require consistently using either `T[]` or `Array<T>` for arrays
 	 *
-	 * @see https://typescript-eslint.io/rules/array-type
+	 * @see https://typescript-eslint.io/rules/array-type/
 	 */
 	'ts/array-type'?: Linter.RuleEntry<TsArrayType>
 	/**
 	 * Disallow awaiting a value that is not a Thenable
 	 *
-	 * @see https://typescript-eslint.io/rules/await-thenable
+	 * @see https://typescript-eslint.io/rules/await-thenable/
 	 */
 	'ts/await-thenable'?: Linter.RuleEntry<TsAwaitThenable>
 	/**
 	 * Disallow `@ts-<directive>` comments or require descriptions after
 	 * directives
 	 *
-	 * @see https://typescript-eslint.io/rules/ban-ts-comment
+	 * @see https://typescript-eslint.io/rules/ban-ts-comment/
 	 */
 	'ts/ban-ts-comment'?: Linter.RuleEntry<TsBanTsComment>
 	/**
 	 * Disallow `// tslint:<rule-flag>` comments
 	 *
-	 * @see https://typescript-eslint.io/rules/ban-tslint-comment
+	 * @see https://typescript-eslint.io/rules/ban-tslint-comment/
 	 */
 	'ts/ban-tslint-comment'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that literals on classes are exposed in a consistent style
 	 *
-	 * @see https://typescript-eslint.io/rules/class-literal-property-style
+	 * @see https://typescript-eslint.io/rules/class-literal-property-style/
 	 */
 	'ts/class-literal-property-style'?: Linter.RuleEntry<TsClassLiteralPropertyStyle>
 	/**
 	 * Enforce that class methods utilize `this`
 	 *
-	 * @see https://typescript-eslint.io/rules/class-methods-use-this
+	 * @see https://typescript-eslint.io/rules/class-methods-use-this/
 	 */
 	'ts/class-methods-use-this'?: Linter.RuleEntry<TsClassMethodsUseThis>
 	/**
 	 * Enforce specifying generic type arguments on type annotation or constructor
 	 * name of a constructor call
 	 *
-	 * @see https://typescript-eslint.io/rules/consistent-generic-constructors
+	 * @see https://typescript-eslint.io/rules/consistent-generic-constructors/
 	 */
 	'ts/consistent-generic-constructors'?: Linter.RuleEntry<TsConsistentGenericConstructors>
 	/**
 	 * Require or disallow the `Record` type
 	 *
-	 * @see https://typescript-eslint.io/rules/consistent-indexed-object-style
+	 * @see https://typescript-eslint.io/rules/consistent-indexed-object-style/
 	 */
 	'ts/consistent-indexed-object-style'?: Linter.RuleEntry<TsConsistentIndexedObjectStyle>
 	/**
 	 * Require `return` statements to either always or never specify values
 	 *
-	 * @see https://typescript-eslint.io/rules/consistent-return
+	 * @see https://typescript-eslint.io/rules/consistent-return/
 	 */
 	'ts/consistent-return'?: Linter.RuleEntry<TsConsistentReturn>
 	/**
 	 * Enforce consistent usage of type assertions
 	 *
-	 * @see https://typescript-eslint.io/rules/consistent-type-assertions
+	 * @see https://typescript-eslint.io/rules/consistent-type-assertions/
 	 */
 	'ts/consistent-type-assertions'?: Linter.RuleEntry<TsConsistentTypeAssertions>
 	/**
 	 * Enforce type definitions to consistently use either `interface` or `type`
 	 *
-	 * @see https://typescript-eslint.io/rules/consistent-type-definitions
+	 * @see https://typescript-eslint.io/rules/consistent-type-definitions/
 	 */
 	'ts/consistent-type-definitions'?: Linter.RuleEntry<TsConsistentTypeDefinitions>
 	/**
 	 * Enforce consistent usage of type exports
 	 *
-	 * @see https://typescript-eslint.io/rules/consistent-type-exports
+	 * @see https://typescript-eslint.io/rules/consistent-type-exports/
 	 */
 	'ts/consistent-type-exports'?: Linter.RuleEntry<TsConsistentTypeExports>
 	/**
 	 * Enforce consistent usage of type imports
 	 *
-	 * @see https://typescript-eslint.io/rules/consistent-type-imports
+	 * @see https://typescript-eslint.io/rules/consistent-type-imports/
 	 */
 	'ts/consistent-type-imports'?: Linter.RuleEntry<TsConsistentTypeImports>
 	/**
 	 * Enforce default parameters to be last
 	 *
-	 * @see https://typescript-eslint.io/rules/default-param-last
+	 * @see https://typescript-eslint.io/rules/default-param-last/
 	 */
 	'ts/default-param-last'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce dot notation whenever possible
 	 *
-	 * @see https://typescript-eslint.io/rules/dot-notation
+	 * @see https://typescript-eslint.io/rules/dot-notation/
 	 */
 	'ts/dot-notation'?: Linter.RuleEntry<TsDotNotation>
 	/**
 	 * Require explicit return types on functions and class methods
 	 *
-	 * @see https://typescript-eslint.io/rules/explicit-function-return-type
+	 * @see https://typescript-eslint.io/rules/explicit-function-return-type/
 	 */
 	'ts/explicit-function-return-type'?: Linter.RuleEntry<TsExplicitFunctionReturnType>
 	/**
 	 * Require explicit accessibility modifiers on class properties and methods
 	 *
-	 * @see https://typescript-eslint.io/rules/explicit-member-accessibility
+	 * @see https://typescript-eslint.io/rules/explicit-member-accessibility/
 	 */
 	'ts/explicit-member-accessibility'?: Linter.RuleEntry<TsExplicitMemberAccessibility>
 	/**
 	 * Require explicit return and argument types on exported functions' and
 	 * classes' public class methods
 	 *
-	 * @see https://typescript-eslint.io/rules/explicit-module-boundary-types
+	 * @see https://typescript-eslint.io/rules/explicit-module-boundary-types/
 	 */
 	'ts/explicit-module-boundary-types'?: Linter.RuleEntry<TsExplicitModuleBoundaryTypes>
 	/**
 	 * Require or disallow initialization in variable declarations
 	 *
-	 * @see https://typescript-eslint.io/rules/init-declarations
+	 * @see https://typescript-eslint.io/rules/init-declarations/
 	 */
 	'ts/init-declarations'?: Linter.RuleEntry<TsInitDeclarations>
 	/**
 	 * Enforce a maximum number of parameters in function definitions
 	 *
-	 * @see https://typescript-eslint.io/rules/max-params
+	 * @see https://typescript-eslint.io/rules/max-params/
 	 */
 	'ts/max-params'?: Linter.RuleEntry<TsMaxParams>
 	/**
 	 * Require a consistent member declaration order
 	 *
-	 * @see https://typescript-eslint.io/rules/member-ordering
+	 * @see https://typescript-eslint.io/rules/member-ordering/
 	 */
 	'ts/member-ordering'?: Linter.RuleEntry<TsMemberOrdering>
 	/**
 	 * Enforce using a particular method signature syntax
 	 *
-	 * @see https://typescript-eslint.io/rules/method-signature-style
+	 * @see https://typescript-eslint.io/rules/method-signature-style/
 	 */
 	'ts/method-signature-style'?: Linter.RuleEntry<TsMethodSignatureStyle>
 	/**
 	 * Enforce naming conventions for everything across a codebase
 	 *
-	 * @see https://typescript-eslint.io/rules/naming-convention
+	 * @see https://typescript-eslint.io/rules/naming-convention/
 	 */
 	'ts/naming-convention'?: Linter.RuleEntry<TsNamingConvention>
 	/**
 	 * Disallow generic `Array` constructors
 	 *
-	 * @see https://typescript-eslint.io/rules/no-array-constructor
+	 * @see https://typescript-eslint.io/rules/no-array-constructor/
 	 */
 	'ts/no-array-constructor'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow using the `delete` operator on array values
 	 *
-	 * @see https://typescript-eslint.io/rules/no-array-delete
+	 * @see https://typescript-eslint.io/rules/no-array-delete/
 	 */
 	'ts/no-array-delete'?: Linter.RuleEntry<[]>
 	/**
 	 * Require `.toString()` and `.toLocaleString()` to only be called on objects
 	 * which provide useful information when stringified
 	 *
-	 * @see https://typescript-eslint.io/rules/no-base-to-string
+	 * @see https://typescript-eslint.io/rules/no-base-to-string/
 	 */
 	'ts/no-base-to-string'?: Linter.RuleEntry<TsNoBaseToString>
 	/**
 	 * Disallow non-null assertion in locations that may be confusing
 	 *
-	 * @see https://typescript-eslint.io/rules/no-confusing-non-null-assertion
+	 * @see https://typescript-eslint.io/rules/no-confusing-non-null-assertion/
 	 */
 	'ts/no-confusing-non-null-assertion'?: Linter.RuleEntry<[]>
 	/**
 	 * Require expressions of type void to appear in statement position
 	 *
-	 * @see https://typescript-eslint.io/rules/no-confusing-void-expression
+	 * @see https://typescript-eslint.io/rules/no-confusing-void-expression/
 	 */
 	'ts/no-confusing-void-expression'?: Linter.RuleEntry<TsNoConfusingVoidExpression>
 	/**
 	 * Disallow using code marked as `@deprecated`
 	 *
-	 * @see https://typescript-eslint.io/rules/no-deprecated
+	 * @see https://typescript-eslint.io/rules/no-deprecated/
 	 */
 	'ts/no-deprecated'?: Linter.RuleEntry<TsNoDeprecated>
 	/**
 	 * Disallow duplicate class members
 	 *
-	 * @see https://typescript-eslint.io/rules/no-dupe-class-members
+	 * @see https://typescript-eslint.io/rules/no-dupe-class-members/
 	 */
 	'ts/no-dupe-class-members'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow duplicate enum member values
 	 *
-	 * @see https://typescript-eslint.io/rules/no-duplicate-enum-values
+	 * @see https://typescript-eslint.io/rules/no-duplicate-enum-values/
 	 */
 	'ts/no-duplicate-enum-values'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow duplicate constituents of union or intersection types
 	 *
-	 * @see https://typescript-eslint.io/rules/no-duplicate-type-constituents
+	 * @see https://typescript-eslint.io/rules/no-duplicate-type-constituents/
 	 */
 	'ts/no-duplicate-type-constituents'?: Linter.RuleEntry<TsNoDuplicateTypeConstituents>
 	/**
 	 * Disallow using the `delete` operator on computed key expressions
 	 *
-	 * @see https://typescript-eslint.io/rules/no-dynamic-delete
+	 * @see https://typescript-eslint.io/rules/no-dynamic-delete/
 	 */
 	'ts/no-dynamic-delete'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow empty functions
 	 *
-	 * @see https://typescript-eslint.io/rules/no-empty-function
+	 * @see https://typescript-eslint.io/rules/no-empty-function/
 	 */
 	'ts/no-empty-function'?: Linter.RuleEntry<TsNoEmptyFunction>
 	/**
 	 * Disallow the declaration of empty interfaces
 	 *
 	 * @deprecated
-	 * @see https://typescript-eslint.io/rules/no-empty-interface
+	 * @see https://typescript-eslint.io/rules/no-empty-interface/
 	 */
 	'ts/no-empty-interface'?: Linter.RuleEntry<TsNoEmptyInterface>
 	/**
 	 * Disallow accidentally using the "empty object" type
 	 *
-	 * @see https://typescript-eslint.io/rules/no-empty-object-type
+	 * @see https://typescript-eslint.io/rules/no-empty-object-type/
 	 */
 	'ts/no-empty-object-type'?: Linter.RuleEntry<TsNoEmptyObjectType>
 	/**
 	 * Disallow the `any` type
 	 *
-	 * @see https://typescript-eslint.io/rules/no-explicit-any
+	 * @see https://typescript-eslint.io/rules/no-explicit-any/
 	 */
 	'ts/no-explicit-any'?: Linter.RuleEntry<TsNoExplicitAny>
 	/**
 	 * Disallow extra non-null assertions
 	 *
-	 * @see https://typescript-eslint.io/rules/no-extra-non-null-assertion
+	 * @see https://typescript-eslint.io/rules/no-extra-non-null-assertion/
 	 */
 	'ts/no-extra-non-null-assertion'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow classes used as namespaces
 	 *
-	 * @see https://typescript-eslint.io/rules/no-extraneous-class
+	 * @see https://typescript-eslint.io/rules/no-extraneous-class/
 	 */
 	'ts/no-extraneous-class'?: Linter.RuleEntry<TsNoExtraneousClass>
 	/**
 	 * Require Promise-like statements to be handled appropriately
 	 *
-	 * @see https://typescript-eslint.io/rules/no-floating-promises
+	 * @see https://typescript-eslint.io/rules/no-floating-promises/
 	 */
 	'ts/no-floating-promises'?: Linter.RuleEntry<TsNoFloatingPromises>
 	/**
 	 * Disallow iterating over an array with a for-in loop
 	 *
-	 * @see https://typescript-eslint.io/rules/no-for-in-array
+	 * @see https://typescript-eslint.io/rules/no-for-in-array/
 	 */
 	'ts/no-for-in-array'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow type operations that resolve to the "empty object" type
 	 *
-	 * @see https://typescript-eslint.io/rules/no-generated-empty-object-type
+	 * @see https://typescript-eslint.io/rules/no-generated-empty-object-type/
 	 */
 	'ts/no-generated-empty-object-type'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow the use of `eval()`-like functions
 	 *
-	 * @see https://typescript-eslint.io/rules/no-implied-eval
+	 * @see https://typescript-eslint.io/rules/no-implied-eval/
 	 */
 	'ts/no-implied-eval'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce the use of top-level import type qualifier when an import only has
 	 * specifiers with inline type qualifiers
 	 *
-	 * @see https://typescript-eslint.io/rules/no-import-type-side-effects
+	 * @see https://typescript-eslint.io/rules/no-import-type-side-effects/
 	 */
 	'ts/no-import-type-side-effects'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow explicit type declarations for variables or parameters initialized
 	 * to a number, string, or boolean
 	 *
-	 * @see https://typescript-eslint.io/rules/no-inferrable-types
+	 * @see https://typescript-eslint.io/rules/no-inferrable-types/
 	 */
 	'ts/no-inferrable-types'?: Linter.RuleEntry<TsNoInferrableTypes>
 	/**
 	 * Disallow `this` keywords outside of classes or class-like objects
 	 *
-	 * @see https://typescript-eslint.io/rules/no-invalid-this
+	 * @see https://typescript-eslint.io/rules/no-invalid-this/
 	 */
 	'ts/no-invalid-this'?: Linter.RuleEntry<TsNoInvalidThis>
 	/**
 	 * Disallow `void` type outside of generic or return types
 	 *
-	 * @see https://typescript-eslint.io/rules/no-invalid-void-type
+	 * @see https://typescript-eslint.io/rules/no-invalid-void-type/
 	 */
 	'ts/no-invalid-void-type'?: Linter.RuleEntry<TsNoInvalidVoidType>
 	/**
@@ -9016,503 +9030,555 @@ export interface RuleOptions {
 	 * statements
 	 *
 	 * @deprecated
-	 * @see https://typescript-eslint.io/rules/no-loop-func
+	 * @see https://typescript-eslint.io/rules/no-loop-func/
 	 */
 	'ts/no-loop-func'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow literal numbers that lose precision
 	 *
 	 * @deprecated
-	 * @see https://typescript-eslint.io/rules/no-loss-of-precision
+	 * @see https://typescript-eslint.io/rules/no-loss-of-precision/
 	 */
 	'ts/no-loss-of-precision'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow magic numbers
 	 *
-	 * @see https://typescript-eslint.io/rules/no-magic-numbers
+	 * @see https://typescript-eslint.io/rules/no-magic-numbers/
 	 */
 	'ts/no-magic-numbers'?: Linter.RuleEntry<TsNoMagicNumbers>
 	/**
 	 * Disallow the `void` operator except when used to discard a value
 	 *
-	 * @see https://typescript-eslint.io/rules/no-meaningless-void-operator
+	 * @see https://typescript-eslint.io/rules/no-meaningless-void-operator/
 	 */
 	'ts/no-meaningless-void-operator'?: Linter.RuleEntry<TsNoMeaninglessVoidOperator>
 	/**
+	 * Disallow return type annotations containing types not required by returned
+	 * expressions
+	 *
+	 * @see https://typescript-eslint.io/rules/no-misleading-return-type/
+	 */
+	'ts/no-misleading-return-type'?: Linter.RuleEntry<[]>
+	/**
 	 * Enforce valid definition of `new` and `constructor`
 	 *
-	 * @see https://typescript-eslint.io/rules/no-misused-new
+	 * @see https://typescript-eslint.io/rules/no-misused-new/
 	 */
 	'ts/no-misused-new'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow Promises in places not designed to handle them
 	 *
-	 * @see https://typescript-eslint.io/rules/no-misused-promises
+	 * @see https://typescript-eslint.io/rules/no-misused-promises/
 	 */
 	'ts/no-misused-promises'?: Linter.RuleEntry<TsNoMisusedPromises>
 	/**
 	 * Disallow using the spread operator when it might cause unexpected behavior
 	 *
-	 * @see https://typescript-eslint.io/rules/no-misused-spread
+	 * @see https://typescript-eslint.io/rules/no-misused-spread/
 	 */
 	'ts/no-misused-spread'?: Linter.RuleEntry<TsNoMisusedSpread>
 	/**
 	 * Disallow enums from having both number and string members
 	 *
-	 * @see https://typescript-eslint.io/rules/no-mixed-enums
+	 * @see https://typescript-eslint.io/rules/no-mixed-enums/
 	 */
 	'ts/no-mixed-enums'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow TypeScript namespaces
 	 *
-	 * @see https://typescript-eslint.io/rules/no-namespace
+	 * @see https://typescript-eslint.io/rules/no-namespace/
 	 */
 	'ts/no-namespace'?: Linter.RuleEntry<TsNoNamespace>
 	/**
 	 * Disallow non-null assertions in the left operand of a nullish coalescing
 	 * operator
 	 *
-	 * @see https://typescript-eslint.io/rules/no-non-null-asserted-nullish-coalescing
+	 * @see https://typescript-eslint.io/rules/no-non-null-asserted-nullish-coalescing/
 	 */
 	'ts/no-non-null-asserted-nullish-coalescing'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow non-null assertions after an optional chain expression
 	 *
-	 * @see https://typescript-eslint.io/rules/no-non-null-asserted-optional-chain
+	 * @see https://typescript-eslint.io/rules/no-non-null-asserted-optional-chain/
 	 */
 	'ts/no-non-null-asserted-optional-chain'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow non-null assertions using the `!` postfix operator
 	 *
-	 * @see https://typescript-eslint.io/rules/no-non-null-assertion
+	 * @see https://typescript-eslint.io/rules/no-non-null-assertion/
 	 */
 	'ts/no-non-null-assertion'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow variable redeclaration
 	 *
-	 * @see https://typescript-eslint.io/rules/no-redeclare
+	 * @see https://typescript-eslint.io/rules/no-redeclare/
 	 */
 	'ts/no-redeclare'?: Linter.RuleEntry<TsNoRedeclare>
 	/**
 	 * Disallow members of unions and intersections that do nothing or override
 	 * type information
 	 *
-	 * @see https://typescript-eslint.io/rules/no-redundant-type-constituents
+	 * @see https://typescript-eslint.io/rules/no-redundant-type-constituents/
 	 */
 	'ts/no-redundant-type-constituents'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow invocation of `require()`
 	 *
-	 * @see https://typescript-eslint.io/rules/no-require-imports
+	 * @see https://typescript-eslint.io/rules/no-require-imports/
 	 */
 	'ts/no-require-imports'?: Linter.RuleEntry<TsNoRequireImports>
 	/**
 	 * Disallow specified modules when loaded by `import`
 	 *
 	 * @deprecated
-	 * @see https://typescript-eslint.io/rules/no-restricted-imports
+	 * @see https://typescript-eslint.io/rules/no-restricted-imports/
 	 */
 	'ts/no-restricted-imports'?: Linter.RuleEntry<TsNoRestrictedImports>
 	/**
 	 * Disallow certain types
 	 *
-	 * @see https://typescript-eslint.io/rules/no-restricted-types
+	 * @see https://typescript-eslint.io/rules/no-restricted-types/
 	 */
 	'ts/no-restricted-types'?: Linter.RuleEntry<TsNoRestrictedTypes>
 	/**
 	 * Disallow variable declarations from shadowing variables declared in the
 	 * outer scope
 	 *
-	 * @see https://typescript-eslint.io/rules/no-shadow
+	 * @see https://typescript-eslint.io/rules/no-shadow/
 	 */
 	'ts/no-shadow'?: Linter.RuleEntry<TsNoShadow>
 	/**
 	 * Disallow aliasing `this`
 	 *
-	 * @see https://typescript-eslint.io/rules/no-this-alias
+	 * @see https://typescript-eslint.io/rules/no-this-alias/
 	 */
 	'ts/no-this-alias'?: Linter.RuleEntry<TsNoThisAlias>
 	/**
 	 * Disallow type aliases
 	 *
 	 * @deprecated
-	 * @see https://typescript-eslint.io/rules/no-type-alias
+	 * @see https://typescript-eslint.io/rules/no-type-alias/
 	 */
 	'ts/no-type-alias'?: Linter.RuleEntry<TsNoTypeAlias>
 	/**
 	 * Disallow unnecessary equality comparisons against boolean literals
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unnecessary-boolean-literal-compare
+	 * @see https://typescript-eslint.io/rules/no-unnecessary-boolean-literal-compare/
 	 */
 	'ts/no-unnecessary-boolean-literal-compare'?: Linter.RuleEntry<TsNoUnnecessaryBooleanLiteralCompare>
 	/**
 	 * Disallow conditionals where the type is always truthy or always falsy
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unnecessary-condition
+	 * @see https://typescript-eslint.io/rules/no-unnecessary-condition/
 	 */
 	'ts/no-unnecessary-condition'?: Linter.RuleEntry<TsNoUnnecessaryCondition>
 	/**
 	 * Disallow unnecessary assignment of constructor property parameter
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unnecessary-parameter-property-assignment
+	 * @see https://typescript-eslint.io/rules/no-unnecessary-parameter-property-assignment/
 	 */
 	'ts/no-unnecessary-parameter-property-assignment'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary namespace qualifiers
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unnecessary-qualifier
+	 * @see https://typescript-eslint.io/rules/no-unnecessary-qualifier/
 	 */
 	'ts/no-unnecessary-qualifier'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary template expressions
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unnecessary-template-expression
+	 * @see https://typescript-eslint.io/rules/no-unnecessary-template-expression/
 	 */
 	'ts/no-unnecessary-template-expression'?: Linter.RuleEntry<[]>
 	/**
+	 * Disallow type annotations that are the same as the type TypeScript would
+	 * infer
+	 *
+	 * @see https://typescript-eslint.io/rules/no-unnecessary-type-annotations/
+	 */
+	'ts/no-unnecessary-type-annotations'?: Linter.RuleEntry<[]>
+	/**
 	 * Disallow type arguments that are equal to the default
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unnecessary-type-arguments
+	 * @see https://typescript-eslint.io/rules/no-unnecessary-type-arguments/
 	 */
 	'ts/no-unnecessary-type-arguments'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow type assertions that do not change the type of an expression
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unnecessary-type-assertion
+	 * @see https://typescript-eslint.io/rules/no-unnecessary-type-assertion/
 	 */
 	'ts/no-unnecessary-type-assertion'?: Linter.RuleEntry<TsNoUnnecessaryTypeAssertion>
 	/**
 	 * Disallow unnecessary constraints on generic types
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unnecessary-type-constraint
+	 * @see https://typescript-eslint.io/rules/no-unnecessary-type-constraint/
 	 */
 	'ts/no-unnecessary-type-constraint'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow conversion idioms when they do not change the type or value of the
 	 * expression
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unnecessary-type-conversion
+	 * @see https://typescript-eslint.io/rules/no-unnecessary-type-conversion/
 	 */
 	'ts/no-unnecessary-type-conversion'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow type parameters that aren't used multiple times
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unnecessary-type-parameters
+	 * @see https://typescript-eslint.io/rules/no-unnecessary-type-parameters/
 	 */
 	'ts/no-unnecessary-type-parameters'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow calling a function with a value with type `any`
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unsafe-argument
+	 * @see https://typescript-eslint.io/rules/no-unsafe-argument/
 	 */
 	'ts/no-unsafe-argument'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow assigning a value with type `any` to variables and properties
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unsafe-assignment
+	 * @see https://typescript-eslint.io/rules/no-unsafe-assignment/
 	 */
 	'ts/no-unsafe-assignment'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow calling a value with type `any`
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unsafe-call
+	 * @see https://typescript-eslint.io/rules/no-unsafe-call/
 	 */
 	'ts/no-unsafe-call'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow assigning non-instance values to class instance typed locations
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unsafe-class-instance-assignment
+	 * @see https://typescript-eslint.io/rules/no-unsafe-class-instance-assignment/
 	 */
 	'ts/no-unsafe-class-instance-assignment'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unsafe declaration merging
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unsafe-declaration-merging
+	 * @see https://typescript-eslint.io/rules/no-unsafe-declaration-merging/
 	 */
 	'ts/no-unsafe-declaration-merging'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow assigning non-enum values to enum typed locations
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unsafe-enum-assignment
+	 * @see https://typescript-eslint.io/rules/no-unsafe-enum-assignment/
 	 */
 	'ts/no-unsafe-enum-assignment'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow comparing an enum value with a non-enum value
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unsafe-enum-comparison
+	 * @see https://typescript-eslint.io/rules/no-unsafe-enum-comparison/
 	 */
 	'ts/no-unsafe-enum-comparison'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow using the unsafe built-in Function type
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unsafe-function-type
+	 * @see https://typescript-eslint.io/rules/no-unsafe-function-type/
 	 */
 	'ts/no-unsafe-function-type'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow member access on a value with type `any`
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unsafe-member-access
+	 * @see https://typescript-eslint.io/rules/no-unsafe-member-access/
 	 */
 	'ts/no-unsafe-member-access'?: Linter.RuleEntry<TsNoUnsafeMemberAccess>
 	/**
+	 * Disallow using a value with type `never`
+	 *
+	 * @see https://typescript-eslint.io/rules/no-unsafe-never/
+	 */
+	'ts/no-unsafe-never'?: Linter.RuleEntry<[]>
+	/**
+	 * Disallow arithmetic, bitwise, and relational operations on a value with
+	 * type `any`
+	 *
+	 * @see https://typescript-eslint.io/rules/no-unsafe-operand/
+	 */
+	'ts/no-unsafe-operand'?: Linter.RuleEntry<[]>
+	/**
 	 * Disallow returning a value with type `any` from a function
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unsafe-return
+	 * @see https://typescript-eslint.io/rules/no-unsafe-return/
 	 */
 	'ts/no-unsafe-return'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow type assertions that narrow a type
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unsafe-type-assertion
+	 * @see https://typescript-eslint.io/rules/no-unsafe-type-assertion/
 	 */
 	'ts/no-unsafe-type-assertion'?: Linter.RuleEntry<[]>
 	/**
 	 * Require unary negation to take a number
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unsafe-unary-minus
+	 * @see https://typescript-eslint.io/rules/no-unsafe-unary-minus/
 	 */
 	'ts/no-unsafe-unary-minus'?: Linter.RuleEntry<[]>
 	/**
+	 * Disallow members of inline object types that are never destructured
+	 *
+	 * @see https://typescript-eslint.io/rules/no-unused-destructure-type-properties/
+	 */
+	'ts/no-unused-destructure-type-properties'?: Linter.RuleEntry<[]>
+	/**
 	 * Disallow unused expressions
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unused-expressions
+	 * @see https://typescript-eslint.io/rules/no-unused-expressions/
 	 */
 	'ts/no-unused-expressions'?: Linter.RuleEntry<TsNoUnusedExpressions>
 	/**
 	 * Disallow unused private class members
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unused-private-class-members
+	 * @see https://typescript-eslint.io/rules/no-unused-private-class-members/
 	 */
 	'ts/no-unused-private-class-members'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unused variables
 	 *
-	 * @see https://typescript-eslint.io/rules/no-unused-vars
+	 * @see https://typescript-eslint.io/rules/no-unused-vars/
 	 */
 	'ts/no-unused-vars'?: Linter.RuleEntry<TsNoUnusedVars>
 	/**
 	 * Disallow the use of variables before they are defined
 	 *
-	 * @see https://typescript-eslint.io/rules/no-use-before-define
+	 * @see https://typescript-eslint.io/rules/no-use-before-define/
 	 */
 	'ts/no-use-before-define'?: Linter.RuleEntry<TsNoUseBeforeDefine>
 	/**
 	 * Disallow unnecessary constructors
 	 *
-	 * @see https://typescript-eslint.io/rules/no-useless-constructor
+	 * @see https://typescript-eslint.io/rules/no-useless-constructor/
 	 */
 	'ts/no-useless-constructor'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow default values that will never be used
 	 *
-	 * @see https://typescript-eslint.io/rules/no-useless-default-assignment
+	 * @see https://typescript-eslint.io/rules/no-useless-default-assignment/
 	 */
 	'ts/no-useless-default-assignment'?: Linter.RuleEntry<TsNoUselessDefaultAssignment>
 	/**
 	 * Disallow empty exports that don't change anything in a module file
 	 *
-	 * @see https://typescript-eslint.io/rules/no-useless-empty-export
+	 * @see https://typescript-eslint.io/rules/no-useless-empty-export/
 	 */
 	'ts/no-useless-empty-export'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `require` statements except in import statements
 	 *
 	 * @deprecated
-	 * @see https://typescript-eslint.io/rules/no-var-requires
+	 * @see https://typescript-eslint.io/rules/no-var-requires/
 	 */
 	'ts/no-var-requires'?: Linter.RuleEntry<TsNoVarRequires>
 	/**
 	 * Disallow using confusing built-in primitive class wrappers
 	 *
-	 * @see https://typescript-eslint.io/rules/no-wrapper-object-types
+	 * @see https://typescript-eslint.io/rules/no-wrapper-object-types/
 	 */
 	'ts/no-wrapper-object-types'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce non-null assertions over explicit type assertions
 	 *
-	 * @see https://typescript-eslint.io/rules/non-nullable-type-assertion-style
+	 * @see https://typescript-eslint.io/rules/non-nullable-type-assertion-style/
 	 */
 	'ts/non-nullable-type-assertion-style'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow throwing non-`Error` values as exceptions
 	 *
-	 * @see https://typescript-eslint.io/rules/only-throw-error
+	 * @see https://typescript-eslint.io/rules/only-throw-error/
 	 */
 	'ts/only-throw-error'?: Linter.RuleEntry<TsOnlyThrowError>
 	/**
 	 * Require or disallow parameter properties in class constructors
 	 *
-	 * @see https://typescript-eslint.io/rules/parameter-properties
+	 * @see https://typescript-eslint.io/rules/parameter-properties/
 	 */
 	'ts/parameter-properties'?: Linter.RuleEntry<TsParameterProperties>
 	/**
 	 * Enforce the use of `as const` over literal type
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-as-const
+	 * @see https://typescript-eslint.io/rules/prefer-as-const/
 	 */
 	'ts/prefer-as-const'?: Linter.RuleEntry<[]>
 	/**
+	 * Enforce using `.at()` with a negative index over subtracting from `.length`
+	 *
+	 * @see https://typescript-eslint.io/rules/prefer-at/
+	 */
+	'ts/prefer-at'?: Linter.RuleEntry<TsPreferAt>
+	/**
 	 * Require destructuring from arrays and/or objects
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-destructuring
+	 * @see https://typescript-eslint.io/rules/prefer-destructuring/
 	 */
 	'ts/prefer-destructuring'?: Linter.RuleEntry<TsPreferDestructuring>
 	/**
 	 * Require each enum member value to be explicitly initialized
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-enum-initializers
+	 * @see https://typescript-eslint.io/rules/prefer-enum-initializers/
 	 */
 	'ts/prefer-enum-initializers'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce the use of Array.prototype.find() over Array.prototype.filter()
 	 * followed by [0] when looking for a single result
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-find
+	 * @see https://typescript-eslint.io/rules/prefer-find/
 	 */
 	'ts/prefer-find'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce the use of `for-of` loop over the standard `for` loop where
 	 * possible
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-for-of
+	 * @see https://typescript-eslint.io/rules/prefer-for-of/
 	 */
 	'ts/prefer-for-of'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce using function types instead of interfaces with call signatures
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-function-type
+	 * @see https://typescript-eslint.io/rules/prefer-function-type/
 	 */
 	'ts/prefer-function-type'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce `includes` method over `indexOf` method
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-includes
+	 * @see https://typescript-eslint.io/rules/prefer-includes/
 	 */
 	'ts/prefer-includes'?: Linter.RuleEntry<[]>
 	/**
 	 * Require all enum members to be literal values
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-literal-enum-member
+	 * @see https://typescript-eslint.io/rules/prefer-literal-enum-member/
 	 */
 	'ts/prefer-literal-enum-member'?: Linter.RuleEntry<TsPreferLiteralEnumMember>
 	/**
 	 * Require using `namespace` keyword over `module` keyword to declare custom
 	 * TypeScript modules
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-namespace-keyword
+	 * @see https://typescript-eslint.io/rules/prefer-namespace-keyword/
 	 */
 	'ts/prefer-namespace-keyword'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce using the nullish coalescing operator instead of logical
 	 * assignments or chaining
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-nullish-coalescing
+	 * @see https://typescript-eslint.io/rules/prefer-nullish-coalescing/
 	 */
 	'ts/prefer-nullish-coalescing'?: Linter.RuleEntry<TsPreferNullishCoalescing>
 	/**
 	 * Enforce using concise optional chain expressions instead of chained logical
 	 * ands, negated logical ors, or empty objects
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-optional-chain
+	 * @see https://typescript-eslint.io/rules/prefer-optional-chain/
 	 */
 	'ts/prefer-optional-chain'?: Linter.RuleEntry<TsPreferOptionalChain>
 	/**
 	 * Require using Error objects as Promise rejection reasons
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-promise-reject-errors
+	 * @see https://typescript-eslint.io/rules/prefer-promise-reject-errors/
 	 */
 	'ts/prefer-promise-reject-errors'?: Linter.RuleEntry<TsPreferPromiseRejectErrors>
 	/**
 	 * Require private members to be marked as `readonly` if they're never
 	 * modified outside of the constructor
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-readonly
+	 * @see https://typescript-eslint.io/rules/prefer-readonly/
 	 */
 	'ts/prefer-readonly'?: Linter.RuleEntry<TsPreferReadonly>
 	/**
 	 * Require function parameters to be typed as `readonly` to prevent accidental
 	 * mutation of inputs
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-readonly-parameter-types
+	 * @see https://typescript-eslint.io/rules/prefer-readonly-parameter-types/
 	 */
 	'ts/prefer-readonly-parameter-types'?: Linter.RuleEntry<TsPreferReadonlyParameterTypes>
 	/**
 	 * Enforce using type parameter when calling `Array#reduce` instead of using a
 	 * type assertion
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-reduce-type-parameter
+	 * @see https://typescript-eslint.io/rules/prefer-reduce-type-parameter/
 	 */
 	'ts/prefer-reduce-type-parameter'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce `RegExp#exec` over `String#match` if no global flag is provided
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-regexp-exec
+	 * @see https://typescript-eslint.io/rules/prefer-regexp-exec/
 	 */
 	'ts/prefer-regexp-exec'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce that `this` is used when only `this` type is returned
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-return-this-type
+	 * @see https://typescript-eslint.io/rules/prefer-return-this-type/
 	 */
 	'ts/prefer-return-this-type'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce using `String#startsWith` and `String#endsWith` over other
 	 * equivalent methods of checking substrings
 	 *
-	 * @see https://typescript-eslint.io/rules/prefer-string-starts-ends-with
+	 * @see https://typescript-eslint.io/rules/prefer-string-starts-ends-with/
 	 */
 	'ts/prefer-string-starts-ends-with'?: Linter.RuleEntry<TsPreferStringStartsEndsWith>
 	/**
 	 * Enforce using `@ts-expect-error` over `@ts-ignore`
 	 *
 	 * @deprecated
-	 * @see https://typescript-eslint.io/rules/prefer-ts-expect-error
+	 * @see https://typescript-eslint.io/rules/prefer-ts-expect-error/
 	 */
 	'ts/prefer-ts-expect-error'?: Linter.RuleEntry<[]>
 	/**
 	 * Require any function or method that returns a Promise to be marked async
 	 *
-	 * @see https://typescript-eslint.io/rules/promise-function-async
+	 * @see https://typescript-eslint.io/rules/promise-function-async/
 	 */
 	'ts/promise-function-async'?: Linter.RuleEntry<TsPromiseFunctionAsync>
 	/**
 	 * Enforce that `get()` types should be assignable to their equivalent `set()`
 	 * type
 	 *
-	 * @see https://typescript-eslint.io/rules/related-getter-setter-pairs
+	 * @see https://typescript-eslint.io/rules/related-getter-setter-pairs/
 	 */
 	'ts/related-getter-setter-pairs'?: Linter.RuleEntry<[]>
 	/**
 	 * Require `Array#sort` and `Array#toSorted` calls to always provide a
 	 * `compareFunction`
 	 *
-	 * @see https://typescript-eslint.io/rules/require-array-sort-compare
+	 * @see https://typescript-eslint.io/rules/require-array-sort-compare/
 	 */
 	'ts/require-array-sort-compare'?: Linter.RuleEntry<TsRequireArraySortCompare>
 	/**
 	 * Disallow async functions which do not return promises and have no `await`
 	 * expression
 	 *
-	 * @see https://typescript-eslint.io/rules/require-await
+	 * @see https://typescript-eslint.io/rules/require-await/
 	 */
 	'ts/require-await'?: Linter.RuleEntry<[]>
+	/**
+	 * Require exporting types that are used in exports
+	 *
+	 * @see https://typescript-eslint.io/rules/require-types-exports/
+	 */
+	'ts/require-types-exports'?: Linter.RuleEntry<[]>
+	/**
+	 * Disallow using `<`, `<=`, `>`, and `>=` on objects that do not define how
+	 * to convert to a primitive
+	 *
+	 * @see https://typescript-eslint.io/rules/restrict-comparison-operands/
+	 */
+	'ts/restrict-comparison-operands'?: Linter.RuleEntry<[]>
 	/**
 	 * Require both operands of addition to be the same type and be `bigint`,
 	 * `number`, or `string`
 	 *
-	 * @see https://typescript-eslint.io/rules/restrict-plus-operands
+	 * @see https://typescript-eslint.io/rules/restrict-plus-operands/
 	 */
 	'ts/restrict-plus-operands'?: Linter.RuleEntry<TsRestrictPlusOperands>
 	/**
 	 * Enforce template literal expressions to be of `string` type
 	 *
-	 * @see https://typescript-eslint.io/rules/restrict-template-expressions
+	 * @see https://typescript-eslint.io/rules/restrict-template-expressions/
 	 */
 	'ts/restrict-template-expressions'?: Linter.RuleEntry<TsRestrictTemplateExpressions>
 	/**
 	 * Enforce consistent awaiting of returned promises
 	 *
-	 * @see https://typescript-eslint.io/rules/return-await
+	 * @see https://typescript-eslint.io/rules/return-await/
 	 */
 	'ts/return-await'?: Linter.RuleEntry<TsReturnAwait>
 	/**
@@ -9520,59 +9586,59 @@ export interface RuleOptions {
 	 * alphabetically
 	 *
 	 * @deprecated
-	 * @see https://typescript-eslint.io/rules/sort-type-constituents
+	 * @see https://typescript-eslint.io/rules/sort-type-constituents/
 	 */
 	'ts/sort-type-constituents'?: Linter.RuleEntry<TsSortTypeConstituents>
 	/**
 	 * Disallow certain types in boolean expressions
 	 *
-	 * @see https://typescript-eslint.io/rules/strict-boolean-expressions
+	 * @see https://typescript-eslint.io/rules/strict-boolean-expressions/
 	 */
 	'ts/strict-boolean-expressions'?: Linter.RuleEntry<TsStrictBooleanExpressions>
 	/**
 	 * Disallow passing a value-returning function in a position accepting a void
 	 * function
 	 *
-	 * @see https://typescript-eslint.io/rules/strict-void-return
+	 * @see https://typescript-eslint.io/rules/strict-void-return/
 	 */
 	'ts/strict-void-return'?: Linter.RuleEntry<TsStrictVoidReturn>
 	/**
 	 * Require switch-case statements to be exhaustive
 	 *
-	 * @see https://typescript-eslint.io/rules/switch-exhaustiveness-check
+	 * @see https://typescript-eslint.io/rules/switch-exhaustiveness-check/
 	 */
 	'ts/switch-exhaustiveness-check'?: Linter.RuleEntry<TsSwitchExhaustivenessCheck>
 	/**
 	 * Disallow certain triple slash directives in favor of ES6-style import
 	 * declarations
 	 *
-	 * @see https://typescript-eslint.io/rules/triple-slash-reference
+	 * @see https://typescript-eslint.io/rules/triple-slash-reference/
 	 */
 	'ts/triple-slash-reference'?: Linter.RuleEntry<TsTripleSlashReference>
 	/**
 	 * Require type annotations in certain places
 	 *
 	 * @deprecated
-	 * @see https://typescript-eslint.io/rules/typedef
+	 * @see https://typescript-eslint.io/rules/typedef/
 	 */
 	'ts/typedef'?: Linter.RuleEntry<TsTypedef>
 	/**
 	 * Enforce unbound methods are called with their expected scope
 	 *
-	 * @see https://typescript-eslint.io/rules/unbound-method
+	 * @see https://typescript-eslint.io/rules/unbound-method/
 	 */
 	'ts/unbound-method'?: Linter.RuleEntry<TsUnboundMethod>
 	/**
 	 * Disallow two overloads that could be unified into one with a union or an
 	 * optional/rest parameter
 	 *
-	 * @see https://typescript-eslint.io/rules/unified-signatures
+	 * @see https://typescript-eslint.io/rules/unified-signatures/
 	 */
 	'ts/unified-signatures'?: Linter.RuleEntry<TsUnifiedSignatures>
 	/**
 	 * Enforce typing arguments in Promise rejection callbacks as `unknown`
 	 *
-	 * @see https://typescript-eslint.io/rules/use-unknown-in-catch-callback-variable
+	 * @see https://typescript-eslint.io/rules/use-unknown-in-catch-callback-variable/
 	 */
 	'ts/use-unknown-in-catch-callback-variable'?: Linter.RuleEntry<[]>
 	/**
@@ -9584,577 +9650,589 @@ export interface RuleOptions {
 	/**
 	 * Prefer better DOM traversal APIs.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/better-dom-traversing.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/better-dom-traversing.md
 	 */
 	'unicorn/better-dom-traversing'?: Linter.RuleEntry<[]>
 	/**
 	 * Removed. Prefer `eslint-plugin-regexp`
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#better-regex
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#better-regex
 	 */
 	'unicorn/better-regex'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce a specific parameter name in catch clauses.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/catch-error-name.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/catch-error-name.md
 	 */
 	'unicorn/catch-error-name'?: Linter.RuleEntry<UnicornCatchErrorName>
 	/**
 	 * Enforce consistent class references in static methods.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/class-reference-in-static-methods.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/class-reference-in-static-methods.md
 	 */
 	'unicorn/class-reference-in-static-methods'?: Linter.RuleEntry<UnicornClassReferenceInStaticMethods>
 	/**
 	 * Enforce consistent spacing before and after commas in JSON and SOML.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/comma-spacing.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/comma-spacing.md
 	 */
 	'unicorn/comma-spacing'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce better comment content.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/comment-content.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/comment-content.md
 	 */
 	'unicorn/comment-content'?: Linter.RuleEntry<UnicornCommentContent>
 	/**
 	 * Enforce a consistent return style for multiline arrow function bodies.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-arrow-return-style.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-arrow-return-style.md
 	 */
 	'unicorn/consistent-arrow-return-style'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce consistent assertion style with `node:assert`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-assert.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-assert.md
 	 */
 	'unicorn/consistent-assert'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce consistent naming for boolean names.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-boolean-name.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-boolean-name.md
 	 */
 	'unicorn/consistent-boolean-name'?: Linter.RuleEntry<UnicornConsistentBooleanName>
 	/**
 	 * Enforce consistent class member order.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-class-member-order.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-class-member-order.md
 	 */
 	'unicorn/consistent-class-member-order'?: Linter.RuleEntry<UnicornConsistentClassMemberOrder>
 	/**
 	 * Enforce consistent spelling of compound words in identifiers.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-compound-words.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-compound-words.md
 	 */
 	'unicorn/consistent-compound-words'?: Linter.RuleEntry<UnicornConsistentCompoundWords>
 	/**
 	 * Enforce consistent conditional object spread style.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-conditional-object-spread.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-conditional-object-spread.md
 	 */
 	'unicorn/consistent-conditional-object-spread'?: Linter.RuleEntry<UnicornConsistentConditionalObjectSpread>
 	/**
 	 * Prefer passing `Date` directly to the constructor when cloning.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-date-clone.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-date-clone.md
 	 */
 	'unicorn/consistent-date-clone'?: Linter.RuleEntry<[]>
 	/**
 	 * Use destructured variables over properties.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-destructuring.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-destructuring.md
 	 */
 	'unicorn/consistent-destructuring'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer consistent types when spreading a ternary in an array literal.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-empty-array-spread.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-empty-array-spread.md
 	 */
 	'unicorn/consistent-empty-array-spread'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce consistent style for element existence checks with `indexOf()`,
 	 * `lastIndexOf()`, `findIndex()`, and `findLastIndex()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-existence-index-check.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-existence-index-check.md
 	 */
 	'unicorn/consistent-existence-index-check'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce consistent decorator position on exported classes.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-export-decorator-position.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-export-decorator-position.md
 	 */
 	'unicorn/consistent-export-decorator-position'?: Linter.RuleEntry<UnicornConsistentExportDecoratorPosition>
 	/**
 	 * Move function definitions to the highest possible scope.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-function-scoping.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-function-scoping.md
 	 */
 	'unicorn/consistent-function-scoping'?: Linter.RuleEntry<UnicornConsistentFunctionScoping>
 	/**
 	 * Enforce function syntax by role.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-function-style.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-function-style.md
 	 */
 	'unicorn/consistent-function-style'?: Linter.RuleEntry<UnicornConsistentFunctionStyle>
 	/**
 	 * Enforce consistent JSON file reads before `JSON.parse()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-json-file-read.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-json-file-read.md
 	 */
 	'unicorn/consistent-json-file-read'?: Linter.RuleEntry<UnicornConsistentJsonFileRead>
 	/**
 	 * Enforce consistent optional chaining for same-base member access.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-optional-chaining.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-optional-chaining.md
 	 */
 	'unicorn/consistent-optional-chaining'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce consistent style for escaping `${` in template literals.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-template-literal-escape.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-template-literal-escape.md
 	 */
 	'unicorn/consistent-template-literal-escape'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce consistent labels on tuple type elements.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/consistent-tuple-labels.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/consistent-tuple-labels.md
 	 */
 	'unicorn/consistent-tuple-labels'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce correct `Error` subclassing.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/custom-error-definition.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/custom-error-definition.md
 	 */
-	'unicorn/custom-error-definition'?: Linter.RuleEntry<[]>
+	'unicorn/custom-error-definition'?: Linter.RuleEntry<UnicornCustomErrorDefinition>
 	/**
 	 * Enforce consistent default export declarations.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/default-export-style.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/default-export-style.md
 	 */
 	'unicorn/default-export-style'?: Linter.RuleEntry<UnicornDefaultExportStyle>
 	/**
 	 * Enforce consistent style for DOM element dataset access.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/dom-node-dataset.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/dom-node-dataset.md
 	 */
 	'unicorn/dom-node-dataset'?: Linter.RuleEntry<UnicornDomNodeDataset>
 	/**
 	 * Enforce no spaces between braces.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/empty-brace-spaces.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/empty-brace-spaces.md
 	 */
 	'unicorn/empty-brace-spaces'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce passing a `message` value when creating a built-in error.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/error-message.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/error-message.md
 	 */
 	'unicorn/error-message'?: Linter.RuleEntry<[]>
 	/**
 	 * Require escape sequences to use uppercase or lowercase values.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/escape-case.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/escape-case.md
 	 */
 	'unicorn/escape-case'?: Linter.RuleEntry<UnicornEscapeCase>
 	/**
 	 * Add expiration conditions to TODO comments.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/expiring-todo-comments.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/expiring-todo-comments.md
 	 */
 	'unicorn/expiring-todo-comments'?: Linter.RuleEntry<UnicornExpiringTodoComments>
 	/**
 	 * Enforce explicitly comparing the `length` or `size` property of a value.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/explicit-length-check.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/explicit-length-check.md
 	 */
 	'unicorn/explicit-length-check'?: Linter.RuleEntry<UnicornExplicitLengthCheck>
 	/**
 	 * Enforce or disallow explicit `delay` argument for `setTimeout()` and
 	 * `setInterval()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/explicit-timer-delay.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/explicit-timer-delay.md
 	 */
 	'unicorn/explicit-timer-delay'?: Linter.RuleEntry<UnicornExplicitTimerDelay>
 	/**
 	 * Enforce a case style for filenames and directory names.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/filename-case.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/filename-case.md
 	 */
 	'unicorn/filename-case'?: Linter.RuleEntry<UnicornFilenameCase>
 	/**
 	 * Require identifiers to match a specified regular expression.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/id-match.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/id-match.md
 	 */
 	'unicorn/id-match'?: Linter.RuleEntry<UnicornIdMatch>
 	/**
 	 * Enforce specific import styles per module.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/import-style.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/import-style.md
 	 */
 	'unicorn/import-style'?: Linter.RuleEntry<UnicornImportStyle>
 	/**
 	 * Enforce consistent indentation in JSON and CSS.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/indent.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/indent.md
 	 */
 	'unicorn/indent'?: Linter.RuleEntry<UnicornIndent>
 	/**
 	 * Prevent usage of variables from outside the scope of isolated functions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/isolated-functions.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/isolated-functions.md
 	 */
 	'unicorn/isolated-functions'?: Linter.RuleEntry<UnicornIsolatedFunctions>
 	/**
 	 * Enforce a consistent style for optional loop sources.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/iteration-fallback-style.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/iteration-fallback-style.md
 	 */
 	'unicorn/iteration-fallback-style'?: Linter.RuleEntry<UnicornIterationFallbackStyle>
 	/**
 	 * Enforce a case style for data keys.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/key-name-casing.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/key-name-casing.md
 	 */
 	'unicorn/key-name-casing'?: Linter.RuleEntry<UnicornKeyNameCasing>
 	/**
 	 * Require or disallow logical assignment operator shorthand
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/logical-assignment-operators.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/logical-assignment-operators.md
 	 */
 	'unicorn/logical-assignment-operators'?: Linter.RuleEntry<UnicornLogicalAssignmentOperators>
 	/**
 	 * Limit the depth of nested calls.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/max-nested-calls.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/max-nested-calls.md
 	 */
 	'unicorn/max-nested-calls'?: Linter.RuleEntry<UnicornMaxNestedCalls>
 	/**
 	 * Enforce replacements for variable, property, and filenames.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/name-replacements.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/name-replacements.md
 	 */
 	'unicorn/name-replacements'?: Linter.RuleEntry<UnicornNameReplacements>
 	/**
 	 * Enforce correct use of `new` for builtin constructors.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/new-for-builtins.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/new-for-builtins.md
 	 */
 	'unicorn/new-for-builtins'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce specifying rules to disable in `eslint-disable` comments.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-abusive-eslint-disable.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-abusive-eslint-disable.md
 	 */
 	'unicorn/no-abusive-eslint-disable'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow recursive access to `this` within getters and setters.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-accessor-recursion.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-accessor-recursion.md
 	 */
 	'unicorn/no-accessor-recursion'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow bitwise operators where a logical operator was likely intended.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-accidental-bitwise-operator.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-accidental-bitwise-operator.md
 	 */
 	'unicorn/no-accidental-bitwise-operator'?: Linter.RuleEntry<[]>
 	/**
+	 * Disallow adjacent plain block comments that can be merged.
+	 *
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-adjacent-block-comments.md
+	 */
+	'unicorn/no-adjacent-block-comments'?: Linter.RuleEntry<UnicornNoAdjacentBlockComments>
+	/**
 	 * Disallow anonymous functions and classes as the default export.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-anonymous-default-export.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-anonymous-default-export.md
 	 */
 	'unicorn/no-anonymous-default-export'?: Linter.RuleEntry<[]>
 	/**
 	 * Prevent passing a function reference directly to iterator methods.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-array-callback-reference.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-array-callback-reference.md
 	 */
 	'unicorn/no-array-callback-reference'?: Linter.RuleEntry<UnicornNoArrayCallbackReference>
 	/**
 	 * Disallow array accumulation with `Array#concat()` in loops.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-array-concat-in-loop.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-array-concat-in-loop.md
 	 */
 	'unicorn/no-array-concat-in-loop'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow using reference values as `Array#fill()` values.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-array-fill-with-reference-type.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-array-fill-with-reference-type.md
 	 */
 	'unicorn/no-array-fill-with-reference-type'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `.fill()` after `Array.from({length: …})`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-array-from-fill.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-array-from-fill.md
 	 */
 	'unicorn/no-array-from-fill'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow front-of-array mutation.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-array-front-mutation.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-array-front-mutation.md
 	 */
 	'unicorn/no-array-front-mutation'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow using the `this` argument in array methods.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-array-method-this-argument.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-array-method-this-argument.md
 	 */
 	'unicorn/no-array-method-this-argument'?: Linter.RuleEntry<[]>
 	/**
 	 * Replaced by `unicorn/prefer-single-call` which covers more cases.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-array-push-push
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-array-push-push
 	 */
 	'unicorn/no-array-push-push'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `Array#reduce()` and `Array#reduceRight()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-array-reduce.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-array-reduce.md
 	 */
 	'unicorn/no-array-reduce'?: Linter.RuleEntry<UnicornNoArrayReduce>
 	/**
 	 * Prefer `Array#toReversed()` over `Array#reverse()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-array-reverse.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-array-reverse.md
 	 */
 	'unicorn/no-array-reverse'?: Linter.RuleEntry<UnicornNoArrayReverse>
 	/**
 	 * Prefer `Array#toSorted()` over `Array#sort()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-array-sort.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-array-sort.md
 	 */
 	'unicorn/no-array-sort'?: Linter.RuleEntry<UnicornNoArraySort>
 	/**
 	 * Disallow sorting arrays to get the minimum or maximum value.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-array-sort-for-min-max.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-array-sort-for-min-max.md
 	 */
 	'unicorn/no-array-sort-for-min-max'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Array#toSpliced()` over `Array#splice()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-array-splice.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-array-splice.md
 	 */
 	'unicorn/no-array-splice'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow asterisk prefixes and shared indentation in multiline comments.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-asterisk-prefix-in-documentation-comments.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-asterisk-prefix-in-documentation-comments.md
 	 */
 	'unicorn/no-asterisk-prefix-in-documentation-comments'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow asynchronous callbacks in synchronous iterator helpers.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-async-iterator-callback.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-async-iterator-callback.md
 	 */
 	'unicorn/no-async-iterator-callback'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow async functions as `Promise#finally()` callbacks.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-async-promise-finally.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-async-promise-finally.md
 	 */
 	'unicorn/no-async-promise-finally'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow member access from await expression.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-await-expression-member.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-await-expression-member.md
 	 */
 	'unicorn/no-await-expression-member'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow using `await` in `Promise` method parameters.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-await-in-promise-methods.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-await-in-promise-methods.md
 	 */
 	'unicorn/no-await-in-promise-methods'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow barrel files.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-barrel-files.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-barrel-files.md
 	 */
 	'unicorn/no-barrel-files'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary `Blob` to `File` conversion.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-blob-to-file.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-blob-to-file.md
 	 */
 	'unicorn/no-blob-to-file'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow boolean-returning sort comparators.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-boolean-sort-comparator.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-boolean-sort-comparator.md
 	 */
 	'unicorn/no-boolean-sort-comparator'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `break` and optionally `continue` in nested loops and switches
 	 * inside loops.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-break-in-nested-loop.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-break-in-nested-loop.md
 	 */
 	'unicorn/no-break-in-nested-loop'?: Linter.RuleEntry<UnicornNoBreakInNestedLoop>
 	/**
 	 * Prefer drawing canvases directly instead of converting them to images.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-canvas-to-image.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-canvas-to-image.md
 	 */
 	'unicorn/no-canvas-to-image'?: Linter.RuleEntry<[]>
 	/**
+	 * Disallow rewriting the message of a caught error before rethrowing it.
+	 *
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-caught-error-message-rewrite.md
+	 */
+	'unicorn/no-caught-error-message-rewrite'?: Linter.RuleEntry<[]>
+	/**
 	 * Disallow chained comparisons such as `a < b < c`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-chained-comparison.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-chained-comparison.md
 	 */
 	'unicorn/no-chained-comparison'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow accessing `Map`, `Set`, `WeakMap`, and `WeakSet` entries with
 	 * bracket notation.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-collection-bracket-access.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-collection-bracket-access.md
 	 */
 	'unicorn/no-collection-bracket-access'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow dynamic object property existence checks.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-computed-property-existence-check.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-computed-property-existence-check.md
 	 */
 	'unicorn/no-computed-property-existence-check'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow conflicting CSS query and HTML form constraints.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-conflicting-constraints.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-conflicting-constraints.md
 	 */
 	'unicorn/no-conflicting-constraints'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow confusing uses of `Array#{splice,toSpliced}()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-confusing-array-splice.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-confusing-array-splice.md
 	 */
 	'unicorn/no-confusing-array-splice'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow confusing uses of `Array#with()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-confusing-array-with.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-confusing-array-with.md
 	 */
 	'unicorn/no-confusing-array-with'?: Linter.RuleEntry<[]>
 	/**
 	 * Do not use leading/trailing space between `console.log` parameters.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-console-spaces.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-console-spaces.md
 	 */
 	'unicorn/no-console-spaces'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow arithmetic and bitwise operations that always evaluate to `0`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-constant-zero-expression.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-constant-zero-expression.md
 	 */
 	'unicorn/no-constant-zero-expression'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow declarations before conditional early exits when they are only
 	 * used after the exit.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-declarations-before-early-exit.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-declarations-before-early-exit.md
 	 */
 	'unicorn/no-declarations-before-early-exit'?: Linter.RuleEntry<[]>
 	/**
 	 * Moved to `eslint-cssicorn` as `cssicorn/no-deprecated-features`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-deprecated-css-features
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-deprecated-css-features
 	 */
 	'unicorn/no-deprecated-css-features'?: Linter.RuleEntry<[]>
 	/**
 	 * Do not use `document.cookie` directly.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-document-cookie.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-document-cookie.md
 	 */
 	'unicorn/no-document-cookie'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow two comparisons of the same operands that can be combined into
 	 * one.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-double-comparison.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-double-comparison.md
 	 */
 	'unicorn/no-double-comparison'?: Linter.RuleEntry<[]>
 	/**
 	 * Moved to `eslint-cssicorn` as `cssicorn/no-duplicate-selectors`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-duplicate-css-selectors
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-duplicate-css-selectors
 	 */
 	'unicorn/no-duplicate-css-selectors'?: Linter.RuleEntry<[]>
 	/**
 	 * Moved to `eslint-cssicorn` as `cssicorn/no-duplicate-font-family-names`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-duplicate-font-family-names
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-duplicate-font-family-names
 	 */
 	'unicorn/no-duplicate-font-family-names'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow duplicate adjacent branches in if chains.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-duplicate-if-branches.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-duplicate-if-branches.md
 	 */
 	'unicorn/no-duplicate-if-branches'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow adjacent duplicate operands in logical expressions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-duplicate-logical-operands.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-duplicate-logical-operands.md
 	 */
 	'unicorn/no-duplicate-logical-operands'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `.map()` and `.filter()` in `for…of` and `for await…of` loop
 	 * headers.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-duplicate-loops.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-duplicate-loops.md
 	 */
 	'unicorn/no-duplicate-loops'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow duplicate values in `Set` constructor array literals.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-duplicate-set-values.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-duplicate-set-values.md
 	 */
 	'unicorn/no-duplicate-set-values'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow empty files.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-empty-file.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-empty-file.md
 	 */
 	'unicorn/no-empty-file'?: Linter.RuleEntry<UnicornNoEmptyFile>
 	/**
 	 * Disallow empty link text in Markdown.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-empty-link-text.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-empty-link-text.md
 	 */
 	'unicorn/no-empty-link-text'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow assigning to built-in error properties.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-error-property-assignment.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-error-property-assignment.md
 	 */
 	'unicorn/no-error-property-assignment'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow exports in scripts.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-exports-in-scripts.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-exports-in-scripts.md
 	 */
 	'unicorn/no-exports-in-scripts'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `for…of` over the `forEach` method.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-for-each.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-for-each.md
 	 */
 	'unicorn/no-for-each'?: Linter.RuleEntry<[]>
 	/**
 	 * Do not use a `for` loop that can be replaced with a `for-of` loop.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-for-loop.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-for-loop.md
 	 */
 	'unicorn/no-for-loop'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow assigning properties on the global object.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-global-object-property-assignment.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-global-object-property-assignment.md
 	 */
 	'unicorn/no-global-object-property-assignment'?: Linter.RuleEntry<[]>
 	/**
@@ -10162,653 +10240,666 @@ export interface RuleOptions {
 	 * `unicorn/prefer-unicode-code-point-escapes`, which cover more cases.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-hex-escape
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-hex-escape
 	 */
 	'unicorn/no-hex-escape'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow immediate mutation after assignment and initialization immediately
 	 * after declaration.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-immediate-mutation.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-immediate-mutation.md
 	 */
 	'unicorn/no-immediate-mutation'?: Linter.RuleEntry<UnicornNoImmediateMutation>
 	/**
 	 * Disallow impossible comparisons against `.length` or `.size`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-impossible-length-comparison.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-impossible-length-comparison.md
 	 */
 	'unicorn/no-impossible-length-comparison'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow class accessors that hide an inherited getter or setter.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-incomplete-accessor-override.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-incomplete-accessor-override.md
 	 */
 	'unicorn/no-incomplete-accessor-override'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow incorrect `querySelector()` and `querySelectorAll()` usage.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-incorrect-query-selector.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-incorrect-query-selector.md
 	 */
 	'unicorn/no-incorrect-query-selector'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow incorrect template literal interpolation syntax.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-incorrect-template-string-interpolation.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-incorrect-template-string-interpolation.md
 	 */
 	'unicorn/no-incorrect-template-string-interpolation'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow ineffective CSP directives in `<meta>` elements.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-ineffective-csp-directives.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-ineffective-csp-directives.md
 	 */
 	'unicorn/no-ineffective-csp-directives'?: Linter.RuleEntry<[]>
 	/**
 	 * Replaced by `unicorn/no-instanceof-builtins` which covers more cases.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-instanceof-array
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-instanceof-array
 	 */
 	'unicorn/no-instanceof-array'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `instanceof` with built-in objects
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-instanceof-builtins.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-instanceof-builtins.md
 	 */
 	'unicorn/no-instanceof-builtins'?: Linter.RuleEntry<UnicornNoInstanceofBuiltins>
 	/**
 	 * Disallow calling functions and constructors with an invalid number of
 	 * arguments.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-argument-count.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-argument-count.md
 	 */
 	'unicorn/no-invalid-argument-count'?: Linter.RuleEntry<UnicornNoInvalidArgumentCount>
 	/**
 	 * Disallow invalid values for HTML boolean attributes.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-boolean-attribute-value.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-boolean-attribute-value.md
 	 */
 	'unicorn/no-invalid-boolean-attribute-value'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow comparing a single character from a string to a multi-character
 	 * string.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-character-comparison.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-character-comparison.md
 	 */
 	'unicorn/no-invalid-character-comparison'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow invalid DOM tokens.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-dom-token.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-dom-token.md
 	 */
 	'unicorn/no-invalid-dom-token'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow invalid options in `fetch()` and `new Request()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-fetch-options.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-fetch-options.md
 	 */
 	'unicorn/no-invalid-fetch-options'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow invalid `accept` values on file inputs.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-file-input-accept.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-file-input-accept.md
 	 */
 	'unicorn/no-invalid-file-input-accept'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow invalid subresource integrity metadata.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-integrity.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-integrity.md
 	 */
 	'unicorn/no-invalid-integrity'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow invalid or ignored Intl options.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-intl-options.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-intl-options.md
 	 */
 	'unicorn/no-invalid-intl-options'?: Linter.RuleEntry<[]>
 	/**
 	 * Moved to `eslint-cssicorn` as `cssicorn/no-invalid-media-features`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-invalid-media-features
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-invalid-media-features
 	 */
 	'unicorn/no-invalid-media-features'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow invalid property descriptors.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-property-descriptor.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-property-descriptor.md
 	 */
 	'unicorn/no-invalid-property-descriptor'?: Linter.RuleEntry<[]>
 	/**
 	 * Prevent calling `EventTarget#removeEventListener()` with the result of an
 	 * expression.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-remove-event-listener.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-remove-event-listener.md
 	 */
 	'unicorn/no-invalid-remove-event-listener'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow invalid options in `new Response()`, `Response.json()`, and
 	 * `Response.redirect()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-response-options.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-response-options.md
 	 */
 	'unicorn/no-invalid-response-options'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow invalid arguments to `CSSStyleDeclaration#setProperty()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-style-set-property.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-style-set-property.md
 	 */
 	'unicorn/no-invalid-style-set-property'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow statically known invalid Temporal arithmetic.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-temporal-arithmetic.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-temporal-arithmetic.md
 	 */
 	'unicorn/no-invalid-temporal-arithmetic'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow invalid protocol strings in comparisons with `URL#protocol`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-url-protocol-comparison.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-url-protocol-comparison.md
 	 */
 	'unicorn/no-invalid-url-protocol-comparison'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow invalid implementations of well-known symbol methods.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-invalid-well-known-symbol-methods.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-invalid-well-known-symbol-methods.md
 	 */
 	'unicorn/no-invalid-well-known-symbol-methods'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `javascript:` URLs in Markdown.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-javascript-url.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-javascript-url.md
 	 */
 	'unicorn/no-javascript-url'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow identifiers starting with `new` or `class`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-keyword-prefix.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-keyword-prefix.md
 	 */
 	'unicorn/no-keyword-prefix'?: Linter.RuleEntry<UnicornNoKeywordPrefix>
 	/**
 	 * Disallow accessing `event.currentTarget` after the synchronous event
 	 * dispatch has finished.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-late-current-target-access.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-late-current-target-access.md
 	 */
 	'unicorn/no-late-current-target-access'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow event-control method calls after the synchronous event dispatch
 	 * has finished.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-late-event-control.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-late-event-control.md
 	 */
 	'unicorn/no-late-event-control'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow empty lines at the beginning of a file.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-leading-empty-lines.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-leading-empty-lines.md
 	 */
 	'unicorn/no-leading-empty-lines'?: Linter.RuleEntry<[]>
 	/**
 	 * Replaced by `unicorn/no-unnecessary-slice-end` which covers more cases.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-length-as-slice-end
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-length-as-slice-end
 	 */
 	'unicorn/no-length-as-slice-end'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `if` statements as the only statement in `if` blocks without
 	 * `else`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-lonely-if.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-lonely-if.md
 	 */
 	'unicorn/no-lonely-if'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow mutating a loop iterable during iteration.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-loop-iterable-mutation.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-loop-iterable-mutation.md
 	 */
 	'unicorn/no-loop-iterable-mutation'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow numeric literals that lose precision when represented as IEEE 754
 	 * binary64 values.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-loss-of-precision.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-loss-of-precision.md
 	 */
 	'unicorn/no-loss-of-precision'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow a magic number as the `depth` argument in `Array#flat(…).`
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-magic-array-flat-depth.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-magic-array-flat-depth.md
 	 */
 	'unicorn/no-magic-array-flat-depth'?: Linter.RuleEntry<[]>
 	/**
+	 * Require names for numeric escape sequences in strings and JSX.
+	 *
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-magic-escape-sequences.md
+	 */
+	'unicorn/no-magic-escape-sequences'?: Linter.RuleEntry<[]>
+	/**
 	 * Disallow manually wrapped comments.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-manually-wrapped-comments.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-manually-wrapped-comments.md
 	 */
 	'unicorn/no-manually-wrapped-comments'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow checking a Map key before accessing a different key.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-mismatched-map-key.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-mismatched-map-key.md
 	 */
 	'unicorn/no-mismatched-map-key'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow misrefactored compound assignments where the target is duplicated
 	 * in the right-hand side.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-misrefactored-assignment.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-misrefactored-assignment.md
 	 */
 	'unicorn/no-misrefactored-assignment'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow references to missing local resources.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-missing-local-resource.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-missing-local-resource.md
 	 */
-	'unicorn/no-missing-local-resource'?: Linter.RuleEntry<[]>
+	'unicorn/no-missing-local-resource'?: Linter.RuleEntry<UnicornNoMissingLocalResource>
 	/**
 	 * Disallow calling Promise executor resolver functions more than once on the
 	 * same execution path.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-multiple-promise-resolver-calls.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-multiple-promise-resolver-calls.md
 	 */
 	'unicorn/no-multiple-promise-resolver-calls'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow named usage of default import and export.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-named-default.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-named-default.md
 	 */
 	'unicorn/no-named-default'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow negated array predicate calls.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-negated-array-predicate.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-negated-array-predicate.md
 	 */
 	'unicorn/no-negated-array-predicate'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow negated comparisons.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-negated-comparison.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-negated-comparison.md
 	 */
 	'unicorn/no-negated-comparison'?: Linter.RuleEntry<UnicornNoNegatedComparison>
 	/**
 	 * Disallow negated conditions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-negated-condition.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-negated-condition.md
 	 */
 	'unicorn/no-negated-condition'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow negated expression in equality check.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-negation-in-equality-check.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-negation-in-equality-check.md
 	 */
 	'unicorn/no-negation-in-equality-check'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow nested ternary expressions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-nested-ternary.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-nested-ternary.md
 	 */
 	'unicorn/no-nested-ternary'?: Linter.RuleEntry<[]>
 	/**
 	 * Moved to `eslint-cssicorn` as `cssicorn/no-nesting-with-mixed-specificity`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-nesting-with-mixed-specificity
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-nesting-with-mixed-specificity
 	 */
 	'unicorn/no-nesting-with-mixed-specificity'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `new Array()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-new-array.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-new-array.md
 	 */
 	'unicorn/no-new-array'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce the use of `Buffer.from()` and `Buffer.alloc()` instead of the
 	 * deprecated `new Buffer()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-new-buffer.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-new-buffer.md
 	 */
 	'unicorn/no-new-buffer'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow non-function values with function-style verb prefixes.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-non-function-verb-prefix.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-non-function-verb-prefix.md
 	 */
 	'unicorn/no-non-function-verb-prefix'?: Linter.RuleEntry<UnicornNoNonFunctionVerbPrefix>
 	/**
 	 * Disallow non-standard properties on built-in objects.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-nonstandard-builtin-properties.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-nonstandard-builtin-properties.md
 	 */
 	'unicorn/no-nonstandard-builtin-properties'?: Linter.RuleEntry<[]>
 	/**
-	 * Disallow the use of the `null` literal.
+	 * Disallow the use of `null`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-null.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-null.md
 	 */
 	'unicorn/no-null'?: Linter.RuleEntry<UnicornNoNull>
 	/**
 	 * Disallow the use of objects as default parameters.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-object-as-default-parameter.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-object-as-default-parameter.md
 	 */
 	'unicorn/no-object-as-default-parameter'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `Object` methods with `Map` or `Set`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-object-methods-with-collections.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-object-methods-with-collections.md
 	 */
 	'unicorn/no-object-methods-with-collections'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow optional chaining on undeclared variables.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-optional-chaining-on-undeclared-variable.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-optional-chaining-on-undeclared-variable.md
 	 */
 	'unicorn/no-optional-chaining-on-undeclared-variable'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow ineffective `preventDefault()` calls in passive event listeners.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-prevent-default-in-passive-listener.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-prevent-default-in-passive-listener.md
 	 */
 	'unicorn/no-prevent-default-in-passive-listener'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `process.exit()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-process-exit.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-process-exit.md
 	 */
 	'unicorn/no-process-exit'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow comparisons made redundant by an equality check in the same
 	 * logical AND.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-redundant-comparison.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-redundant-comparison.md
 	 */
 	'unicorn/no-redundant-comparison'?: Linter.RuleEntry<[]>
 	/**
 	 * Moved to `eslint-cssicorn` as `cssicorn/no-redundant-nested-style-rules`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-redundant-nested-style-rules
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-redundant-nested-style-rules
 	 */
 	'unicorn/no-redundant-nested-style-rules'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow repeating the same wrapper at every call to a function.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-repeated-call-wrappers.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-repeated-call-wrappers.md
 	 */
 	'unicorn/no-repeated-call-wrappers'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow using the return value of `Array#push()` and `Array#unshift()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-return-array-push.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-return-array-push.md
 	 */
 	'unicorn/no-return-array-push'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow selector syntax in DOM names.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-selector-as-dom-name.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-selector-as-dom-name.md
 	 */
 	'unicorn/no-selector-as-dom-name'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow shorthand properties that override related longhand properties.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-shorthand-property-overrides.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-shorthand-property-overrides.md
 	 */
 	'unicorn/no-shorthand-property-overrides'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow passing single-element arrays to `Promise` methods.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-single-promise-in-promise-methods.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-single-promise-in-promise-methods.md
 	 */
 	'unicorn/no-single-promise-in-promise-methods'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow classes that only have static members.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-static-only-class.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-static-only-class.md
 	 */
 	'unicorn/no-static-only-class'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer comparing values directly over subtracting and comparing to `0`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-subtraction-comparison.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-subtraction-comparison.md
 	 */
 	'unicorn/no-subtraction-comparison'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `then` property.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-thenable.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-thenable.md
 	 */
 	'unicorn/no-thenable'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow assigning `this` to a variable.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-this-assignment.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-this-assignment.md
 	 */
 	'unicorn/no-this-assignment'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `this` outside of classes.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-this-outside-of-class.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-this-outside-of-class.md
 	 */
 	'unicorn/no-this-outside-of-class'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow assigning to top-level variables from inside functions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-top-level-assignment-in-function.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-top-level-assignment-in-function.md
 	 */
 	'unicorn/no-top-level-assignment-in-function'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow top-level side effects in exported modules.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-top-level-side-effects.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-top-level-side-effects.md
 	 */
 	'unicorn/no-top-level-side-effects'?: Linter.RuleEntry<UnicornNoTopLevelSideEffects>
 	/**
 	 * Disallow `all` as a transition property.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-transition-all.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-transition-all.md
 	 */
 	'unicorn/no-transition-all'?: Linter.RuleEntry<[]>
 	/**
+	 * Disallow `for…of` loops over two-element array literals with a single
+	 * expression statement.
+	 *
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-two-element-array-literal-loop.md
+	 */
+	'unicorn/no-two-element-array-literal-loop'?: Linter.RuleEntry<[]>
+	/**
 	 * Disallow comparing `undefined` using `typeof`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-typeof-undefined.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-typeof-undefined.md
 	 */
 	'unicorn/no-typeof-undefined'?: Linter.RuleEntry<UnicornNoTypeofUndefined>
 	/**
 	 * Disallow referencing methods without calling them.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-uncalled-method.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-uncalled-method.md
 	 */
 	'unicorn/no-uncalled-method'?: Linter.RuleEntry<[]>
 	/**
 	 * Require class members to be declared.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-undeclared-class-members.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-undeclared-class-members.md
 	 */
 	'unicorn/no-undeclared-class-members'?: Linter.RuleEntry<[]>
 	/**
 	 * Moved to `eslint-cssicorn` as `cssicorn/no-unknown-annotations`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-unknown-css-annotations
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-unknown-css-annotations
 	 */
 	'unicorn/no-unknown-css-annotations'?: Linter.RuleEntry<[]>
 	/**
 	 * Moved to `eslint-cssicorn` as `cssicorn/no-unknown-pseudo-selectors`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-unknown-pseudo-selectors
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-unknown-pseudo-selectors
 	 */
 	'unicorn/no-unknown-pseudo-selectors'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow using `1` as the `depth` argument of `Array#flat()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-array-flat-depth.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-array-flat-depth.md
 	 */
 	'unicorn/no-unnecessary-array-flat-depth'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary use of `Array#flatMap()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-array-flat-map.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-array-flat-map.md
 	 */
 	'unicorn/no-unnecessary-array-flat-map'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow using `.length` or `Infinity` as the `deleteCount` or `skipCount`
 	 * argument of `Array#{splice,toSpliced}()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-array-splice-count.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-array-splice-count.md
 	 */
 	'unicorn/no-unnecessary-array-splice-count'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow awaiting non-promise values.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-await.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-await.md
 	 */
 	'unicorn/no-unnecessary-await'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary comparisons against boolean literals.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-boolean-comparison.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-boolean-comparison.md
 	 */
 	'unicorn/no-unnecessary-boolean-comparison'?: Linter.RuleEntry<[]>
 	/**
-	 * Disallow arguments that match their parameter defaults.
+	 * Disallow arguments and JSX props that match their defaults.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-default-arguments.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-default-arguments.md
 	 */
 	'unicorn/no-unnecessary-default-arguments'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary options in `fetch()` and `new Request()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-fetch-options.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-fetch-options.md
 	 */
 	'unicorn/no-unnecessary-fetch-options'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary `globalThis` references.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-global-this.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-global-this.md
 	 */
 	'unicorn/no-unnecessary-global-this'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary nested ternary expressions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-nested-ternary.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-nested-ternary.md
 	 */
 	'unicorn/no-unnecessary-nested-ternary'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow parameters that receive the same value at every call.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-parameters.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-parameters.md
 	 */
 	'unicorn/no-unnecessary-parameters'?: Linter.RuleEntry<UnicornNoUnnecessaryParameters>
 	/**
 	 * Enforce the use of built-in methods instead of unnecessary polyfills.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-polyfills.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-polyfills.md
 	 */
 	'unicorn/no-unnecessary-polyfills'?: Linter.RuleEntry<UnicornNoUnnecessaryPolyfills>
 	/**
 	 * Disallow using `.length` or `Infinity` as the `end` argument of
 	 * `{Array,String,TypedArray}#slice()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-slice-end.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-slice-end.md
 	 */
 	'unicorn/no-unnecessary-slice-end'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `Array#splice()` when simpler alternatives exist.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-splice.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-splice.md
 	 */
 	'unicorn/no-unnecessary-splice'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `String#trim()` before `String#startsWith()` or
 	 * `String#endsWith()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unnecessary-string-trim.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unnecessary-string-trim.md
 	 */
 	'unicorn/no-unnecessary-string-trim'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unreadable array destructuring.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unreadable-array-destructuring.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unreadable-array-destructuring.md
 	 */
 	'unicorn/no-unreadable-array-destructuring'?: Linter.RuleEntry<UnicornNoUnreadableArrayDestructuring>
 	/**
 	 * Disallow unreadable iterable expressions in `for…of` and `for await…of`
 	 * loop headers.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unreadable-for-of-expression.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unreadable-for-of-expression.md
 	 */
 	'unicorn/no-unreadable-for-of-expression'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unreadable IIFEs.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unreadable-iife.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unreadable-iife.md
 	 */
 	'unicorn/no-unreadable-iife'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unreadable `new` expressions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unreadable-new-expression.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unreadable-new-expression.md
 	 */
 	'unicorn/no-unreadable-new-expression'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unreadable object destructuring.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unreadable-object-destructuring.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unreadable-object-destructuring.md
 	 */
 	'unicorn/no-unreadable-object-destructuring'?: Linter.RuleEntry<[]>
 	/**
 	 * Prevent unsafe use of ArrayBuffer view `.buffer`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unsafe-buffer-conversion.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unsafe-buffer-conversion.md
 	 */
 	'unicorn/no-unsafe-buffer-conversion'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unsafe DOM HTML APIs.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unsafe-dom-html.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unsafe-dom-html.md
 	 */
 	'unicorn/no-unsafe-dom-html'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow known values that JSON serialization cannot represent faithfully.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unsafe-json-serialization.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unsafe-json-serialization.md
 	 */
 	'unicorn/no-unsafe-json-serialization'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow reading `.value` from `Promise.allSettled()` results without a
 	 * fulfilled status guard.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unsafe-promise-all-settled-values.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unsafe-promise-all-settled-values.md
 	 */
 	'unicorn/no-unsafe-promise-all-settled-values'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unsafe values as property keys.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unsafe-property-key.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unsafe-property-key.md
 	 */
 	'unicorn/no-unsafe-property-key'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow interpolation into SQL strings passed to Node’s `node:sqlite`
 	 * APIs.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unsafe-sqlite-interpolation.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unsafe-sqlite-interpolation.md
 	 */
 	'unicorn/no-unsafe-sqlite-interpolation'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow non-literal replacement values in `String#replace()` and
 	 * `String#replaceAll()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unsafe-string-replacement.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unsafe-string-replacement.md
 	 */
 	'unicorn/no-unsafe-string-replacement'?: Linter.RuleEntry<[]>
 	/**
 	 * Moved to `eslint-cssicorn` as `cssicorn/no-unscoped-nesting-selector`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-unscoped-css-nesting-selector
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-unscoped-css-nesting-selector
 	 */
 	'unicorn/no-unscoped-css-nesting-selector'?: Linter.RuleEntry<[]>
 	/**
@@ -10816,1264 +10907,1284 @@ export interface RuleOptions {
 	 * cases.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#no-unused-array-method-return
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#no-unused-array-method-return
 	 */
 	'unicorn/no-unused-array-method-return'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow ignoring the return value of selected built-in methods.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unused-builtin-method-return.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unused-builtin-method-return.md
 	 */
 	'unicorn/no-unused-builtin-method-return'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow discarding lazy iterator helpers.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unused-iterator-helper.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unused-iterator-helper.md
 	 */
 	'unicorn/no-unused-iterator-helper'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unused object properties.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-unused-properties.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-unused-properties.md
 	 */
 	'unicorn/no-unused-properties'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow passing full URLs to `URLSearchParams`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-url-in-search-params.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-url-in-search-params.md
 	 */
 	'unicorn/no-url-in-search-params'?: Linter.RuleEntry<[]>
 	/**
-	 * Disallow unnecessary `Boolean()` casts in array predicate callbacks.
+	 * Disallow unnecessary `Boolean()` and `!!` casts in array predicate
+	 * callbacks.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-boolean-cast.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-boolean-cast.md
 	 */
 	'unicorn/no-useless-boolean-cast'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow useless type coercions of values that are already of the target
 	 * type.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-coercion.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-coercion.md
 	 */
 	'unicorn/no-useless-coercion'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow useless values or fallbacks in `Set`, `Map`, `WeakSet`, or
 	 * `WeakMap`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-collection-argument.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-collection-argument.md
 	 */
 	'unicorn/no-useless-collection-argument'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow useless compound assignments such as `x += 0`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-compound-assignment.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-compound-assignment.md
 	 */
 	'unicorn/no-useless-compound-assignment'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow useless concatenation of literals.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-concat.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-concat.md
 	 */
 	'unicorn/no-useless-concat'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow useless `continue` statements.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-continue.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-continue.md
 	 */
 	'unicorn/no-useless-continue'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary existence checks before deletion.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-delete-check.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-delete-check.md
 	 */
 	'unicorn/no-useless-delete-check'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow `else` after a statement that exits.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-else.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-else.md
 	 */
 	'unicorn/no-useless-else'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary `Error.captureStackTrace(…)`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-error-capture-stack-trace.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-error-capture-stack-trace.md
 	 */
 	'unicorn/no-useless-error-capture-stack-trace'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow useless fallback when spreading in object literals.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-fallback-in-spread.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-fallback-in-spread.md
 	 */
 	'unicorn/no-useless-fallback-in-spread'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary `.toArray()` on iterators.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-iterator-to-array.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-iterator-to-array.md
 	 */
 	'unicorn/no-useless-iterator-to-array'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow useless array length check.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-length-check.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-length-check.md
 	 */
 	'unicorn/no-useless-length-check'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary operands in logical expressions involving boolean
 	 * literals.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-logical-operand.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-logical-operand.md
 	 */
 	'unicorn/no-useless-logical-operand'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow useless overrides of class methods.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-override.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-override.md
 	 */
 	'unicorn/no-useless-override'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow returning/yielding `Promise.resolve/reject()` in async functions
 	 * or promise callbacks
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-promise-resolve-reject.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-promise-resolve-reject.md
 	 */
 	'unicorn/no-useless-promise-resolve-reject'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow redundant re-exports.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-re-export.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-re-export.md
 	 */
 	'unicorn/no-useless-re-export'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow simple recursive function calls that can be replaced with a loop.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-recursion.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-recursion.md
 	 */
 	'unicorn/no-useless-recursion'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary `Set` construction around `Set` methods.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-set-construction.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-set-construction.md
 	 */
 	'unicorn/no-useless-set-construction'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow unnecessary spread.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-spread.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-spread.md
 	 */
-	'unicorn/no-useless-spread'?: Linter.RuleEntry<[]>
+	'unicorn/no-useless-spread'?: Linter.RuleEntry<UnicornNoUselessSpread>
 	/**
 	 * Disallow useless case in switch statements.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-switch-case.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-switch-case.md
 	 */
 	'unicorn/no-useless-switch-case'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow useless template literal expressions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-template-literals.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-template-literals.md
 	 */
 	'unicorn/no-useless-template-literals'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow useless `undefined`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-useless-undefined.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-useless-undefined.md
 	 */
 	'unicorn/no-useless-undefined'?: Linter.RuleEntry<UnicornNoUselessUndefined>
 	/**
 	 * Disallow returning or exporting resources declared with `using`, including
 	 * through capturing functions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-using-resource-escape.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-using-resource-escape.md
 	 */
 	'unicorn/no-using-resource-escape'?: Linter.RuleEntry<[]>
 	/**
 	 * Disallow the bitwise XOR operator where exponentiation was likely intended.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-xor-as-exponentiation.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-xor-as-exponentiation.md
 	 */
 	'unicorn/no-xor-as-exponentiation'?: Linter.RuleEntry<[]>
 	/**
 	 * Require consistent decimal numbers without redundant zeros.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/no-zero-fractions.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/no-zero-fractions.md
 	 */
 	'unicorn/no-zero-fractions'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce proper case for numeric literals.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/number-literal-case.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/number-literal-case.md
 	 */
 	'unicorn/number-literal-case'?: Linter.RuleEntry<UnicornNumberLiteralCase>
 	/**
 	 * Enforce the style of numeric separators by correctly grouping digits.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/numeric-separators-style.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/numeric-separators-style.md
 	 */
 	'unicorn/numeric-separators-style'?: Linter.RuleEntry<UnicornNumericSeparatorsStyle>
 	/**
 	 * Require assignment operator shorthand where possible.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/operator-assignment.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/operator-assignment.md
 	 */
 	'unicorn/operator-assignment'?: Linter.RuleEntry<UnicornOperatorAssignment>
 	/**
 	 * Prefer `AbortSignal.any()` over manually forwarding abort events between
 	 * signals.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-abort-signal-any.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-abort-signal-any.md
 	 */
 	'unicorn/prefer-abort-signal-any'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `AbortSignal.timeout()` over manually aborting an `AbortController`
 	 * with `setTimeout()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-abort-signal-timeout.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-abort-signal-timeout.md
 	 */
 	'unicorn/prefer-abort-signal-timeout'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `.addEventListener()` and `.removeEventListener()` over
 	 * `on`-functions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-add-event-listener.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-add-event-listener.md
 	 */
 	'unicorn/prefer-add-event-listener'?: Linter.RuleEntry<UnicornPreferAddEventListener>
 	/**
 	 * Prefer an options object over a boolean in `.addEventListener()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-add-event-listener-options.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-add-event-listener-options.md
 	 */
 	'unicorn/prefer-add-event-listener-options'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `AggregateError` when throwing collected errors.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-aggregate-error.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-aggregate-error.md
 	 */
 	'unicorn/prefer-aggregate-error'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `.find(…)` and `.findLast(…)` over the first or last element from
 	 * `.filter(…)`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-array-find.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-array-find.md
 	 */
 	'unicorn/prefer-array-find'?: Linter.RuleEntry<UnicornPreferArrayFind>
 	/**
 	 * Prefer `Array#flat()` over legacy techniques to flatten arrays.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-array-flat.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-array-flat.md
 	 */
 	'unicorn/prefer-array-flat'?: Linter.RuleEntry<UnicornPreferArrayFlat>
 	/**
 	 * Prefer `.flatMap(…)` over `.map(…).flat()` and `.filter(…).flatMap(…)`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-array-flat-map.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-array-flat-map.md
 	 */
 	'unicorn/prefer-array-flat-map'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Array.fromAsync()` over array accumulation loops.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-array-from-async.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-array-from-async.md
 	 */
 	'unicorn/prefer-array-from-async'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer using the `Array.from()` mapping function argument.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-array-from-map.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-array-from-map.md
 	 */
 	'unicorn/prefer-array-from-map'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Array.from({length}, …)` when creating range arrays.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-array-from-range.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-array-from-range.md
 	 */
 	'unicorn/prefer-array-from-range'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Array#{indexOf,lastIndexOf}()` over
 	 * `Array#{findIndex,findLastIndex}()` when looking for the index of an item.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-array-index-of.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-array-index-of.md
 	 */
 	'unicorn/prefer-array-index-of'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer iterating an array directly or with `Array#keys()` over
 	 * `Array#entries()` when the index or value is unused.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-array-iterable-methods.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-array-iterable-methods.md
 	 */
 	'unicorn/prefer-array-iterable-methods'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer last-oriented array methods over `Array#reverse()` or
 	 * `Array#toReversed()` followed by a method.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-array-last-methods.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-array-last-methods.md
 	 */
 	'unicorn/prefer-array-last-methods'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Array#slice()` over `Array#splice()` when reading from the returned
 	 * array.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-array-slice.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-array-slice.md
 	 */
 	'unicorn/prefer-array-slice'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `.some(…)` over `.filter(…).length` check and
 	 * `.{find,findLast,findIndex,findLastIndex}(…)`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-array-some.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-array-some.md
 	 */
 	'unicorn/prefer-array-some'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `.at()` method for index access and `String#charAt()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-at.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-at.md
 	 */
 	'unicorn/prefer-at'?: Linter.RuleEntry<UnicornPreferAt>
 	/**
 	 * Prefer `await` over promise chaining.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-await.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-await.md
 	 */
 	'unicorn/prefer-await'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `BigInt` literals over the constructor.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-bigint-literals.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-bigint-literals.md
 	 */
 	'unicorn/prefer-bigint-literals'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Blob#arrayBuffer()` over `FileReader#readAsArrayBuffer(…)` and
 	 * `Blob#text()` over `FileReader#readAsText(…)`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-blob-reading-methods.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-blob-reading-methods.md
 	 */
 	'unicorn/prefer-blob-reading-methods'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer block statements over IIFEs used only for scoping.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-block-statement-over-iife.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-block-statement-over-iife.md
 	 */
 	'unicorn/prefer-block-statement-over-iife'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer directly returning boolean expressions over `if` statements.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-boolean-return.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-boolean-return.md
 	 */
 	'unicorn/prefer-boolean-return'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer class field declarations over `this` assignments in constructors.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-class-fields.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-class-fields.md
 	 */
 	'unicorn/prefer-class-fields'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer using `Element#classList.toggle()` to toggle class names.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-classlist-toggle.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-classlist-toggle.md
 	 */
 	'unicorn/prefer-classlist-toggle'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `String#codePointAt(…)` over `String#charCodeAt(…)` and
 	 * `String.fromCodePoint(…)` over `String.fromCharCode(…)`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-code-point.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-code-point.md
 	 */
 	'unicorn/prefer-code-point'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer combining consecutive guards with identical exit statements.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-combined-guards.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-combined-guards.md
 	 */
 	'unicorn/prefer-combined-guards'?: Linter.RuleEntry<UnicornPreferCombinedGuards>
 	/**
 	 * Prefer early continues over conditionals wrapping the remainder of the loop
 	 * body.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-continue.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-continue.md
 	 */
 	'unicorn/prefer-continue'?: Linter.RuleEntry<UnicornPreferContinue>
 	/**
 	 * Prefer `Date.now()` to get the number of milliseconds since the Unix Epoch.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-date-now.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-date-now.md
 	 */
 	'unicorn/prefer-date-now'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer default parameters and destructuring defaults over reassignment and
 	 * fallback expressions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-default-parameters.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-default-parameters.md
 	 */
 	'unicorn/prefer-default-parameters'?: Linter.RuleEntry<UnicornPreferDefaultParameters>
 	/**
 	 * Prefer direct iteration over default iterator method calls.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-direct-iteration.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-direct-iteration.md
 	 */
 	'unicorn/prefer-direct-iteration'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer using `using`/`await using` over manual `try`/`finally` resource
 	 * disposal.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-dispose.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-dispose.md
 	 */
 	'unicorn/prefer-dispose'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Element#append()` over `Node#appendChild()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-dom-node-append.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-dom-node-append.md
 	 */
 	'unicorn/prefer-dom-node-append'?: Linter.RuleEntry<[]>
 	/**
 	 * Renamed to `unicorn/dom-node-dataset`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#prefer-dom-node-dataset
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#prefer-dom-node-dataset
 	 */
 	'unicorn/prefer-dom-node-dataset'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `.getHTML()` and `.setHTML()` over `.innerHTML`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-dom-node-html-methods.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-dom-node-html-methods.md
 	 */
 	'unicorn/prefer-dom-node-html-methods'?: Linter.RuleEntry<UnicornPreferDomNodeHtmlMethods>
 	/**
 	 * Prefer `childNode.remove()` over `parentNode.removeChild(childNode)`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-dom-node-remove.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-dom-node-remove.md
 	 */
 	'unicorn/prefer-dom-node-remove'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `.replaceChildren()` when replacing DOM children.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-dom-node-replace-children.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-dom-node-replace-children.md
 	 */
 	'unicorn/prefer-dom-node-replace-children'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `.textContent` over `.innerText`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-dom-node-text-content.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-dom-node-text-content.md
 	 */
 	'unicorn/prefer-dom-node-text-content'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer early returns over conditionals wrapping the remainder of the
 	 * function body.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-early-return.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-early-return.md
 	 */
 	'unicorn/prefer-early-return'?: Linter.RuleEntry<UnicornPreferEarlyReturn>
 	/**
 	 * Prefer `else if` over adjacent `if` statements with related conditions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-else-if.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-else-if.md
 	 */
 	'unicorn/prefer-else-if'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Error.isError()` when checking for errors.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-error-is-error.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-error-is-error.md
 	 */
 	'unicorn/prefer-error-is-error'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer escape sequences for irregular whitespace characters.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-escaped-irregular-whitespace.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-escaped-irregular-whitespace.md
 	 */
 	'unicorn/prefer-escaped-irregular-whitespace'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `EventTarget` over `EventEmitter`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-event-target.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-event-target.md
 	 */
 	'unicorn/prefer-event-target'?: Linter.RuleEntry<[]>
 	/**
 	 * Moved to `eslint-cssicorn` as `cssicorn/prefer-explicit-viewport-units`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#prefer-explicit-viewport-units
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#prefer-explicit-viewport-units
 	 */
 	'unicorn/prefer-explicit-viewport-units'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `export…from` when re-exporting.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-export-from.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-export-from.md
 	 */
 	'unicorn/prefer-export-from'?: Linter.RuleEntry<UnicornPreferExportFrom>
 	/**
 	 * Prefer flat `Math.min()` and `Math.max()` calls over nested calls.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-flat-math-min-max.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-flat-math-min-max.md
 	 */
 	'unicorn/prefer-flat-math-min-max'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `.getOrInsertComputed()` when the default value has side effects.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-get-or-insert-computed.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-get-or-insert-computed.md
 	 */
 	'unicorn/prefer-get-or-insert-computed'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer global numeric constants over `Number` static properties.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-global-number-constants.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-global-number-constants.md
 	 */
 	'unicorn/prefer-global-number-constants'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `globalThis` over `window`, `self`, and `global`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-global-this.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-global-this.md
 	 */
 	'unicorn/prefer-global-this'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Object.groupBy()` or `Map.groupBy()` over manual grouping.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-group-by.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-group-by.md
 	 */
 	'unicorn/prefer-group-by'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `.has()` when checking existence.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-has-check.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-has-check.md
 	 */
 	'unicorn/prefer-has-check'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer moving code shared by all branches of an `if` statement out of the
 	 * branches.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-hoisting-branch-code.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-hoisting-branch-code.md
 	 */
 	'unicorn/prefer-hoisting-branch-code'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer HTTPS over HTTP.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-https.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-https.md
 	 */
 	'unicorn/prefer-https'?: Linter.RuleEntry<UnicornPreferHttps>
 	/**
 	 * Prefer identifiers over string literals in import and export specifiers.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-identifier-import-export-specifiers.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-identifier-import-export-specifiers.md
 	 */
 	'unicorn/prefer-identifier-import-export-specifiers'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `import.meta.{dirname,filename}` over legacy techniques for getting
 	 * file paths.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-import-meta-properties.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-import-meta-properties.md
 	 */
 	'unicorn/prefer-import-meta-properties'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `.includes()` over `.indexOf()`, `.lastIndexOf()`, and
 	 * `Array#some()` when checking for existence or non-existence.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-includes.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-includes.md
 	 */
 	'unicorn/prefer-includes'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `.includes()` over repeated equality comparisons.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-includes-over-repeated-comparisons.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-includes-over-repeated-comparisons.md
 	 */
 	'unicorn/prefer-includes-over-repeated-comparisons'?: Linter.RuleEntry<UnicornPreferIncludesOverRepeatedComparisons>
 	/**
 	 * Prefer passing iterables directly to constructors instead of filling empty
 	 * collections.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-iterable-in-constructor.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-iterable-in-constructor.md
 	 */
 	'unicorn/prefer-iterable-in-constructor'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Iterator.concat(…)` over temporary spread arrays.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-iterator-concat.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-iterator-concat.md
 	 */
 	'unicorn/prefer-iterator-concat'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer iterator helpers over temporary arrays from iterators.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-iterator-helpers.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-iterator-helpers.md
 	 */
 	'unicorn/prefer-iterator-helpers'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Iterator#toArray()` over temporary arrays from iterator spreads.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-iterator-to-array.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-iterator-to-array.md
 	 */
 	'unicorn/prefer-iterator-to-array'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer moving `.toArray()` to the end of iterator helper chains.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-iterator-to-array-at-end.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-iterator-to-array-at-end.md
 	 */
 	'unicorn/prefer-iterator-to-array-at-end'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Iterator.zip()` over parallel-array indexing.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-iterator-zip.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-iterator-zip.md
 	 */
 	'unicorn/prefer-iterator-zip'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer JSON imports over reading and parsing JSON files.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-json-import.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-json-import.md
 	 */
 	'unicorn/prefer-json-import'?: Linter.RuleEntry<[]>
 	/**
 	 * Renamed to `unicorn/consistent-json-file-read`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#prefer-json-parse-buffer
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#prefer-json-parse-buffer
 	 */
 	'unicorn/prefer-json-parse-buffer'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `KeyboardEvent#key` over deprecated keyboard event properties.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-keyboard-event-key.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-keyboard-event-key.md
 	 */
 	'unicorn/prefer-keyboard-event-key'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer literal printable ASCII characters over escape sequences.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-literal-ascii.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-literal-ascii.md
 	 */
 	'unicorn/prefer-literal-ascii'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `location.assign()` over assigning to `location.href`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-location-assign.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-location-assign.md
 	 */
 	'unicorn/prefer-location-assign'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer using a logical operator over a ternary.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-logical-operator-over-ternary.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-logical-operator-over-ternary.md
 	 */
 	'unicorn/prefer-logical-operator-over-ternary'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `new Map()` over `Object.fromEntries()` when using the result as a
 	 * map.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-map-from-entries.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-map-from-entries.md
 	 */
 	'unicorn/prefer-map-from-entries'?: Linter.RuleEntry<[]>
+	/**
+	 * Prefer reusing the result of `Map#get()` when checking and reading an
+	 * entry.
+	 *
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-map-get.md
+	 */
+	'unicorn/prefer-map-get'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Math.abs()` over manual absolute value expressions and symmetric
 	 * range checks.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-math-abs.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-math-abs.md
 	 */
 	'unicorn/prefer-math-abs'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Math` constants over their approximate numeric values.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-math-constants.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-math-constants.md
 	 */
 	'unicorn/prefer-math-constants'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Math.min()` and `Math.max()` over ternaries for simple comparisons.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-math-min-max.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-math-min-max.md
 	 */
 	'unicorn/prefer-math-min-max'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Math.trunc()` for truncating numbers.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-math-trunc.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-math-trunc.md
 	 */
 	'unicorn/prefer-math-trunc'?: Linter.RuleEntry<[]>
 	/**
 	 * Moved to `eslint-cssicorn` as `cssicorn/prefer-media-feature-range-syntax`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#prefer-media-feature-range-syntax
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#prefer-media-feature-range-syntax
 	 */
 	'unicorn/prefer-media-feature-range-syntax'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer moving ternaries into the minimal varying part of an expression.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-minimal-ternary.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-minimal-ternary.md
 	 */
 	'unicorn/prefer-minimal-ternary'?: Linter.RuleEntry<UnicornPreferMinimalTernary>
 	/**
 	 * Prefer modern DOM APIs.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-modern-dom-apis.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-modern-dom-apis.md
 	 */
 	'unicorn/prefer-modern-dom-apis'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer modern `Math` APIs over legacy patterns.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-modern-math-apis.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-modern-math-apis.md
 	 */
 	'unicorn/prefer-modern-math-apis'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer JavaScript modules (ESM) over CommonJS.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-module.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-module.md
 	 */
 	'unicorn/prefer-module'?: Linter.RuleEntry<[]>
+	/**
+	 * Prefer named character references over numeric references.
+	 *
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-named-character-references.md
+	 */
+	'unicorn/prefer-named-character-references'?: Linter.RuleEntry<UnicornPreferNamedCharacterReferences>
 	/**
 	 * Prefer using `String`, `Number`, `BigInt`, `Boolean`, and `Symbol`
 	 * directly.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-native-coercion-functions.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-native-coercion-functions.md
 	 */
 	'unicorn/prefer-native-coercion-functions'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer negative index over `.length - index` when possible.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-negative-index.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-negative-index.md
 	 */
 	'unicorn/prefer-negative-index'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer using the `node:` protocol when importing Node.js builtin modules.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-node-protocol.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-node-protocol.md
 	 */
 	'unicorn/prefer-node-protocol'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Number()` over `parseFloat()` and base-10 `parseInt()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-number-coercion.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-number-coercion.md
 	 */
 	'unicorn/prefer-number-coercion'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Number.isSafeInteger()` over integer checks.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-number-is-safe-integer.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-number-is-safe-integer.md
 	 */
 	'unicorn/prefer-number-is-safe-integer'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Number` static methods over global functions and optionally static
 	 * properties over global constants.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-number-properties.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-number-properties.md
 	 */
 	'unicorn/prefer-number-properties'?: Linter.RuleEntry<UnicornPreferNumberProperties>
 	/**
 	 * Prefer `Object.defineProperties()` over multiple `Object.defineProperty()`
 	 * calls.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-object-define-properties.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-object-define-properties.md
 	 */
 	'unicorn/prefer-object-define-properties'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer object destructuring defaults over default object literals with
 	 * spread.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-object-destructuring-defaults.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-object-destructuring-defaults.md
 	 */
 	'unicorn/prefer-object-destructuring-defaults'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer using `Object.fromEntries(…)` to transform a list of key-value pairs
 	 * into an object.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-object-from-entries.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-object-from-entries.md
 	 */
 	'unicorn/prefer-object-from-entries'?: Linter.RuleEntry<UnicornPreferObjectFromEntries>
 	/**
 	 * Prefer the most specific `Object` iterable method.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-object-iterable-methods.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-object-iterable-methods.md
 	 */
 	'unicorn/prefer-object-iterable-methods'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer observer APIs over resize and scroll listeners with layout reads.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-observer-apis.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-observer-apis.md
 	 */
 	'unicorn/prefer-observer-apis'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer omitting the `catch` binding parameter.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-optional-catch-binding.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-optional-catch-binding.md
 	 */
 	'unicorn/prefer-optional-catch-binding'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer an options object over optional positional parameters.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-options-parameter.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-options-parameter.md
 	 */
 	'unicorn/prefer-options-parameter'?: Linter.RuleEntry<UnicornPreferOptionsParameter>
 	/**
 	 * Prefer `Path2D` for repeatedly drawn canvas paths.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-path2d.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-path2d.md
 	 */
 	'unicorn/prefer-path2d'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer private class fields over the underscore-prefix convention.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-private-class-fields.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-private-class-fields.md
 	 */
 	'unicorn/prefer-private-class-fields'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Promise.resolve()` and `Promise.reject()` over trivial `new
 	 * Promise()` calls.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-promise-static-methods.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-promise-static-methods.md
 	 */
 	'unicorn/prefer-promise-static-methods'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Promise.try()` over promise-wrapping boilerplate.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-promise-try.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-promise-try.md
 	 */
 	'unicorn/prefer-promise-try'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Promise.withResolvers()` when extracting resolver functions from
 	 * `new Promise()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-promise-with-resolvers.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-promise-with-resolvers.md
 	 */
 	'unicorn/prefer-promise-with-resolvers'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer borrowing methods from the prototype instead of the instance.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-prototype-methods.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-prototype-methods.md
 	 */
 	'unicorn/prefer-prototype-methods'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `.querySelector()` and `.querySelectorAll()` over older DOM query
 	 * methods.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-query-selector.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-query-selector.md
 	 */
 	'unicorn/prefer-query-selector'?: Linter.RuleEntry<UnicornPreferQuerySelector>
 	/**
 	 * Prefer `queueMicrotask()` over `process.nextTick()`, `setImmediate()`, and
 	 * `setTimeout(…, 0)`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-queue-microtask.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-queue-microtask.md
 	 */
 	'unicorn/prefer-queue-microtask'?: Linter.RuleEntry<UnicornPreferQueueMicrotask>
 	/**
 	 * Prefer `Reflect.apply()` over `Function#apply()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-reflect-apply.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-reflect-apply.md
 	 */
 	'unicorn/prefer-reflect-apply'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `RegExp.escape()` for escaping strings to use in regular
 	 * expressions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-regexp-escape.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-regexp-escape.md
 	 */
 	'unicorn/prefer-regexp-escape'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `RegExp#exec()` over `String#match()` for non-global regular
 	 * expressions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-regexp-exec.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-regexp-exec.md
 	 */
 	'unicorn/prefer-regexp-exec'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `RegExp#test()` over `String#match()`, `String#search()`, and
 	 * `RegExp#exec()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-regexp-test.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-regexp-test.md
 	 */
 	'unicorn/prefer-regexp-test'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Response.json()` over `new Response(JSON.stringify())`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-response-static-json.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-response-static-json.md
 	 */
 	'unicorn/prefer-response-static-json'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `:scope` when using element query selector methods.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-scoped-selector.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-scoped-selector.md
 	 */
 	'unicorn/prefer-scoped-selector'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Set#has()` over `Array#includes()` when checking for existence or
 	 * non-existence.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-set-has.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-set-has.md
 	 */
 	'unicorn/prefer-set-has'?: Linter.RuleEntry<UnicornPreferSetHas>
 	/**
 	 * Prefer `Set` methods for Set operations.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-set-methods.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-set-methods.md
 	 */
 	'unicorn/prefer-set-methods'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer using `Set#size` instead of `Array#length`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-set-size.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-set-size.md
 	 */
 	'unicorn/prefer-set-size'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer arrow function properties over methods with a single return.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-short-arrow-method.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-short-arrow-method.md
 	 */
 	'unicorn/prefer-short-arrow-method'?: Linter.RuleEntry<UnicornPreferShortArrowMethod>
 	/**
 	 * Prefer shorter alternatives to Unicode escape sequences.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-short-escape-sequences.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-short-escape-sequences.md
 	 */
 	'unicorn/prefer-short-escape-sequences'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer simple conditions first in logical expressions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-simple-condition-first.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-simple-condition-first.md
 	 */
 	'unicorn/prefer-simple-condition-first'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer a simple comparison function for `Array#sort()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-simple-sort-comparator.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-simple-sort-comparator.md
 	 */
 	'unicorn/prefer-simple-sort-comparator'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer simplified conditions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-simplified-conditions.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-simplified-conditions.md
 	 */
 	'unicorn/prefer-simplified-conditions'?: Linter.RuleEntry<UnicornPreferSimplifiedConditions>
 	/**
 	 * Prefer a single `Array#some()` or `Array#every()` with a combined
 	 * predicate.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-single-array-predicate.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-single-array-predicate.md
 	 */
 	'unicorn/prefer-single-array-predicate'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce combining multiple `Array#{push,unshift}()`,
 	 * `Element#classList.{add,remove}()`, and `importScripts()` into one call.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-single-call.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-single-call.md
 	 */
 	'unicorn/prefer-single-call'?: Linter.RuleEntry<UnicornPreferSingleCall>
 	/**
 	 * Prefer a single object destructuring declaration per local const source.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-single-object-destructuring.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-single-object-destructuring.md
 	 */
 	'unicorn/prefer-single-object-destructuring'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce combining multiple single-character replacements into a single
 	 * `String#replaceAll()` with a regular expression.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-single-replace.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-single-replace.md
 	 */
 	'unicorn/prefer-single-replace'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer declaring variables and type aliases in the smallest possible scope.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-smaller-scope.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-smaller-scope.md
 	 */
 	'unicorn/prefer-smaller-scope'?: Linter.RuleEntry<UnicornPreferSmallerScope>
 	/**
 	 * Prefer `String#split()` with a limit.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-split-limit.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-split-limit.md
 	 */
 	'unicorn/prefer-split-limit'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer the spread operator over `Array.from(…)`, `Array#concat(…)`,
 	 * `Array#{slice,toSpliced}()`, and trivial `for…of` copies.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-spread.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-spread.md
 	 */
 	'unicorn/prefer-spread'?: Linter.RuleEntry<[]>
 	/**
+	 * Prefer `String()` for decimal string conversion of numbers.
+	 *
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-string-coercion.md
+	 */
+	'unicorn/prefer-string-coercion'?: Linter.RuleEntry<[]>
+	/**
 	 * Prefer `String#matchAll()` over `RegExp#exec()` loops.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-string-match-all.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-string-match-all.md
 	 */
 	'unicorn/prefer-string-match-all'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `String#padStart()` and `String#padEnd()` over manual string
 	 * padding.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-string-pad-start-end.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-string-pad-start-end.md
 	 */
 	'unicorn/prefer-string-pad-start-end'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer using the `String.raw` tag to avoid escaping `\`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-string-raw.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-string-raw.md
 	 */
 	'unicorn/prefer-string-raw'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `String#repeat()` for repeated whitespace.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-string-repeat.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-string-repeat.md
 	 */
 	'unicorn/prefer-string-repeat'?: Linter.RuleEntry<UnicornPreferStringRepeat>
 	/**
 	 * Prefer `String#replaceAll()` over regex searches with the global flag and
 	 * `String#split().join()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-string-replace-all.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-string-replace-all.md
 	 */
 	'unicorn/prefer-string-replace-all'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `String#slice()` over `String#substr()` and `String#substring()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-string-slice.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-string-slice.md
 	 */
 	'unicorn/prefer-string-slice'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `String#startsWith()` & `String#endsWith()` over regexes,
 	 * `String#indexOf() === 0`, and slice checks.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-string-starts-ends-with.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-string-starts-ends-with.md
 	 */
 	'unicorn/prefer-string-starts-ends-with'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `String#trimStart()` / `String#trimEnd()` over `String#trimLeft()` /
 	 * `String#trimRight()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-string-trim-start-end.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-string-trim-start-end.md
 	 */
 	'unicorn/prefer-string-trim-start-end'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer using `structuredClone` to create a deep clone.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-structured-clone.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-structured-clone.md
 	 */
 	'unicorn/prefer-structured-clone'?: Linter.RuleEntry<UnicornPreferStructuredClone>
 	/**
 	 * Prefer `switch` over multiple `else-if`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-switch.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-switch.md
 	 */
 	'unicorn/prefer-switch'?: Linter.RuleEntry<UnicornPreferSwitch>
 	/**
 	 * Prefer `Temporal` over `Date`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-temporal.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-temporal.md
 	 */
 	'unicorn/prefer-temporal'?: Linter.RuleEntry<UnicornPreferTemporal>
 	/**
 	 * Prefer direct Temporal conversion methods.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-temporal-conversion.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-temporal-conversion.md
 	 */
 	'unicorn/prefer-temporal-conversion'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer ternary expressions over simple `if` statements.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-ternary.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-ternary.md
 	 */
 	'unicorn/prefer-ternary'?: Linter.RuleEntry<UnicornPreferTernary>
 	/**
 	 * Prefer `.then().catch()` over `.then(…, …)` for error handling.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-then-catch.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-then-catch.md
 	 */
 	'unicorn/prefer-then-catch'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer using `Element#toggleAttribute()` to toggle attributes.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-toggle-attribute.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-toggle-attribute.md
 	 */
 	'unicorn/prefer-toggle-attribute'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer top-level await over top-level promises and async function calls.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-top-level-await.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-top-level-await.md
 	 */
 	'unicorn/prefer-top-level-await'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce throwing `TypeError` in type checking conditions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-type-error.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-type-error.md
 	 */
 	'unicorn/prefer-type-error'?: Linter.RuleEntry<[]>
 	/**
 	 * Require type literals to be last in union types.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-type-literal-last.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-type-literal-last.md
 	 */
 	'unicorn/prefer-type-literal-last'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `Uint8Array#toBase64()` and `Uint8Array.fromBase64()` over legacy
 	 * base64 conversions and manual postprocessing.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-uint8array-base64.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-uint8array-base64.md
 	 */
 	'unicorn/prefer-uint8array-base64'?: Linter.RuleEntry<UnicornPreferUint8ArrayBase64>
 	/**
 	 * Prefer `Uint8Array#toHex()` and `Uint8Array.fromHex()` over manual and
 	 * Buffer hex conversions.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-uint8array-hex.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-uint8array-hex.md
 	 */
 	'unicorn/prefer-uint8array-hex'?: Linter.RuleEntry<UnicornPreferUint8ArrayHex>
 	/**
 	 * Prefer the unary minus operator over multiplying or dividing by `-1`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-unary-minus.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-unary-minus.md
 	 */
 	'unicorn/prefer-unary-minus'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer Unicode code point escapes over legacy escape sequences.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-unicode-code-point-escapes.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-unicode-code-point-escapes.md
 	 */
 	'unicorn/prefer-unicode-code-point-escapes'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `URL.canParse()` over constructing a `URL` in a try/catch for
 	 * validation.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-url-can-parse.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-url-can-parse.md
 	 */
 	'unicorn/prefer-url-can-parse'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `URL#href` over stringifying a `URL`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-url-href.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-url-href.md
 	 */
 	'unicorn/prefer-url-href'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer `URLSearchParams` over manually splitting query strings.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-url-search-parameters.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-url-search-parameters.md
 	 */
 	'unicorn/prefer-url-search-parameters'?: Linter.RuleEntry<[]>
 	/**
 	 * Prefer putting the condition in the while statement.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/prefer-while-loop-condition.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/prefer-while-loop-condition.md
 	 */
 	'unicorn/prefer-while-loop-condition'?: Linter.RuleEntry<[]>
 	/**
 	 * Renamed to `unicorn/name-replacements`.
 	 *
 	 * @deprecated
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/deleted-and-deprecated-rules.md#prevent-abbreviations
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/deleted-and-deprecated-rules.md#prevent-abbreviations
 	 */
 	'unicorn/prevent-abbreviations'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce consistent relative URL style.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/relative-url-style.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/relative-url-style.md
 	 */
 	'unicorn/relative-url-style'?: Linter.RuleEntry<UnicornRelativeUrlStyle>
 	/**
 	 * Enforce using the separator argument with `Array#join()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-array-join-separator.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/require-array-join-separator.md
 	 */
 	'unicorn/require-array-join-separator'?: Linter.RuleEntry<[]>
 	/**
 	 * Require a compare function when calling `Array#sort()` or
 	 * `Array#toSorted()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-array-sort-compare.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/require-array-sort-compare.md
 	 */
 	'unicorn/require-array-sort-compare'?: Linter.RuleEntry<[]>
 	/**
 	 * Require `CSS.escape()` for interpolated values in CSS selectors.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-css-escape.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/require-css-escape.md
 	 */
 	'unicorn/require-css-escape'?: Linter.RuleEntry<UnicornRequireCssEscape>
 	/**
 	 * Require configured YAML frontmatter fields.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-frontmatter-fields.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/require-frontmatter-fields.md
 	 */
 	'unicorn/require-frontmatter-fields'?: Linter.RuleEntry<UnicornRequireFrontmatterFields>
 	/**
 	 * Require non-empty module attributes for imports and exports
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-module-attributes.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/require-module-attributes.md
 	 */
 	'unicorn/require-module-attributes'?: Linter.RuleEntry<[]>
 	/**
 	 * Require non-empty specifier list in import and export statements.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-module-specifiers.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/require-module-specifiers.md
 	 */
 	'unicorn/require-module-specifiers'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce using the digits argument with `Number#toFixed()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-number-to-fixed-digits-argument.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/require-number-to-fixed-digits-argument.md
 	 */
 	'unicorn/require-number-to-fixed-digits-argument'?: Linter.RuleEntry<[]>
 	/**
 	 * Require passive event listeners for high-frequency events.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-passive-events.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/require-passive-events.md
 	 */
 	'unicorn/require-passive-events'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce using the `targetOrigin` argument with `window.postMessage()`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-post-message-target-origin.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/require-post-message-target-origin.md
 	 */
 	'unicorn/require-post-message-target-origin'?: Linter.RuleEntry<[]>
 	/**
 	 * Require boolean-returning Proxy traps to return booleans.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-proxy-trap-boolean-return.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/require-proxy-trap-boolean-return.md
 	 */
 	'unicorn/require-proxy-trap-boolean-return'?: Linter.RuleEntry<[]>
 	/**
 	 * Require parentheses around complex spread arguments.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-spread-parentheses.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/require-spread-parentheses.md
 	 */
 	'unicorn/require-spread-parentheses'?: Linter.RuleEntry<[]>
 	/**
 	 * Require streaming decoding of fetch-body chunks with `TextDecoder`.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/require-text-decoder-streaming.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/require-text-decoder-streaming.md
 	 */
 	'unicorn/require-text-decoder-streaming'?: Linter.RuleEntry<[]>
 	/**
 	 * Enforce a consistent style for single-line block comments.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/single-line-block-comment-style.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/single-line-block-comment-style.md
 	 */
 	'unicorn/single-line-block-comment-style'?: Linter.RuleEntry<UnicornSingleLineBlockCommentStyle>
 	/**
 	 * Enforce better string content.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/string-content.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/string-content.md
 	 */
 	'unicorn/string-content'?: Linter.RuleEntry<UnicornStringContent>
 	/**
 	 * Enforce consistent brace style for `case` clauses.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/switch-case-braces.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/switch-case-braces.md
 	 */
 	'unicorn/switch-case-braces'?: Linter.RuleEntry<UnicornSwitchCaseBraces>
 	/**
 	 * Enforce consistent `break`/`return`/`continue`/`throw` position in `case`
 	 * clauses.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/switch-case-break-position.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/switch-case-break-position.md
 	 */
 	'unicorn/switch-case-break-position'?: Linter.RuleEntry<[]>
 	/**
 	 * Fix whitespace-insensitive template indentation.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/template-indent.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/template-indent.md
 	 */
 	'unicorn/template-indent'?: Linter.RuleEntry<UnicornTemplateIndent>
 	/**
 	 * Enforce consistent case for text encoding identifiers.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/text-encoding-identifier-case.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/text-encoding-identifier-case.md
 	 */
 	'unicorn/text-encoding-identifier-case'?: Linter.RuleEntry<UnicornTextEncodingIdentifierCase>
 	/**
 	 * Require `new` when creating an error.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/throw-new-error.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/throw-new-error.md
 	 */
 	'unicorn/throw-new-error'?: Linter.RuleEntry<[]>
 	/**
 	 * Limit the complexity of `try` blocks.
 	 *
-	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v80.0.0/docs/rules/try-complexity.md
+	 * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v81.0.2/docs/rules/try-complexity.md
 	 */
 	'unicorn/try-complexity'?: Linter.RuleEntry<UnicornTryComplexity>
 	/**
@@ -13205,6 +13316,7 @@ type HtmlHeadOrder =
 					attrKeyPattern?: string
 					attrValuePattern?: string
 				}[]
+				enforceMetaOrder?: boolean
 			},
 	  ]
 // ----- html/id-naming-convention -----
@@ -13457,7 +13569,15 @@ type ImportAvoidNamespaceImport =
 			},
 	  ]
 // ----- import/consistent-type-specifier-style -----
-type ImportConsistentTypeSpecifierStyle = [] | ['prefer-top-level' | 'prefer-inline']
+type ImportConsistentTypeSpecifierStyle =
+	| []
+	| [
+			| 'prefer-top-level'
+			| 'prefer-inline'
+			| 'prefer-top-level-if-only-type-imports'
+			| 'top-level'
+			| 'inline',
+	  ]
 // ----- import/dynamic-import-chunkname -----
 type ImportDynamicImportChunkname =
 	| []
@@ -13652,6 +13772,8 @@ type ImportNoCycle =
 				ignoreExternal?: boolean
 
 				allowUnsafeDynamicCyclicDependency?: boolean
+
+				includeTypes?: boolean
 			},
 	  ]
 // ----- import/no-duplicates -----
@@ -13660,6 +13782,7 @@ type ImportNoDuplicates =
 	| [
 			{
 				considerQueryString?: boolean
+				considerReexports?: boolean
 				'prefer-inline'?: boolean
 				whitelist?: string[][]
 			},
@@ -13685,6 +13808,9 @@ type ImportNoExtraneousDependencies =
 				includeInternal?: boolean
 				includeTypes?: boolean
 				whitelist?: unknown[]
+				transitiveDependencies?: {
+					[k: string]: string[] | undefined
+				}
 			},
 	  ]
 // ----- import/no-import-module-exports -----
@@ -13770,6 +13896,8 @@ type ImportNoRelativeParentImports =
 						  }
 					)[],
 				]
+				maxLevels?: number
+				ignorePrivateImports?: boolean
 			},
 	  ]
 // ----- import/no-rename-default -----
@@ -13802,6 +13930,15 @@ type ImportNoRestrictedPaths =
 					}[],
 				]
 				basePath?: string
+			},
+	  ]
+// ----- import/no-self-package-import -----
+type ImportNoSelfPackageImport =
+	| []
+	| [
+			{
+				allowInFiles?: string[]
+				ignoreTypeImports?: boolean
 			},
 	  ]
 // ----- import/no-unassigned-import -----
@@ -13840,6 +13977,7 @@ type ImportNoUnresolved =
 				]
 				caseSensitive?: boolean
 				caseSensitiveStrict?: boolean
+				includeTypes?: boolean
 			},
 	  ]
 // ----- import/no-unused-modules -----
@@ -13911,6 +14049,7 @@ type ImportOrder =
 				'newlines-between-types'?: 'ignore' | 'always' | 'always-and-inside-groups' | 'never'
 				consolidateIslands?: 'inside-groups' | 'never'
 				sortTypesGroup?: boolean
+				forceFix?: boolean
 				named?:
 					| boolean
 					| {
@@ -14114,6 +14253,8 @@ type JsdocCheckParamNames =
 	| []
 	| [
 			{
+				allowCommentedOutParams?: boolean
+
 				allowExtraTrailingParamDocs?: boolean
 
 				badParamNames?: boolean
@@ -14962,6 +15103,8 @@ type JsdocRequireThrows =
 	| []
 	| [
 			{
+				checkLocalCalls?: boolean
+
 				contexts?: (
 					| string
 					| {
@@ -14971,6 +15114,15 @@ type JsdocRequireThrows =
 				)[]
 
 				exemptedBy?: string[]
+
+				publicOnly?:
+					| boolean
+					| {
+							ancestorsOnly?: boolean
+							cjs?: boolean
+							esm?: boolean
+							window?: boolean
+					  }
 			},
 	  ]
 // ----- jsdoc/require-yields -----
@@ -15165,6 +15317,8 @@ type JsdocTypeFormatting =
 
 				genericDot?: boolean
 
+				ignoreMultilineTuples?: boolean
+
 				keyValuePostColonSpacing?: string
 
 				keyValuePostKeySpacing?: string
@@ -15255,6 +15409,29 @@ type JsonPackageNoLocalDependencies =
 	| [
 			{
 				ignorePrivate?: boolean
+			},
+	  ]
+// ----- json-package/no-nonportable-scripts -----
+type JsonPackageNoNonportableScripts =
+	| []
+	| [
+			{
+				ignoreCommands?: string[]
+
+				ignoreScriptPatterns?: string[]
+
+				ignoreScripts?: string[]
+
+				platforms?: ['darwin' | 'linux' | 'win32', ...('darwin' | 'linux' | 'win32')[]]
+
+				runner?:
+					| ('aube' | 'node' | 'npm' | 'pnpm' | 'pnpm-10' | 'upm' | 'yarn' | 'yarn-classic')
+					| [
+							'aube' | 'node' | 'npm' | 'pnpm' | 'pnpm-10' | 'upm' | 'yarn' | 'yarn-classic',
+							...('aube' | 'node' | 'npm' | 'pnpm' | 'pnpm-10' | 'upm' | 'yarn' | 'yarn-classic')[],
+					  ]
+
+				shellEmulator?: boolean
 			},
 	  ]
 // ----- json-package/order-properties -----
@@ -32208,6 +32385,8 @@ type TestUnboundMethod =
 	| []
 	| [
 			{
+				checkImplementations?: boolean
+
 				ignoreStatic?: boolean
 			},
 	  ]
@@ -35212,15 +35391,18 @@ type TsNoDeprecated =
 					| string
 					| {
 							from: 'file'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							path?: string
 					  }
 					| {
 							from: 'lib'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 					  }
 					| {
 							from: 'package'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							package: string
 					  }
@@ -35313,15 +35495,18 @@ type TsNoFloatingPromises =
 					| string
 					| {
 							from: 'file'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							path?: string
 					  }
 					| {
 							from: 'lib'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 					  }
 					| {
 							from: 'package'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							package: string
 					  }
@@ -35331,15 +35516,18 @@ type TsNoFloatingPromises =
 					| string
 					| {
 							from: 'file'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							path?: string
 					  }
 					| {
 							from: 'lib'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 					  }
 					| {
 							from: 'package'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							package: string
 					  }
@@ -35448,15 +35636,18 @@ type TsNoMisusedSpread =
 					| string
 					| {
 							from: 'file'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							path?: string
 					  }
 					| {
 							from: 'lib'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 					  }
 					| {
 							from: 'package'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							package: string
 					  }
@@ -35747,15 +35938,18 @@ type TsOnlyThrowError =
 					| string
 					| {
 							from: 'file'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							path?: string
 					  }
 					| {
 							from: 'lib'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 					  }
 					| {
 							from: 'package'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							package: string
 					  }
@@ -35784,6 +35978,14 @@ type TsParameterProperties =
 				)[]
 
 				prefer?: 'class-property' | 'parameter-property'
+			},
+	  ]
+// ----- ts/prefer-at -----
+type TsPreferAt =
+	| []
+	| [
+			{
+				ignoreSideEffects?: boolean
 			},
 	  ]
 // ----- ts/prefer-destructuring -----
@@ -35879,6 +36081,8 @@ type TsPreferOptionalChain =
 
 				checkBoolean?: boolean
 
+				checkIfStatements?: boolean
+
 				checkNumber?: boolean
 
 				checkString?: boolean
@@ -35897,15 +36101,18 @@ type TsPreferPromiseRejectErrors =
 					| string
 					| {
 							from: 'file'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							path?: string
 					  }
 					| {
 							from: 'lib'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 					  }
 					| {
 							from: 'package'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							package: string
 					  }
@@ -35935,15 +36142,18 @@ type TsPreferReadonlyParameterTypes =
 					| string
 					| {
 							from: 'file'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							path?: string
 					  }
 					| {
 							from: 'lib'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 					  }
 					| {
 							from: 'package'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							package: string
 					  }
@@ -36031,15 +36241,18 @@ type TsRestrictTemplateExpressions =
 					| string
 					| {
 							from: 'file'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							path?: string
 					  }
 					| {
 							from: 'lib'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 					  }
 					| {
 							from: 'package'
+							includeDerived?: boolean
 							name: string | [string, ...string[]]
 							package: string
 					  }
@@ -36082,6 +36295,8 @@ type TsStrictBooleanExpressions =
 	| [
 			{
 				allowAny?: boolean
+
+				allowEnum?: boolean
 
 				allowNullableBoolean?: boolean
 
@@ -36161,6 +36376,8 @@ type TsUnboundMethod =
 	| []
 	| [
 			{
+				checkImplementations?: boolean
+
 				ignoreStatic?: boolean
 			},
 	  ]
@@ -36402,6 +36619,14 @@ type UnicornConsistentFunctionStyle =
 	  ]
 // ----- unicorn/consistent-json-file-read -----
 type UnicornConsistentJsonFileRead = [] | ['string' | 'buffer']
+// ----- unicorn/custom-error-definition -----
+type UnicornCustomErrorDefinition =
+	| []
+	| [
+			{
+				checkNamePlacement?: boolean
+			},
+	  ]
 // ----- unicorn/default-export-style -----
 type UnicornDefaultExportStyle =
 	| []
@@ -36659,6 +36884,19 @@ interface _UnicornNameReplacements_BooleanObject {
 interface _UnicornNameReplacements_BooleanObject1 {
 	[k: string]: boolean | undefined
 }
+// ----- unicorn/no-adjacent-block-comments -----
+type UnicornNoAdjacentBlockComments =
+	| []
+	| [
+			{
+				ignore?: (
+					| string
+					| {
+							[k: string]: unknown | undefined
+					  }
+				)[]
+			},
+	  ]
 // ----- unicorn/no-array-callback-reference -----
 type UnicornNoArrayCallbackReference =
 	| []
@@ -36757,6 +36995,14 @@ type UnicornNoKeywordPrefix =
 				onlyCamelCase?: boolean
 			},
 	  ]
+// ----- unicorn/no-missing-local-resource -----
+type UnicornNoMissingLocalResource =
+	| []
+	| [
+			{
+				ignore?: string[]
+			},
+	  ]
 // ----- unicorn/no-negated-comparison -----
 type UnicornNoNegatedComparison =
 	| []
@@ -36837,6 +37083,14 @@ type UnicornNoUnreadableArrayDestructuring =
 	| [
 			{
 				maximumIgnoredElements?: number
+			},
+	  ]
+// ----- unicorn/no-useless-spread -----
+type UnicornNoUselessSpread =
+	| []
+	| [
+			{
+				checkConditionalPushSpreads?: boolean
 			},
 	  ]
 // ----- unicorn/no-useless-undefined -----
@@ -37017,6 +37271,14 @@ type UnicornPreferMinimalTernary =
 				checkVaryingBase?: boolean
 
 				checkComputedMemberAccess?: boolean
+			},
+	  ]
+// ----- unicorn/prefer-named-character-references -----
+type UnicornPreferNamedCharacterReferences =
+	| []
+	| [
+			{
+				checkStrings?: boolean
 			},
 	  ]
 // ----- unicorn/prefer-number-properties -----

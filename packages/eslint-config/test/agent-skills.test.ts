@@ -62,7 +62,7 @@ describe('Agent Skills', () => {
 	})
 
 	it('still enforces file name case and import resolution outside of skills', async () => {
-		const ruleIds = await lintRuleIds('docs/SKILL.md')
+		const ruleIds = await lintRuleIds('docs/USAGE.md')
 		expect(ruleIds).toContain('unicorn/filename-case')
 		expect(ruleIds).toContain('import/no-unresolved')
 	})

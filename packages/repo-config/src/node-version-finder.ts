@@ -11,8 +11,7 @@ type ConstraintInfo =
 	| undefined
 	| {
 			/**
-			 * Direct dependencies responsible for the highest minimum Node.js
-			 * version.
+			 * Direct dependencies responsible for the highest minimum Node.js version.
 			 */
 			topLevelCauses: string[]
 			/** Minimum compatible Node.js version as a `>=` semver range. */

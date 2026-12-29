@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest'
 import type { OptionsConfig } from '../src/types.js'
 import { eslintConfig } from '../src/index.js'
 
+const lineSeparator = '\u{2028}'
+
 async function createEslint(options: OptionsConfig = {}, fix = false): Promise<ESLint> {
 	const configs = await eslintConfig({
 		astro: false,
@@ -86,7 +88,7 @@ describe.each(['example.md', 'example.mdx'])('%s remark warnings', (filePath) =>
 		},
 		{
 			ruleId: 'remark-lint-no-undefined-references',
-			source: '# Example\n\nLine\u{2028}separator before a [link] (/to/somewhere).\n',
+			source: `# Example\n\nLine${lineSeparator}separator before a [link] (/to/somewhere).\n`,
 		},
 		{
 			ruleId: 'remark-lint-heading-style',
@@ -121,9 +123,9 @@ describe.each(['example.md', 'example.mdx'])('%s remark warnings', (filePath) =>
 			source: '# Example\n\n* First\n* Title\n  -----\n* Third\n',
 		},
 		{
-			fixed: '# Example\n\nLine\u{2028}separator.\n\n## Title *emphasis*\n',
+			fixed: `# Example\n\nLine${lineSeparator}separator.\n\n## Title *emphasis*\n`,
 			name: 'a heading after a line separator',
-			source: '# Example\n\nLine\u{2028}separator.\n\nTitle *emphasis*\n----------------\n',
+			source: `# Example\n\nLine${lineSeparator}separator.\n\nTitle *emphasis*\n----------------\n`,
 		},
 	])('converts $name from Setext to ATX', async ({ fixed, source }) => {
 		const eslint = await createEslint({}, true)

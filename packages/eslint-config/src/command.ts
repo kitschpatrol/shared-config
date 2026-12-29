@@ -48,7 +48,7 @@ export function parseEslintJsonOutput(context: CollectContext): CollectResult {
 		fatal?: boolean
 		line?: number
 		message: string
-		// eslint-disable-next-line ts/no-restricted-types
+		// eslint-disable-next-line unicorn/no-null -- ESLint reports `null` for diagnostics without a rule.
 		ruleId: null | string
 		severity: number
 	}

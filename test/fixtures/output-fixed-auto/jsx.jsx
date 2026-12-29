@@ -16,9 +16,7 @@ export function HelloWorld({
 	}
 
 	// IRL you wouldn't use random in render
-	const number_ = Math.floor(Math.random() * 1e7)
-		.toString()
-		.replaceAll(/\.\d+/g, '')
+	const number_ = String(Math.floor(Math.random() * 1e7)).replaceAll(/\.\d+/g, '')
 
 	return (
 		<div

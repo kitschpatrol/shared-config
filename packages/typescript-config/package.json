@@ -56,8 +56,8 @@
 		"json-stringify-pretty-compact": "^4.0.0",
 		"package-up": "^5.0.0",
 		"picocolors": "^1.1.1",
-		"prettier": "^3.10.1",
-		"yargs": "^18.2.0"
+		"prettier": "^3.10.3",
+		"yargs": "^18.2.1"
 	},
 	"devDependencies": {
 		"typescript": "~6.0.3"

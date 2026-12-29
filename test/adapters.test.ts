@@ -21,6 +21,8 @@ import {
 } from '../packages/typescript-config/src/command.js'
 import { createStreamFilter, streamToString } from '../src/stream-utilities.js'
 
+const escapeCharacter = '\u{1B}'
+
 function makeContext(partial: Partial<CollectContext>): CollectContext {
 	return {
 		cwd: process.cwd(),
@@ -337,7 +339,9 @@ describe('svelte-check output filter', () => {
 
 		// Svelte-check colors the entire newline-terminated summary, leaving the
 		// closing ANSI sequence after the newline as its own buffered line.
-		outputFilter.end('\u{1B}[32msvelte-check found 0 errors and 0 warnings\n\u{1B}[39m')
+		outputFilter.end(
+			`${escapeCharacter}[32msvelte-check found 0 errors and 0 warnings\n${escapeCharacter}[39m`,
+		)
 
 		await expect(output).resolves.toBe('')
 	})

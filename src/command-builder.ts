@@ -1110,7 +1110,7 @@ export async function executeCommands(
 	commands: Command[],
 	verbose?: boolean,
 	showSummary?: boolean,
-	skip?: string[],
+	skip: string[] = [],
 	formatOrOptions: ExecuteCommandsOptions | OutputFormat = 'native',
 ): Promise<ExecuteCommandsResult> {
 	const options = typeof formatOrOptions === 'string' ? {} : formatOrOptions
@@ -1119,7 +1119,7 @@ export async function executeCommands(
 	const { commandsToRun, skippedCommands } = partitionSkippedCommands(
 		logStream,
 		commands,
-		skip ?? [],
+		skip,
 		positionalArguments,
 		options.positionalArgumentExtensions,
 	)
@@ -1641,7 +1641,7 @@ export function getCosmiconfigCommand(configName: string): CommandFunction {
 	}
 }
 
-// eslint-disable-next-line ts/no-restricted-types
+// eslint-disable-next-line unicorn/no-null -- Cosmiconfig returns `null` when it finds no configuration.
 type NullToUndefined<T> = T extends null ? undefined : T
 
 /**

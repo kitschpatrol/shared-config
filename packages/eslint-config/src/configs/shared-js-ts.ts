@@ -405,10 +405,6 @@ export const sharedScriptConfig: TypedFlatConfigItem = {
 							'Use Uint8Array instead. See: https://sindresorhus.com/blog/goodbye-nodejs-buffer',
 						suggest: ['Uint8Array'],
 					},
-					null: {
-						message: 'Use `undefined` instead. See: https://github.com/sindresorhus/meta/issues/7',
-						suggest: ['undefined'],
-					},
 					object: {
 						message:
 							'The `object` type is hard to use. Use `Record<string, unknown>` instead. See: https://github.com/typescript-eslint/typescript-eslint/pull/848',

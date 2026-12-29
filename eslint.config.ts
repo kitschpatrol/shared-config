@@ -55,7 +55,6 @@ export default eslintConfig(
 	{
 		files: ['packages/eslint-config/src/presets/**.*'],
 		rules: {
-			'import/export': 'off', // RangeError: Maximum call stack size exceeded
 			// Don't sort generated preset rules
 			'perfectionist/sort-objects': 'off',
 			'ts/naming-convention': 'off',

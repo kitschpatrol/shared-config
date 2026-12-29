@@ -56,9 +56,7 @@ async function getExtraFileExtensions(eslint: ESLint, fileName: string): Promise
 		extraFileExtensions?: unknown
 	}
 
-	const config: ESLint.CalculatedConfig | undefined = await eslint.calculateConfigForFile(
-		path.join(tempDirectory, fileName),
-	)
+	const config = await eslint.calculateConfigForFile(path.join(tempDirectory, fileName))
 	const parserOptions = config?.languageOptions.parserOptions as ParserOptions | undefined
 
 	return parserOptions?.extraFileExtensions

@@ -18,6 +18,7 @@ export const sharedMdatConfig: MdatConfig = {
  * @see [@kitschpatrol/mdat-config](https://github.com/kitschpatrol/shared-config/tree/main/packages/mdat-config)
  * @see [@kitschpatrol/shared-config](https://github.com/kitschpatrol/shared-config)
  */
+// eslint-disable-next-line unicorn/prefer-default-parameters -- Default parameters do not replace `null`.
 export function mdatConfig(config?: MdatConfig): MdatConfig {
 	return mergeConfig(sharedMdatConfig, config ?? {})
 }

@@ -94,9 +94,7 @@ describe('Svelte parsing', () => {
 	})
 
 	it('applies the SvelteKit route exception to the effective TypeScript config', async () => {
-		const config: ESLint.CalculatedConfig | undefined = await eslint.calculateConfigForFile(
-			'src/routes/example/+page.ts',
-		)
+		const config = await eslint.calculateConfigForFile('src/routes/example/+page.ts')
 
 		expect(config?.rules?.['ts/no-throw-literal']).toEqual([0])
 	})

@@ -10,6 +10,7 @@ export const importRecommendedRules: Rules = {
 	'import/no-named-as-default': 'warn',
 	'import/no-named-as-default-member': 'warn',
 	'import/no-duplicates': 'warn',
+	'import/no-self-import': 'warn',
 	// End expansion
 }
 

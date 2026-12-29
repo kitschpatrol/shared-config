@@ -126,7 +126,7 @@ export async function fix(
 	config?: OptionsConfig,
 ): Promise<string> {
 	let filepath = 'file.ts'
-	let options: OptionsConfig | undefined = config
+	let options = config
 
 	if (typeof fileTypeOrConfig === 'string') {
 		filepath = resolveFileType(fileTypeOrConfig)
