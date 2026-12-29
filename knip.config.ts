@@ -10,7 +10,6 @@ export default knipConfig({
 	ignoreDependencies: [
 		// Consumed only via marker-driven dynamic imports in the preset generation script
 		'@eslint/js',
-		'@types/eslint-config-prettier',
 		'@types/react',
 		'case-police',
 		'eslint-config-prettier',
