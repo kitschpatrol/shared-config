@@ -646,11 +646,17 @@ function normalizeSkipValues(skip: string[] | undefined): string[] {
 		: skip.flatMap((value) => value.split(',')).map((value) => normalizeCommandName(value.trim()))
 }
 
-/** Add --skip option to a yargs builder. */
+/**
+ * Add --skip option to a yargs builder. Each flag takes exactly one value,
+ * since a bare array option would also swallow the file arguments that follow
+ * it.
+ */
 function addSkipOption<T>(yargsInstance: Argv<T>): Argv<T> {
 	return yargsInstance.option('skip', {
 		array: true,
-		describe: 'Tool names to skip (with or without "ksc-" prefix).',
+		describe:
+			'Tool names to skip (with or without "ksc-" prefix). Separate multiple names with commas or repeat the flag.',
+		nargs: 1,
 		type: 'string',
 	})
 }

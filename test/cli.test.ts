@@ -152,6 +152,39 @@ describe('CLI basics', () => {
 			await expectDirectoriesToMatch(tempDirectory, outputFixtureDirectory)
 		})
 
+		it.each([
+			['comma-separated', ['--skip', 'repo,mdat,knip,typescript,eslint,stylelint,cspell']],
+			[
+				'repeated',
+				['repo', 'mdat', 'knip', 'typescript', 'eslint', 'stylelint', 'cspell'].flatMap((name) => [
+					'--skip',
+					name,
+				]),
+			],
+		])(
+			'should keep file arguments that follow %s --skip values',
+			{ timeout: 60_000 },
+			async (_, skipArguments) => {
+				const file = path.join(tempDirectoryRelative, 'unformatted.json')
+				await fse.writeFile(file, '{"a":1,\n\n\n"b":2}')
+
+				const { exitCode, stderr, stdout } = await execa(
+					'ksc',
+					['lint', '--format', 'json', ...skipArguments, file],
+					{
+						localDir: process.cwd(),
+						preferLocal: true,
+						reject: false,
+					},
+				)
+				const report = JSON.parse(stdout) as LintReport
+
+				expect(exitCode).toBe(1)
+				expect(stderr).not.toContain('Unrecognized --skip')
+				expect(report.diagnostics.map((diagnostic) => diagnostic.file)).toEqual([file])
+			},
+		)
+
 		it('should catch errors as expected', { timeout: 60_000 }, async () => {
 			const { exitCode, stdout } = await execa(
 				'ksc',

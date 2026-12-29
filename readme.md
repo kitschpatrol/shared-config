@@ -249,12 +249,12 @@ Usage:
 ksc init
 ```
 
-| Option              | Description                                         | Type                 | Default  |
-| ------------------- | --------------------------------------------------- | -------------------- | -------- |
-| `--location`        | Where to store the configuration.                   | `"file"` `"package"` | `"file"` |
-| `--skip`            | Tool names to skip (with or without "ksc-" prefix). | `array`              |          |
-| `--help`<br>`-h`    | Show help                                           | `boolean`            |          |
-| `--version`<br>`-v` | Show version number                                 | `boolean`            |          |
+| Option              | Description                                                                                                 | Type                 | Default  |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------- | -------- |
+| `--location`        | Where to store the configuration.                                                                           | `"file"` `"package"` | `"file"` |
+| `--skip`            | Tool names to skip (with or without "ksc-" prefix). Separate multiple names with commas or repeat the flag. | `array`              |          |
+| `--help`<br>`-h`    | Show help                                                                                                   | `boolean`            |          |
+| `--version`<br>`-v` | Show version number                                                                                         | `boolean`            |          |
 
 #### Subcommand: `ksc lint`
 
@@ -274,7 +274,7 @@ ksc lint [files..]
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ---------- |
 | `--format`          | Output format: "native" streams each tool's own output, "machine" prints one parseable line per issue for editor problem matchers, "json" prints an aggregate report. | `"json"` `"machine"` `"native"` | `"native"` |
 | `--cache`           | Use tool-native caches stored below node_modules/.cache/ksc at the workspace root. Disable with --no-cache.                                                           | `boolean`                       | `true`     |
-| `--skip`            | Tool names to skip (with or without "ksc-" prefix).                                                                                                                   | `array`                         |            |
+| `--skip`            | Tool names to skip (with or without "ksc-" prefix). Separate multiple names with commas or repeat the flag.                                                           | `array`                         |            |
 | `--help`<br>`-h`    | Show help                                                                                                                                                             | `boolean`                       |            |
 | `--version`<br>`-v` | Show version number                                                                                                                                                   | `boolean`                       |            |
 
@@ -296,7 +296,7 @@ ksc fix [files..]
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ---------- |
 | `--format`          | Output format: "native" streams each tool's own output, "machine" prints one parseable line per issue for editor problem matchers, "json" prints an aggregate report. | `"json"` `"machine"` `"native"` | `"native"` |
 | `--cache`           | Use tool-native caches stored below node_modules/.cache/ksc at the workspace root. Disable with --no-cache.                                                           | `boolean`                       | `true`     |
-| `--skip`            | Tool names to skip (with or without "ksc-" prefix).                                                                                                                   | `array`                         |            |
+| `--skip`            | Tool names to skip (with or without "ksc-" prefix). Separate multiple names with commas or repeat the flag.                                                           | `array`                         |            |
 | `--help`<br>`-h`    | Show help                                                                                                                                                             | `boolean`                       |            |
 | `--version`<br>`-v` | Show version number                                                                                                                                                   | `boolean`                       |            |
 
@@ -314,11 +314,11 @@ ksc print-config [file]
 | ------------------- | ------------------------------------------------ | -------- |
 | `file`              | File or glob pattern to print configuration for. | `string` |
 
-| Option              | Description                                         | Type      |
-| ------------------- | --------------------------------------------------- | --------- |
-| `--skip`            | Tool names to skip (with or without "ksc-" prefix). | `array`   |
-| `--help`<br>`-h`    | Show help                                           | `boolean` |
-| `--version`<br>`-v` | Show version number                                 | `boolean` |
+| Option              | Description                                                                                                 | Type      |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- | --------- |
+| `--skip`            | Tool names to skip (with or without "ksc-" prefix). Separate multiple names with commas or repeat the flag. | `array`   |
+| `--help`<br>`-h`    | Show help                                                                                                   | `boolean` |
+| `--version`<br>`-v` | Show version number                                                                                         | `boolean` |
 
 Recall that the `@kitschpatrol/shared-config` package aggregates integration and invocation of the other tool-specific packages in this monorepo. Running a cli command on `ksc` effectively runs the same command against all the tool-specific packages.
 

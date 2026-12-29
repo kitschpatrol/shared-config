@@ -8,5 +8,5 @@ export default cspellConfig({
 		'./test/fixtures/output-fixed-auto',
 		'./packages/eslint-config/src/typegen.d.ts',
 	],
-	words: ['unvalidated'],
+	words: ['nargs', 'unvalidated'],
 })
