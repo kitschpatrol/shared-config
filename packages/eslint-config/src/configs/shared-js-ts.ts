@@ -107,12 +107,12 @@ const kpPerfectionistSortConfig = [
 	]),
 ]
 
-/**
- * Rules shared by JS and TS scripts Partial rule set requires `files` and
- * `languageOptions` keys to be set appropriately in file-specific configs.
- */
 const scriptExtensions = ['.ts', '.tsx', '.cts', '.mts', '.js', '.jsx', '.cjs', '.mjs']
 
+/**
+ * Rules shared by JS and TS scripts. Partial rule set, requires `files` and
+ * `languageOptions` keys to be set appropriately in file-specific configs.
+ */
 export const sharedScriptConfig: TypedFlatConfigItem = {
 	plugins: {
 		'de-morgan': pluginDeMorgan,

@@ -264,32 +264,10 @@ export async function eslintConfig(
 
 	let composer = new FlatConfigComposer<TypedFlatConfigItem, ConfigNames>()
 
-	// Console.log('----------------------------------')
-	// Resolve all configs and get all plugins
-
-	// let plugins: Linter.Config['plugins'] = {}
-	// for (const config of await Promise.all(configs)) {
-	// 	for (const configItem of config) {
-	// 		if (configItem.plugins !== undefined && configItem.plugins.length > 0) {
-	// 			console.log(configItem.plugins)
-	// 			plugins = { ...plugins, ...configItem.plugins }
-	// 		}
-	// 	}
-	// }
-
-	// console.log('----------------------------------')
-
-	// console.log(plugins)
-
 	// eslint-disable-next-line ts/no-unsafe-argument, ts/no-explicit-any
 	composer = composer.append(...configs, ...(userConfigs as any))
 
 	composer = composer.renamePlugins(defaultPluginRenaming)
-
-	// Console.log('----------------------------------')
-	// composer.toConfigs().then((configs) => {
-	// 	console.log(configs)
-	// })
 
 	return composer
 }
@@ -438,16 +416,6 @@ export function getOverridesEmbeddedScripts<K extends keyof OptionsConfig>(
 		...('overridesEmbeddedScripts' in sub && sub.overridesEmbeddedScripts),
 	}
 }
-
-/**
- * Construct an array of ESLint flat config items.
- *
- * @param options The options for generating the ESLint configurations.
- * @param userConfigs The user configurations to be merged with the generated
- *   configurations.
- *
- * @returns The merged ESLint configurations.
- */
 
 /**
  * Resolve the sub options for a specific key.
