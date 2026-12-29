@@ -1,3 +1,4 @@
+import type { IssueType } from 'knip'
 import path from 'node:path'
 import type {
 	CollectContext,
@@ -10,11 +11,16 @@ import { normalizeDiagnosticPath, toOutputLines } from '../../../src/diagnostics
 import { getPackageDirectory, getWorkspaceRoot, isMonorepo } from '../../../src/path-utilities.js'
 import sharedKnipConfig from './index.js'
 
-/** Human-readable labels for Knip's issue categories. */
-const KNIP_CATEGORY_LABELS: Record<string, string> = {
+/**
+ * Human-readable labels for Knip's issue categories. Keyed by Knip's own type
+ * so a category added in a Knip update fails type checking until it has a
+ * label.
+ */
+const KNIP_CATEGORY_LABELS: Record<IssueType, string> = {
 	binaries: 'Unlisted binary',
 	catalog: 'Unused catalog entry',
-	classMembers: 'Unused class member',
+	catalogReferences: 'Unresolved catalog reference',
+	cycles: 'Circular dependency',
 	dependencies: 'Unused dependency',
 	devDependencies: 'Unused devDependency',
 	duplicates: 'Duplicate export',
@@ -24,21 +30,32 @@ const KNIP_CATEGORY_LABELS: Record<string, string> = {
 	namespaceMembers: 'Unused namespace member',
 	nsExports: 'Unused namespace export',
 	nsTypes: 'Unused namespace type',
-	optionalPeerDependencies: 'Unused optional peer dependency',
+	optionalPeerDependencies: 'Referenced optional peer dependency',
+	subpaths: 'Unused subpath',
 	types: 'Unused exported type',
 	unlisted: 'Unlisted dependency',
 	unresolved: 'Unresolved import',
 }
 
-type KnipIssueEntry = string | { col?: number; line?: number; name: string }
+function isKnipCategory(key: string): key is IssueType {
+	return Object.hasOwn(KNIP_CATEGORY_LABELS, key)
+}
 
-function flattenKnipEntries(value: unknown): KnipIssueEntry[] {
-	// Some categories (e.g. duplicates) nest entries one level deeper
-	return Array.isArray(value)
-		? value.flatMap((entry: unknown) =>
-				Array.isArray(entry) ? (entry as KnipIssueEntry[]) : [entry as KnipIssueEntry],
-			)
-		: []
+type KnipIssueEntry = { col?: number; line?: number; name: string }
+
+function flattenKnipEntries(category: IssueType, value: unknown): KnipIssueEntry[] {
+	if (!Array.isArray(value)) {
+		return []
+	}
+
+	const entries = (value as Array<KnipIssueEntry | KnipIssueEntry[]>).map((entry) => [entry].flat())
+
+	// Knip nests the files of each cycle, starting with the reported one, and they
+	// only make sense together. Entries nested for other categories (e.g.
+	// duplicates) stand alone.
+	return category === 'cycles'
+		? entries.map((files) => ({ ...files[0], name: files.map(({ name }) => name).join(' → ') }))
+		: entries.flat()
 }
 
 /** Parses `knip --reporter json` output into diagnostics. */
@@ -60,21 +77,21 @@ export function parseKnipJsonOutput(context: CollectContext): CollectResult {
 		const file = normalizeDiagnosticPath(issue.file, context.cwd)
 
 		for (const [category, value] of Object.entries(issue)) {
-			const label = KNIP_CATEGORY_LABELS[category]
-			if (label !== undefined) {
-				for (const entry of flattenKnipEntries(value)) {
-					const name = typeof entry === 'string' ? entry : entry.name
-					const location = typeof entry === 'string' ? {} : { column: entry.col, line: entry.line }
+			if (!isKnipCategory(category)) {
+				continue
+			}
 
-					diagnostics.push({
-						...location,
-						file,
-						message: category === 'files' ? label : `${label}: ${name}`,
-						rule: category,
-						severity: 'warning',
-						tool: 'knip',
-					})
-				}
+			const label = KNIP_CATEGORY_LABELS[category]
+			for (const { col, line, name } of flattenKnipEntries(category, value)) {
+				diagnostics.push({
+					column: col,
+					file,
+					line,
+					message: category === 'files' ? label : `${label}: ${name}`,
+					rule: category,
+					severity: 'warning',
+					tool: 'knip',
+				})
 			}
 		}
 	}

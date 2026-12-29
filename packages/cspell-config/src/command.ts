@@ -280,9 +280,10 @@ async function getCasePoliceFlags(): Promise<string[]> {
 }
 
 // @case-police-ignore Github
-// "Github → GitHub \t ./src/command.ts:63:27" (words are single tokens)
+// "Github → GitHub \t ./src/command.ts:63:27" (words are single tokens,
+// paths may contain spaces)
 const CASE_POLICE_ISSUE_REGEX =
-	/^(?<from>\S+) → (?<to>\S+)\s+(?<file>\S+):(?<line>\d+):(?<column>\d+)$/v
+	/^(?<from>\S+) → (?<to>\S+)\s+(?<file>\S.*):(?<line>\d+):(?<column>\d+)$/v
 
 /**
  * Parses case-police text output into diagnostics. Only word recommendation

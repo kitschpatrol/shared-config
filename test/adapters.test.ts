@@ -1,6 +1,8 @@
 // Fixture strings intentionally contain misspellings and case errors
 /* cspell:disable */
 // @case-police-disable
+import fs from 'node:fs/promises'
+import os from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
 import { describe, expect, it } from 'vitest'
@@ -568,6 +570,21 @@ describe('cspell adapter', () => {
 })
 
 describe('case-police adapter', () => {
+	it('parses paths with spaces', () => {
+		const { diagnostics, unparsed } = parseCasePoliceOutput(
+			makeContext({ stdout: 'Github → GitHub \t ./docs/my notes: draft.md:3:12' }),
+		)
+
+		expect(diagnostics).toHaveLength(1)
+		expect(diagnostics[0]).toMatchObject({
+			column: 12,
+			file: path.join('docs', 'my notes: draft.md'),
+			line: 3,
+			suggestion: 'GitHub',
+		})
+		expect(unparsed).toEqual([])
+	})
+
 	it('parses recommendation lines and drops banner noise', () => {
 		const stdout = [
 			' Case  Police  v2.2.1',
@@ -594,6 +611,27 @@ describe('case-police adapter', () => {
 })
 
 describe('prettier adapter', () => {
+	it('recognizes paths with spaces without mistaking general warnings for files', async () => {
+		const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'ksc-adapter-'))
+		await fs.writeFile(path.join(cwd, 'my notes.md'), '')
+		const stderr = [
+			'[warn] my notes.md',
+			'[warn] Ignored unknown option { foo: true }.',
+			'[warn] Code style issues found in the above file. Run Prettier with --write to fix.',
+		].join('\n')
+
+		try {
+			const { diagnostics, unparsed } = parsePrettierOutput(makeContext({ cwd, stderr }))
+
+			expect(diagnostics.map(({ file }) => file)).toEqual([
+				path.relative(process.cwd(), path.join(cwd, 'my notes.md')),
+			])
+			expect(unparsed).toEqual(['[warn] Ignored unknown option { foo: true }.'])
+		} finally {
+			await fs.rm(cwd, { force: true, recursive: true })
+		}
+	})
+
 	it('parses warn and error lines and drops the summary', () => {
 		const stdout = [
 			'[warn] src/foo.ts',
@@ -620,6 +658,38 @@ describe('prettier adapter', () => {
 })
 
 describe('knip adapter', () => {
+	it('reports subpaths, catalog references, and each cycle as a whole', () => {
+		const stdout = JSON.stringify({
+			issues: [
+				{
+					catalogReferences: [{ col: 3, line: 8, name: 'missing' }],
+					cycles: [
+						[
+							{ col: 9, line: 2, name: 'src/a.ts' },
+							{ col: 5, line: 7, name: 'src/b.ts' },
+						],
+					],
+					duplicates: [[{ name: 'one' }, { name: 'two' }]],
+					file: 'package.json',
+					owners: [{ name: '@someone' }],
+					subpaths: [{ name: './unused' }],
+				},
+			],
+		})
+
+		const { diagnostics, unparsed } = parseKnipJsonOutput(makeContext({ stdout }))
+
+		expect(diagnostics.map(({ message, rule }) => [rule, message])).toEqual([
+			['catalogReferences', 'Unresolved catalog reference: missing'],
+			['cycles', 'Circular dependency: src/a.ts → src/b.ts'],
+			['duplicates', 'Duplicate export: one'],
+			['duplicates', 'Duplicate export: two'],
+			['subpaths', 'Unused subpath: ./unused'],
+		])
+		expect(diagnostics.find(({ rule }) => rule === 'cycles')).toMatchObject({ column: 9, line: 2 })
+		expect(unparsed).toEqual([])
+	})
+
 	it('parses knip --reporter json output across categories', () => {
 		const stdout = JSON.stringify({
 			issues: [

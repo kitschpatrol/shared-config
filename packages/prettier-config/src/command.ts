@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import type {
 	CollectContext,
 	CollectResult,
@@ -8,10 +10,18 @@ import { DESCRIPTION, getCosmiconfigCommand } from '../../../src/command-builder
 import { normalizeDiagnosticPath, toOutputLines } from '../../../src/diagnostics.js'
 import { getFilePathAtProjectRoot } from '../../../src/path-utilities.js'
 
-// "[warn] src/foo.ts" (paths never contain spaces in this position; the
-// human-facing summary line does, which excludes it)
-const PRETTIER_WARN_FILE_REGEX = /^\[warn\] (?<file>\S+)$/v
+// "[warn] src/foo.ts"
+const PRETTIER_WARN_REGEX = /^\[warn\] (?<text>.+)$/v
+const WHITESPACE_REGEX = /\s/v
 const PRETTIER_ERROR_REGEX = /^\[error\] (?<message>.+)$/v
+
+/**
+ * Prettier logs unformatted files and general warnings alike. Text with spaces
+ * could be either, so it only counts as a path if the file exists.
+ */
+function isWarnedFile(text: string, cwd: string): boolean {
+	return !WHITESPACE_REGEX.test(text) || fs.existsSync(path.resolve(cwd, text))
+}
 
 /** Parses `prettier --check --log-level=warn` text output into diagnostics. */
 export function parsePrettierOutput(context: CollectContext): CollectResult {
@@ -19,10 +29,10 @@ export function parsePrettierOutput(context: CollectContext): CollectResult {
 	const unparsed: string[] = []
 
 	for (const line of toOutputLines(`${context.stdout}\n${context.stderr}`)) {
-		const fileMatch = PRETTIER_WARN_FILE_REGEX.exec(line)
-		if (fileMatch?.groups?.file !== undefined) {
+		const warning = PRETTIER_WARN_REGEX.exec(line)?.groups?.text
+		if (warning !== undefined && isWarnedFile(warning, context.cwd)) {
 			diagnostics.push({
-				file: normalizeDiagnosticPath(fileMatch.groups.file, context.cwd),
+				file: normalizeDiagnosticPath(warning, context.cwd),
 				message: 'File is not formatted with Prettier',
 				severity: 'warning',
 				tool: 'prettier',
