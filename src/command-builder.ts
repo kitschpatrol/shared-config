@@ -22,7 +22,11 @@ import {
 	shouldColorStream,
 } from './color-utilities.js'
 import { createLintReport, renderMachineDiagnostic, toOutputLines } from './diagnostics.js'
-import { describeAbnormalExit, isErrorExecaError } from './execa-utilities.js'
+import {
+	describeAbnormalExit,
+	describeMissingWindowsCommand,
+	isErrorExecaError,
+} from './execa-utilities.js'
 import { copyAndMergeInitFiles } from './init-utilities.js'
 import { stringify } from './json-utilities.js'
 import {
@@ -296,8 +300,6 @@ async function executeCliCommand(
 	cache: boolean,
 	verbose?: boolean,
 ): Promise<number> {
-	let exitCode = 1 // Assume failure
-
 	// Add to the log stream if desired
 	let targetStream: NodeJS.WritableStream
 
@@ -323,6 +325,14 @@ async function executeCliCommand(
 	if (verbose) {
 		targetStream.write(`Running: "${command.name} ${resolvedArguments.join(' ')}"\n`)
 	}
+
+	const missingCommand = describeMissingWindowsCommand(command.name, cwd)
+	if (missingCommand !== undefined) {
+		targetStream.write(`${missingCommand}\n`)
+		return 1
+	}
+
+	let exitCode = 1 // Assume failure
 
 	const prettyJsonStream = command.prettyJsonOutput ? new PassThrough() : undefined
 	const cliTargetStream = prettyJsonStream ?? targetStream
@@ -419,6 +429,11 @@ async function runCliCommandCaptured(
 		cache,
 	)
 	const cwd = getCwdOverride(command.cwdOverride)
+
+	const missingCommand = describeMissingWindowsCommand(command.name, cwd)
+	if (missingCommand !== undefined) {
+		return { abnormalExit: missingCommand, cwd, exitCode: 1, stderr: '', stdout: '' }
+	}
 
 	try {
 		const subprocess = execa(command.name, resolvedArguments, {

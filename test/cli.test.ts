@@ -224,6 +224,11 @@ describe('CLI basics', () => {
 					'ksc',
 					['fix', '--skip', 'repo,mdat,knip,typescript,eslint,stylelint,cspell', ...files],
 					{
+						// Disable color output, which is on by default in CI
+						env: {
+							// eslint-disable-next-line ts/naming-convention
+							NO_COLOR: '1',
+						},
 						localDir: process.cwd(),
 						preferLocal: true,
 						reject: false,
