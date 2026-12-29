@@ -1137,7 +1137,7 @@ export async function executeCommands(
 	optionFlags: string[],
 	commands: Command[],
 	verbose?: boolean,
-	showSummary?: boolean,
+	showSummary?: 'on-failure' | boolean,
 	skip: string[] = [],
 	formatOrOptions: ExecuteCommandsOptions | OutputFormat = 'native',
 ): Promise<ExecuteCommandsResult> {
@@ -1200,14 +1200,14 @@ export async function executeCommands(
 		logStream.write(`⏭️ ${colors.dim(skippedSummary)} ${colors.dim(skippedNames.join(', '))}\n`)
 	}
 
-	if (format === 'native' && showSummary) {
-		const successfulCommands = exitCodes
-			.filter(({ exitCode }) => exitCode === 0)
-			.map(({ name }) => name)
-		const failedCommands = exitCodes
-			.filter(({ exitCode }) => exitCode !== 0)
-			.map(({ name }) => name)
+	const successfulCommands = exitCodes
+		.filter(({ exitCode }) => exitCode === 0)
+		.map(({ name }) => name)
+	const failedCommands = exitCodes.filter(({ exitCode }) => exitCode !== 0).map(({ name }) => name)
+	const isSummaryVisible =
+		showSummary === 'on-failure' ? failedCommands.length > 0 : showSummary === true
 
+	if (format === 'native' && isSummaryVisible) {
 		if (successfulCommands.length > 0) {
 			const successSummary = colors.bold(
 				`${successfulCommands.length} / ${totalCommands} ${pluralize('Command', successfulCommands.length)} Succeeded:`,
@@ -1227,7 +1227,7 @@ export async function executeCommands(
 
 	// Return zero if all zero, otherwise return 1
 	return {
-		exitCode: exitCodes.every(({ exitCode }) => exitCode === 0) ? 0 : 1,
+		exitCode: failedCommands.length === 0 ? 0 : 1,
 		report: format === 'json' ? createLintReport(toolRuns, diagnostics) : undefined,
 	}
 }
@@ -1413,7 +1413,8 @@ export async function buildCommands(commandDefinition: CommandDefinition) {
 					[],
 					await resolveCommands(fix.commands),
 					undefined,
-					undefined,
+					// Silence means success, but a failure should name the tool
+					showSummary === true && 'on-failure',
 					skip,
 					{
 						cache: argv.cache,

@@ -3,6 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
 import { PassThrough } from 'node:stream'
+import { stripVTControlCharacters } from 'node:util'
 import { describe, expect, it } from 'vitest'
 import type { Command, CommandFunction, CommandGroup } from '../src/command-builder.js'
 import { commandDefinition as sharedCommandDefinition } from '../packages/shared-config/src/command.js'
@@ -303,6 +304,36 @@ describe('command scheduler', () => {
 		expect(result.report?.success).toBe(false)
 		expect(result.report?.summary.errors).toBe(1)
 		expect(result.report?.tools[0]?.exitCode).toBe(1)
+	})
+
+	it.each<[showSummary: 'on-failure' | boolean, exitCode: number, expected: string]>([
+		[true, 0, '✅ 2 / 2 Commands Succeeded: first, second\n'],
+		[true, 1, '✅ 1 / 2 Command Succeeded: first\n❌ 1 / 2 Command Failed: second\n'],
+		['on-failure', 0, ''],
+		['on-failure', 1, '✅ 1 / 2 Command Succeeded: first\n❌ 1 / 2 Command Failed: second\n'],
+		[false, 1, ''],
+	])('with showSummary %j and exit code %i prints %j', async (showSummary, exitCode, expected) => {
+		const { output, stream } = createCapturedLogStream()
+
+		await executeCommands(
+			stream,
+			[],
+			[],
+			[
+				createTrackedCommand('first', async () => {
+					await delay(0)
+					return 0
+				}),
+				createTrackedCommand('second', async () => {
+					await delay(0)
+					return exitCode
+				}),
+			],
+			undefined,
+			showSummary,
+		)
+
+		expect(stripVTControlCharacters(output())).toBe(expected)
 	})
 
 	it('skips a nested tool group without starting its leaves', async () => {

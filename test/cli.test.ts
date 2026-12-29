@@ -213,6 +213,34 @@ describe('CLI basics', () => {
 			},
 		)
 
+		it('should summarize a native fix only when a tool fails', { timeout: 60_000 }, async () => {
+			const invalidFile = path.join(tempDirectoryRelative, 'invalid.json')
+			const unformattedFile = path.join(tempDirectoryRelative, 'unformatted.json')
+			await fse.writeFile(invalidFile, '{"a":')
+			await fse.writeFile(unformattedFile, '{"a":1,\n\n\n"b":2}')
+
+			const runFix = async (...files: string[]) =>
+				execa(
+					'ksc',
+					['fix', '--skip', 'repo,mdat,knip,typescript,eslint,stylelint,cspell', ...files],
+					{
+						localDir: process.cwd(),
+						preferLocal: true,
+						reject: false,
+					},
+				)
+
+			const success = await runFix(unformattedFile)
+			expect(success.exitCode).toBe(0)
+			expect(success.stdout).not.toContain('Succeeded')
+			expect(success.stdout).not.toContain('Failed')
+
+			const failure = await runFix(invalidFile, unformattedFile)
+			expect(failure.exitCode).toBe(1)
+			expect(failure.stdout).toContain('1 / 8 Command Failed: ksc-prettier')
+			expect(failure.stdout).not.toContain('Succeeded')
+		})
+
 		it('should catch errors as expected', { timeout: 60_000 }, async () => {
 			const { exitCode, stdout } = await execa(
 				'ksc',
