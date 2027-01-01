@@ -14271,6 +14271,8 @@ type JsdocCheckParamNames =
 
 				disableMissingParamChecks?: boolean
 
+				disallowedRootTypes?: string[]
+
 				duplicateParams?: boolean
 
 				enableFixer?: boolean
@@ -14285,6 +14287,8 @@ type JsdocCheckPropertyNames =
 	| []
 	| [
 			{
+				disallowedRootTypes?: string[]
+
 				enableFixer?: boolean
 			},
 	  ]
@@ -32062,7 +32066,7 @@ type SvelteNoUnnecessaryStateWrap =
 	| [
 			{
 				additionalReactiveClasses?: string[]
-				allowReassign?: boolean
+				allowReassign?: boolean | string[]
 			},
 	  ]
 // ----- svelte/no-unused-class-name -----
