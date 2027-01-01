@@ -5,6 +5,7 @@ export const prettierRules: Record<string, unknown> & Rules = {
 	// Begin expansion 'eslint-config-prettier' 'rules'
 	curly: 0,
 	'no-unexpected-multiline': 0,
+	'html/require-closing-tags': 0,
 	// "@stylistic/lines-around-comment":0,
 	// "@stylistic/max-len":0,
 	// "@stylistic/no-confusing-arrow":0,
@@ -22,6 +23,7 @@ export const prettierRules: Record<string, unknown> & Rules = {
 	'ts/lines-around-comment': 0,
 	'ts/quotes': 0,
 	'babel/quotes': 0,
+	'import/newline-after-import': 0,
 	'unicorn/template-indent': 0,
 	'vue/html-self-closing': 0,
 	'vue/max-len': 0,

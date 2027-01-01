@@ -1,23 +1,6 @@
 allowBuilds:
   esbuild: true
 ignoreWorkspaceRootCheck: true
-minimumReleaseAgeExclude:
-  - '@stylistic/eslint-plugin@6.1.2'
-  - '@typescript-eslint/eslint-plugin@8.79.0'
-  - '@typescript-eslint/parser@8.79.0'
-  - '@typescript-eslint/project-service@8.79.0'
-  - '@typescript-eslint/scope-manager@8.79.0'
-  - '@typescript-eslint/tsconfig-utils@8.79.0'
-  - '@typescript-eslint/type-utils@8.79.0'
-  - '@typescript-eslint/types@8.79.0'
-  - '@typescript-eslint/typescript-estree@8.79.0'
-  - '@typescript-eslint/utils@8.79.0'
-  - '@typescript-eslint/visitor-keys@8.79.0'
-  - '@vitest/eslint-plugin@1.6.30'
-  - 'eslint-plugin-jsdoc@65.11.0'
-  - 'magicast@0.6.1'
-  - 'prettier-plugin-jsdoc@1.11.1'
-  - 'typescript-eslint@8.79.0'
 overrides:
   # These declarations use types also exported by ESLint 10. Remove when they accept ESLint 10.
   '@types/eslint-plugin-jsx-a11y@6.10.1>eslint': ^10.17.0
@@ -27,8 +10,8 @@ overrides:
   eslint-plugin-jsx-a11y@6>eslint:peer: ^10.0.0
   # htmlparser2 only uses getFeed(), which domutils 4 keeps. Remove when the callers upgrade to an
   # htmlparser2 version that requires domutils 4.
-  'htmlparser2@10>domutils': ^4.1.0
-  'htmlparser2@9>domutils': ^4.1.0
+  'htmlparser2@10>domutils': ^4.1.2
+  'htmlparser2@9>domutils': ^4.1.2
   # Only renderToString() is used, and it is unchanged. Remove when micromark-extension-math accepts KaTeX 0.18.
   'micromark-extension-math@3>katex': ^0.18.2
   # Only the FileSet type is used. v11 pulls in vulnerable minimatch 9 through @npmcli/config 8.

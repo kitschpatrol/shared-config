@@ -102,7 +102,7 @@
 		"remark-lint-strikethrough-marker": "^3.0.1",
 		"remark-stringify": "^11.0.0",
 		"remark-validate-links": "^13.1.0",
-		"unified": "^11.0.5",
+		"unified": "^11.0.6",
 		"yargs": "^18.2.1"
 	},
 	"engines": {
